@@ -12,6 +12,8 @@ docker run --rm -p 8080:8080 quickbite-be:local
 
 In another terminal, run `docker run --rm -p 8090:8080 quickbite-fe:local` and open `http://localhost:8090`. The local backend uses its default in-memory H2 database unless PostgreSQL datasource settings are supplied. Both images build from source; the backend build runs Maven verification, and the frontend build runs lint and excludes development routes.
 
+The standalone frontend container does not proxy API traffic. Use the Vite development or preview proxy for local restaurant browsing, or put both containers behind a same-origin reverse proxy that routes the `/api` prefix to the backend.
+
 The frontend is served by unprivileged NGINX, with SPA route fallback and cache rules for the service worker and versioned assets.
 
 ## GitHub Actions
@@ -36,7 +38,7 @@ Kustomize generates ConfigMaps from the non-secret files in [k8s/config](k8s/con
 
 | File | Settings |
 | --- | --- |
-| [quickbite-be.env](k8s/config/quickbite-be.env) | Backend datasource URL, readiness checks, and API documentation flags |
+| [quickbite-be.env](k8s/config/quickbite-be.env) | Backend datasource URL, readiness checks, API documentation flags, and sample-data loading (disabled) |
 | [keycloak.env](k8s/config/keycloak.env) | Keycloak hostname, proxy, health, and database connection settings |
 | [app-database.env](k8s/config/app-database.env) | Application database name and PostgreSQL data directory |
 | [keycloak-database.env](k8s/config/keycloak-database.env) | Keycloak database name and PostgreSQL data directory |
@@ -115,4 +117,4 @@ The imported `quickbite` realm has no demo users or embedded passwords. It defin
 
 Realm imports only create missing realms at startup; editing the JSON does not overwrite an existing realm. Update an existing realm through Keycloak's supported administration interfaces. Replace the temporary bootstrap administrator with a managed administrative account after initial setup.
 
-**Provisioning Keycloak does not implement application login or API authorization.** The frontend currently has no OIDC integration and the backend has no resource-server configuration. The backend Service is intentionally not exposed by ingress until token validation and authorization are implemented. Do not add public API routes as a substitute for that work. A future integration must validate issuer, audience, and role permissions server-side, and keep client credentials out of the browser.
+**Provisioning Keycloak does not implement application login or API authorization.** The frontend currently has no OIDC integration and the backend has no resource-server configuration. Ingress routes every path under `/api` to the backend; other backend paths remain internal. Any endpoint added under `/api` is publicly reachable, so protected endpoints must enforce token validation and authorization before they are added. A future integration must validate issuer, audience, and role permissions server-side, and keep client credentials out of the browser.

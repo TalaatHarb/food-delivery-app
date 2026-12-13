@@ -1,6 +1,6 @@
 # QuickBite BDD end-to-end tests
 
-These tests use Gherkin features, Playwright-BDD, and the Playwright test runner. They exercise the existing frontend; no backend or production services are required.
+These tests use Gherkin features, Playwright-BDD, and the Playwright test runner. They exercise the frontend with isolated mocked restaurant API responses; no backend or production services are required.
 
 ## Setup and run
 

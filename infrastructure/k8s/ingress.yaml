@@ -13,6 +13,13 @@ spec:
     - host: quickbite.talaatharb.net
       http:
         paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: quickbite-be
+                port:
+                  number: 8080
           - path: /
             pathType: Prefix
             backend:

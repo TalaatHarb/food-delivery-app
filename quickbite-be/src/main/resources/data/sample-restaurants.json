@@ -1,0 +1,170 @@
+[
+  {
+    "id": "jo-sushi-zamalek",
+    "name": "Jo Sushi - Zamalek",
+    "cuisine": "Sushi, Fish & Seafood, Soup",
+    "location": "Zamalek"
+  },
+  {
+    "id": "taboon-zamalek",
+    "name": "Taboon",
+    "cuisine": "Lebanese, Shawerma",
+    "location": "Zamalek"
+  },
+  {
+    "id": "abou-ramy-nasr-city",
+    "name": "Abou Ramy Restaurant",
+    "cuisine": "Sandwiches, Pasta, Shawarma",
+    "location": "Nasr City"
+  },
+  {
+    "id": "dawar-farah-mohandiseen",
+    "name": "Dawar Farah - Mohandiseen",
+    "cuisine": "Egyptian, Sandwiches, Grills, Pasta",
+    "location": "Mohandiseen"
+  },
+  {
+    "id": "planet-africa-city-stars",
+    "name": "Planet Africa",
+    "cuisine": "International, Sandwiches",
+    "location": "City Stars"
+  },
+  {
+    "id": "indira-city-stars",
+    "name": "Indira",
+    "cuisine": "Indian, Healthy",
+    "location": "City Stars"
+  },
+  {
+    "id": "lan-yuan-maadi",
+    "name": "Lan Yuan - Maadi",
+    "cuisine": "Asian, Chicken",
+    "location": "Maadi"
+  },
+  {
+    "id": "al-sawy-hadayek-al-ahram",
+    "name": "Elsawy",
+    "cuisine": "Pizza, Grills",
+    "location": "Hadayek Al Ahram"
+  },
+  {
+    "id": "hadrmout-heliopolis",
+    "name": "Hadrmout",
+    "cuisine": "Grills, Mandi, Chicken",
+    "location": "Heliopolis"
+  },
+  {
+    "id": "chicken-wempy1",
+    "name": "Chicken Wempy",
+    "cuisine": "Burgers, Grills, Fried chicken, Nuts & Snacks, Sandwiches",
+    "location": "Egypt"
+  },
+  {
+    "id": "raoucha-and-kandahar-mohandiseen",
+    "name": "Raoucha and Kandahar",
+    "cuisine": "Indian, Lebanese, Grills, Chicken",
+    "location": "Mohandiseen"
+  },
+  {
+    "id": "pastaliano-el-rehab",
+    "name": "Pastaliano",
+    "cuisine": "Pasta, Pizza, Desserts",
+    "location": "El Rehab"
+  },
+  {
+    "id": "spago-mohandiseen",
+    "name": "Spago - Mohandiseen",
+    "cuisine": "International, Desserts, Pasta, American, Sandwiches",
+    "location": "Mohandiseen"
+  },
+  {
+    "id": "tagen-setto-nasr-city",
+    "name": "Tagen Setto",
+    "cuisine": "Convenience Store, Electronics",
+    "location": "Nasr City"
+  },
+  {
+    "id": "potasta-roushdy",
+    "name": "Potasta",
+    "cuisine": "Pasta, Baked potatoes, Italian",
+    "location": "Roushdy"
+  },
+  {
+    "id": "pinoy-filipino-restaurant-maadi",
+    "name": "Pinoy",
+    "cuisine": "Asian, Desserts, Breakfast",
+    "location": "Maadi"
+  },
+  {
+    "id": "waffle-joint-saba-basha",
+    "name": "Waffle Joint - Saba Basha",
+    "cuisine": "Desserts, Pasta",
+    "location": "Saba Basha"
+  },
+  {
+    "id": "china-house-san-stefano",
+    "name": "China House - San Stefano",
+    "cuisine": "Chinese, Asian, Indian, Sushi",
+    "location": "San Stefano"
+  },
+  {
+    "id": "munchies-madness-semouha",
+    "name": "Munchies Madness",
+    "cuisine": "Desserts, Cakes",
+    "location": "Semouha"
+  },
+  {
+    "id": "china-house-semouha",
+    "name": "China House - Semouha",
+    "cuisine": "Chinese, Asian, Indian, Sushi",
+    "location": "Semouha"
+  },
+  {
+    "id": "el-forsan-koshari-el-zeitoun",
+    "name": "El Forsan Koshari - El Zeitoun",
+    "cuisine": "grills, Egyptian, Sandwiches",
+    "location": "El Zeitoun"
+  },
+  {
+    "id": "steak-out-maadi",
+    "name": "Steak Out - Maadi",
+    "cuisine": "Grills, Pasta, Fish & Seafood",
+    "location": "Maadi"
+  },
+  {
+    "id": "remy-sidi-bishr",
+    "name": "REMY",
+    "cuisine": "Burgers, Sandwiches, Fast Food, Crepes",
+    "location": "Sidi Bishr"
+  },
+  {
+    "id": "tacos-nasr-city",
+    "name": "Taco's - Nasr City",
+    "cuisine": "Mexican",
+    "location": "Nasr City"
+  },
+  {
+    "id": "salad-store",
+    "name": "Salad Store",
+    "cuisine": "Healthy, Sandwiches, Seyami, Grills, Breakfast, Beverages, Vegetarian, Salad",
+    "location": "Egypt"
+  },
+  {
+    "id": "estoda-masaken-sheraton",
+    "name": "Estoda",
+    "cuisine": "Pizza, Pasta, Italian, Sandwiches",
+    "location": "Masaken Sheraton"
+  },
+  {
+    "id": "limozin-nasr-city",
+    "name": "Limozin",
+    "cuisine": "Egyptian, Grills",
+    "location": "Nasr City"
+  },
+  {
+    "id": "mazagat-maadi",
+    "name": "Mazagat - Maadi",
+    "cuisine": "Italian, Sandwiches",
+    "location": "Maadi"
+  }
+]

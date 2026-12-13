@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS restaurants (
+    id VARCHAR(36) PRIMARY KEY,
+    name VARCHAR(200) NOT NULL,
+    cuisine VARCHAR(200) NOT NULL,
+    location VARCHAR(200) NOT NULL
+);
