@@ -7,6 +7,8 @@ A food delivery application developed as part of the ICP-TST course. See the [pr
 - Node.js 20.19 or later on the 20.x line, or Node.js 22.12 or later, and npm for the frontend and end-to-end tests.
 - JDK 25 for the backend. The Maven wrapper downloads Maven when needed.
 
+The npm lockfiles use the public npm registry so CI and container builds can install dependencies. When updating them, use `npm install --registry=https://registry.npmjs.org/` and check that private registry URLs are not committed.
+
 Run the following commands from the repository root, using separate terminals for the frontend and backend.
 
 ## Frontend
