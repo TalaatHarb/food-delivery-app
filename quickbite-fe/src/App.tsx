@@ -1,0 +1,42 @@
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import { AppFooter } from './components/AppFooter'
+import { AppHeader } from './components/AppHeader'
+import { AppSidebar } from './components/AppSidebar'
+import { HomePage } from './pages/HomePage'
+import { NotFoundPage } from './pages/NotFoundPage'
+import './App.css'
+
+const ComponentsReferencePage = import.meta.env.DEV
+  ? lazy(() => import('./pages/ComponentsReferencePage'))
+  : null
+
+function App() {
+  return (
+    <div className="app">
+      <AppHeader id="app-header" />
+      <div className="app-body">
+        <AppSidebar id="app-sidebar" />
+        <main className="content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            {ComponentsReferencePage && (
+              <Route
+                path="/dev/components"
+                element={
+                  <Suspense fallback={<p>Loading component reference...</p>}>
+                    <ComponentsReferencePage />
+                  </Suspense>
+                }
+              />
+            )}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+      </div>
+      <AppFooter id="app-footer" />
+    </div>
+  )
+}
+
+export default App

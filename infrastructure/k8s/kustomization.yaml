@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: quickbite
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - keycloak.yaml
+  - application.yaml
+  - ingress.yaml
+configMapGenerator:
+  - name: quickbite-be-config
+    envs:
+      - config/quickbite-be.env
+  - name: keycloak-config
+    envs:
+      - config/keycloak.env
+  - name: app-database-config
+    envs:
+      - config/app-database.env
+  - name: keycloak-database-config
+    envs:
+      - config/keycloak-database.env
+  - name: keycloak-realm
+    files:
+      - quickbite-realm.json
+images:
+  - name: quickbite-be
+    newName: ghcr.io/talaatharb/food-delivery-app/quickbite-be
+    newTag: v0.1.0
+  - name: quickbite-fe
+    newName: ghcr.io/talaatharb/food-delivery-app/quickbite-fe
+    newTag: v0.1.0

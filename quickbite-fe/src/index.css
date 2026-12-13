@@ -1,0 +1,55 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: light dark;
+  --qb-background: #fffaf5;
+  --qb-text: #29211c;
+  --qb-muted: #5f5148;
+  --qb-accent: #9a3412;
+  --qb-border: #eedfd3;
+  --qb-focus: #c2410c;
+  color: var(--qb-text);
+  background: var(--qb-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-mantine-color-scheme='light'] {
+  color-scheme: light;
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  color-scheme: dark;
+  --qb-background: #1c1917;
+  --qb-text: #f5ede6;
+  --qb-muted: #d1beb0;
+  --qb-accent: #ffb082;
+  --qb-border: #504039;
+  --qb-focus: #ffb082;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mantine-color-scheme]) {
+    --qb-background: #1c1917;
+    --qb-text: #f5ede6;
+    --qb-muted: #d1beb0;
+    --qb-accent: #ffb082;
+    --qb-border: #504039;
+    --qb-focus: #ffb082;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--qb-text);
+  background: var(--qb-background);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--qb-focus);
+  outline-offset: 4px;
+}

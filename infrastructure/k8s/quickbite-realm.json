@@ -1,0 +1,59 @@
+{
+  "realm": "quickbite",
+  "displayName": "QuickBite",
+  "enabled": true,
+  "sslRequired": "all",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "roles": {
+    "realm": [
+      { "name": "CUSTOMER" },
+      { "name": "RESTAURANT_STAFF" },
+      { "name": "DRIVER" },
+      { "name": "ADMIN" }
+    ]
+  },
+  "scopeMappings": [
+    {
+      "client": "quickbite-web",
+      "roles": ["CUSTOMER", "RESTAURANT_STAFF", "DRIVER", "ADMIN"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "quickbite-web",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": ["profile", "email", "roles"],
+      "redirectUris": ["https://quickbite.talaatharb.net/*"],
+      "webOrigins": ["https://quickbite.talaatharb.net"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "https://quickbite.talaatharb.net/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "quickbite-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "quickbite-api",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "bearerOnly": true
+    }
+  ]
+}

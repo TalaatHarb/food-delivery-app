@@ -1,0 +1,132 @@
+import {
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiCheckbox,
+  UiCode,
+  UiDivider,
+  UiGroup,
+  UiModal,
+  UiPaper,
+  UiSimpleGrid,
+  UiSkeleton,
+  UiStack,
+  UiText,
+  UiTitle,
+} from '../components/ui'
+import { UiSelect, UiTextarea, UiTextInput } from '../components/form-controls'
+import { useDisclosure } from '@mantine/hooks'
+
+const layoutExample = `<UiSimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
+  <UiCard withBorder>...</UiCard>
+  <UiCard withBorder>...</UiCard>
+  <UiCard withBorder>...</UiCard>
+</UiSimpleGrid>`
+
+export default function ComponentsReferencePage() {
+  const [opened, { open, close }] = useDisclosure(false)
+
+  return (
+    <UiStack gap="xl">
+      <div>
+        <UiText c="var(--qb-accent)" fw={700} size="sm" tt="uppercase">Development only</UiText>
+        <UiTitle order={1}>Component reference</UiTitle>
+        <UiText c="dimmed" mt="sm">
+          Mantine examples for building QuickBite. The sample content is illustrative and does not create orders.
+        </UiText>
+        <UiText c="dimmed" mt="xs">
+          The shared header, navigation, and footer around this page demonstrate the application layout.
+        </UiText>
+      </div>
+
+      <UiDivider />
+
+      <section aria-labelledby="layout-heading">
+        <UiStack gap="md">
+          <div>
+            <UiTitle id="layout-heading" order={2}>Responsive layout</UiTitle>
+            <UiText c="dimmed">
+              Resize the window: the grid uses one column on phones, two from the sm breakpoint,
+              and three from md. Use spacing and breakpoint values from the theme.
+            </UiText>
+          </div>
+          <UiCode block style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+            {layoutExample}
+          </UiCode>
+          <UiSimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
+            {['Restaurant card', 'Menu card', 'Order card'].map((name) => (
+              <UiCard key={name} withBorder radius="md" padding="lg">
+                <UiStack gap="xs">
+                  <UiBadge variant="light">Example</UiBadge>
+                  <UiText fw={700}>{name}</UiText>
+                  <UiText size="sm" c="dimmed">A flexible card that fits the available width.</UiText>
+                  <UiButton variant="light" type="button" onClick={open}>Example action</UiButton>
+                </UiStack>
+              </UiCard>
+            ))}
+          </UiSimpleGrid>
+        </UiStack>
+      </section>
+
+      <UiDivider />
+
+      <section aria-labelledby="actions-heading">
+        <UiStack gap="md">
+          <UiTitle id="actions-heading" order={2}>Actions and status</UiTitle>
+          <UiGroup>
+            <UiButton type="button" onClick={open}>Open example dialog</UiButton>
+            <UiButton type="button" variant="light" onClick={open}>Secondary action</UiButton>
+            <UiButton type="button" disabled>Disabled action</UiButton>
+          </UiGroup>
+          <UiGroup>
+            <UiBadge color="green">Available</UiBadge>
+            <UiBadge color="orange">Preparing</UiBadge>
+            <UiBadge color="gray">Unavailable</UiBadge>
+          </UiGroup>
+          <UiAlert title="Informational message" color="blue">
+            Use clear messages to explain important changes or next steps.
+          </UiAlert>
+          <UiAlert title="Example error" color="red">
+            Describe what went wrong and how to recover.
+          </UiAlert>
+          <UiPaper withBorder p="md" radius="md">
+            <UiText fw={600}>Empty state</UiText>
+            <UiText c="dimmed" size="sm">There is nothing to show yet.</UiText>
+          </UiPaper>
+          <div role="status" aria-label="Example loading state">
+            <UiSkeleton height={12} width="45%" mb="sm" />
+            <UiSkeleton height={12} width="75%" />
+          </div>
+        </UiStack>
+      </section>
+
+      <UiDivider />
+
+      <section aria-labelledby="forms-heading">
+        <UiStack gap="md">
+          <div>
+            <UiTitle id="forms-heading" order={2}>Form controls</UiTitle>
+            <UiText c="dimmed">Use visible labels, helpful descriptions, and actionable validation messages.</UiText>
+          </div>
+          <UiSimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <UiTextInput id="reference-name" label="Name" placeholder="Enter a name" description="Example text input" />
+            <UiSelect id="reference-option" label="Option" placeholder="Choose an option" data={['First option', 'Second option']} />
+            <UiTextInput id="reference-email" label="Email" type="email" placeholder="you@example.com" error="Enter a valid email address." />
+            <UiTextarea id="reference-notes" label="Notes" placeholder="Add a note" autosize minRows={2} />
+          </UiSimpleGrid>
+          <UiCheckbox label="Example checkbox" />
+        </UiStack>
+      </section>
+
+      <UiModal opened={opened} onClose={close} title="Example dialog" centered>
+        <UiStack>
+          <UiText>This dialog is an interactive example. No data is submitted.</UiText>
+          <UiGroup justify="flex-end">
+            <UiButton type="button" onClick={close}>Close</UiButton>
+          </UiGroup>
+        </UiStack>
+      </UiModal>
+    </UiStack>
+  )
+}

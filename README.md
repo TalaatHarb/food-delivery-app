@@ -1,2 +1,51 @@
-# food-delivery-app
-Sample Food delivery application as part of ICP-TST course
+# QuickBite
+
+A food delivery application developed as part of the ICP-TST course. See the [product idea](docs/idea.md) for the intended features and business rules.
+
+## Prerequisites
+
+- Node.js 20.19 or later on the 20.x line, or Node.js 22.12 or later, and npm for the frontend and end-to-end tests.
+- JDK 25 for the backend. The Maven wrapper downloads Maven when needed.
+
+Run the following commands from the repository root, using separate terminals for the frontend and backend.
+
+## Frontend
+
+```powershell
+cd quickbite-fe
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. During development, `/dev/components` provides component and responsive layout examples; it is not available in production.
+
+Run `npm run lint` and `npm run build` to validate the frontend. Run `npm run preview` after building to serve the production build. See the [frontend README](quickbite-fe/README.md) for routing and PWA details.
+
+## Backend
+
+```powershell
+cd quickbite-be
+.\mvnw.cmd spring-boot:run
+```
+
+On macOS or Linux, use `./mvnw spring-boot:run` instead. To run backend tests, use `.\mvnw.cmd test` on Windows or `./mvnw test` on macOS/Linux.
+
+The backend currently contains only the application bootstrap and context test; the product APIs are not implemented yet.
+
+## End-to-end tests
+
+Install the frontend dependencies as above, then:
+
+```powershell
+cd quickbite-bdd
+npm ci
+npx playwright install chromium
+npm run typecheck
+npm test
+```
+
+The tests start their own frontend development server on `127.0.0.1:5189`; that port must be free. They cover desktop and mobile Chromium and do not require the backend. See the [BDD README](quickbite-bdd/README.md) for test structure and additional commands.
+
+## Containers and deployment
+
+See [infrastructure](infrastructure/README.md) for Docker image builds, GitHub Actions CI and tag releases, and Kubernetes setup with PostgreSQL, Keycloak, and TLS ingress.

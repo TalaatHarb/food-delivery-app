@@ -1,0 +1,80 @@
+name: Build and test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Verify backend
+        working-directory: quickbite-be
+        run: chmod +x mvnw && ./mvnw --batch-mode --no-transfer-progress verify
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            quickbite-fe/package-lock.json
+            quickbite-bdd/package-lock.json
+      - run: npm ci
+        working-directory: quickbite-fe
+      - run: npm run lint && npm run build
+        working-directory: quickbite-fe
+      - run: npm ci
+        working-directory: quickbite-bdd
+      - run: npx playwright install --with-deps chromium
+        working-directory: quickbite-bdd
+      - run: npm run typecheck && npm test
+        working-directory: quickbite-bdd
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: quickbite-bdd/playwright-report/
+          retention-days: 7
+
+  images:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [quickbite-be, quickbite-fe]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./${{ matrix.project }}
+          file: ./${{ matrix.project }}/Dockerfile
+          push: false
+          cache-from: type=gha,scope=${{ matrix.project }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.project }}
+
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.31.0'
+      - name: Render Kubernetes manifests
+        run: kubectl kustomize infrastructure/k8s > /tmp/quickbite.yaml
