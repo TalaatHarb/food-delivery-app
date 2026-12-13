@@ -102,5 +102,6 @@ Thumbs.db
 Desktop.ini
 
 # Local infrastructure credentials
+secrets.yaml
 /infrastructure/*.env
 /infrastructure/*.local.yaml
