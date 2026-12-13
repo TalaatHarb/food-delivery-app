@@ -18,7 +18,7 @@ The frontend is served by unprivileged NGINX, with SPA route fallback and cache 
 
 - [CI](../.github/workflows/ci.yml) runs backend verification, frontend lint/build, desktop/mobile BDD tests, Docker builds, and Kubernetes manifest rendering on branch pushes and pull requests.
 - [Release](../.github/workflows/release.yml) runs on new tags, repeats CI checks, publishes both images to GHCR, and creates a GitHub release with backend JAR and frontend archive assets.
-- Images use `ghcr.io/talaatharb/food-delivery-app/quickbite-be:<tag>` and `ghcr.io/talaatharb/food-delivery-app/quickbite-fe:<tag>`. Use Docker-compatible version tags such as `v0.1.0`; Docker metadata sanitizes other tag names. No moving `latest` tag is published.
+- Images use `ghcr.io/talaatharb/food-delivery-app/quickbite-be:<tag>` and `ghcr.io/talaatharb/food-delivery-app/quickbite-fe:<tag>`. The repository name is part of each image path. Use Docker-compatible version tags such as `v0.0.1`; Docker metadata sanitizes other tag names. No moving `latest` tag is published.
 - Publishing uses the repository's `GITHUB_TOKEN` with job-scoped package/release permissions. No registry credentials belong in source.
 
 ## Kubernetes prerequisites
@@ -43,7 +43,7 @@ Kustomize generates ConfigMaps from the non-secret files in [k8s/config](k8s/con
 
 Edit these files instead of putting runtime settings in Deployments or StatefulSets. Database usernames and passwords remain Secret references. Never add credentials to these tracked configuration files. Images, ports, probes, resources, and other Kubernetes workload settings remain in the manifests.
 
-Generated ConfigMap names include a content hash. Applying the Kustomize bundle after changing configuration updates pod references and triggers a rollout. Keep datasource URLs aligned with the corresponding database names. PostgreSQL initialization settings only affect new data directories; changing a ConfigMap does not rename an existing database or migrate its data.
+Generated ConfigMap names include a content hash. Applying the Kustomize bundle after changing configuration updates pod references and triggers a rollout. The Keycloak realm is also generated from [quickbite-realm.json](k8s/quickbite-realm.json) and mounted as a ConfigMap volume. **Do not apply individual workload YAML files with `kubectl apply -f`:** they reference ungenerated ConfigMap names and image placeholders. Apply the whole directory with `kubectl apply -k` instead. Keep datasource URLs aligned with the corresponding database names. PostgreSQL initialization settings only affect new data directories; changing a ConfigMap does not rename an existing database or migrate its data.
 
 ## Secrets and deployment
 
@@ -83,7 +83,7 @@ kubectl -n quickbite create secret generic keycloak-database --from-env-file=.\i
 kubectl -n quickbite create secret generic keycloak-admin --from-env-file=.\infrastructure\keycloak-admin.env
 ```
 
-Set both `newTag` values in [kustomization.yaml](k8s/kustomization.yaml) to an image version that has been published. The example `v0.1.0` is not a guarantee that an image exists. Then render, inspect, and deploy:
+The [kustomization.yaml](k8s/kustomization.yaml) uses the published `v0.0.1` images. To deploy another release, set both `newTag` values to the same published version. Then render, inspect, and deploy:
 
 ```powershell
 kubectl kustomize .\infrastructure\k8s
@@ -95,6 +95,8 @@ kubectl -n quickbite rollout status deployment/quickbite-be
 kubectl -n quickbite rollout status deployment/quickbite-fe
 kubectl -n quickbite get ingress,certificate,pvc
 ```
+
+If individual YAML files were previously applied, reapply the complete bundle with `kubectl apply -k .\infrastructure\k8s` so the generated ConfigMaps and rewritten references are deployed together. If a pod still cannot start, inspect its events with `kubectl -n quickbite describe pod <pod-name>`: `FailedMount` can indicate a missing ConfigMap, while `ErrImagePull` or `ImagePullBackOff` can indicate an unavailable tag or insufficient registry permissions.
 
 Do not delete PVCs as part of application updates. Changing a PostgreSQL initialization password Secret does not rotate an existing database password; rotate it in PostgreSQL and update the matching Secret together.
 

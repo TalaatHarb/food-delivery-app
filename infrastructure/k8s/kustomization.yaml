@@ -26,7 +26,7 @@ configMapGenerator:
 images:
   - name: quickbite-be
     newName: ghcr.io/talaatharb/food-delivery-app/quickbite-be
-    newTag: v0.1.0
+    newTag: v0.0.1
   - name: quickbite-fe
     newName: ghcr.io/talaatharb/food-delivery-app/quickbite-fe
-    newTag: v0.1.0
+    newTag: v0.0.1
