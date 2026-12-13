@@ -17,11 +17,22 @@ export class RestaurantsPage {
     await expect(this.page.getByRole('heading', { name: 'A'.repeat(200) })).toBeVisible()
     await this.page.setViewportSize({ width: 320, height: 800 })
     await this.page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
-    const dimensions = await this.page.evaluate(() => ({
-      scroll: document.documentElement.scrollWidth,
-      visible: document.documentElement.clientWidth,
-    }))
-    expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.visible)
+    const expectNoPageOverflow = async () => {
+      const dimensions = await this.page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        visible: document.documentElement.clientWidth,
+      }))
+      expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.visible)
+    }
+    await expectNoPageOverflow()
+    await this.page.addStyleTag({ content: '.sidebar-link { font-family: monospace; letter-spacing: 0.15em; }' })
+    await expectNoPageOverflow()
+    for (const name of ['Previous page', 'Next page']) {
+      const label = this.page.getByRole('button', { name }).locator('.mantine-Button-label')
+      const fits = await label.evaluate(element =>
+        element.scrollWidth <= element.clientWidth && element.scrollHeight <= element.clientHeight)
+      expect(fits, `${name} label should not be clipped`).toBe(true)
+    }
   }
   async searchWithKeyboard() {
     const input = this.page.getByLabel('Search restaurants')

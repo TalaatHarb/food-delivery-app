@@ -94,7 +94,7 @@ export function RestaurantsPage() {
               </UiSimpleGrid>
             )}
             {(state.data.totalPages > 0 || page > 0) && (
-              <nav aria-label="Restaurant pages">
+              <nav className="restaurant-pagination" aria-label="Restaurant pages">
                 <UiGroup>
                   <UiButton id="restaurant-previous-page" type="button" variant="light" disabled={page === 0} onClick={() => {
                     setState({ status: 'loading' })
