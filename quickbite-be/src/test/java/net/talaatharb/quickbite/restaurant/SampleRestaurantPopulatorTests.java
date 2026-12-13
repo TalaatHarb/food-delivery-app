@@ -18,17 +18,29 @@ class SampleRestaurantPopulatorTests {
 		@Autowired SampleRestaurantPopulator populator;
 
 		@Test
-		void populatesSampleDataOnStartupWithoutDuplicatingOrOverwriting() throws Exception {
+		void refreshesSampleDataWithoutDuplicatingIt() throws Exception {
 			assertThat(count()).isEqualTo(28);
 			jdbc.update("update restaurants set name = 'Changed' where id = 'jo-sushi-zamalek'");
+			jdbc.update("update menu_items set name = 'Changed' where restaurant_id = 'jo-sushi-zamalek'");
+			jdbc.update("""
+					insert into menu_items (id, restaurant_id, name, category, price_minor, currency, sample_data)
+					values ('obsolete', 'jo-sushi-zamalek', 'Obsolete', 'Test', 1, 'EGP', true)""");
+			jdbc.update("""
+					insert into menu_items (id, restaurant_id, name, category, price_minor, currency)
+					values ('custom', 'jo-sushi-zamalek', 'Custom', 'Test', 1, 'EGP')""");
 
 			populator.run();
 
 			assertThat(count()).isEqualTo(28);
 			assertThat(jdbc.queryForObject("select name from restaurants where id = 'jo-sushi-zamalek'", String.class))
-				.isEqualTo("Changed");
+				.isEqualTo("Jo Sushi - Zamalek");
 			assertThat(jdbc.queryForObject("select location from restaurants where id = 'abou-ramy-nasr-city'", String.class))
 				.isEqualTo("Nasr City");
+			assertThat(jdbc.queryForObject("select count(distinct restaurant_id) from menu_items", Long.class)).isEqualTo(28);
+			assertThat(jdbc.queryForObject("select count(*) from menu_items where name = 'Changed'", Long.class)).isZero();
+			assertThat(jdbc.queryForObject("select count(*) from menu_items where id = 'obsolete'", Long.class)).isZero();
+			assertThat(jdbc.queryForObject("select count(*) from menu_items where id = 'custom'", Long.class)).isEqualTo(1);
+			assertThat(jdbc.queryForObject("select count(distinct opening_hours) from restaurants", Long.class)).isGreaterThan(1);
 		}
 
 		private Long count() {

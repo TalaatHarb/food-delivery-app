@@ -32,7 +32,7 @@ cd quickbite-be
 
 On macOS or Linux, use `./mvnw spring-boot:run` instead. To run backend tests, use `.\mvnw.cmd test` on Windows or `./mvnw test` on macOS/Linux.
 
-The public restaurant listing is available at `/restaurants`. It searches the database by name, cuisine, or location and does not require login. Local runs load sample restaurants unless `QUICKBITE_POPULATE_TEST_DATA=false`; restaurant administration is not implemented. See [the backend API notes](quickbite-be/README.md) for the read API and catalog setup. Other product APIs are not implemented yet.
+The public restaurant listing is available at `/restaurants`. It searches the database by name, cuisine, or location and links to browse-only restaurant menus without login. Local runs load and refresh sample restaurants unless `QUICKBITE_POPULATE_TEST_DATA=false`; sample menus, prices, hours and delivery estimates are illustrative. Restaurant administration and ordering are not implemented. See [the backend API notes](quickbite-be/README.md) for the read API and catalog setup. Other product APIs are not implemented yet.
 
 ## End-to-end tests
 

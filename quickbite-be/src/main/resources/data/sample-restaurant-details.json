@@ -1,0 +1,1074 @@
+[
+  {
+    "id": "jo-sushi-zamalek",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Sushi, Fish & Seafood, Soup.",
+    "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 25,
+    "deliveryMinutesMax": 40,
+    "menu": [
+      {
+        "id": "jo-sushi-zamalek-1",
+        "name": "Sushi rolls",
+        "category": "Sushi",
+        "description": "Rice and vegetable rolls",
+        "priceMinor": 14500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "jo-sushi-zamalek-2",
+        "name": "Seafood plate",
+        "category": "Fish & Seafood",
+        "description": "Seasoned seafood with rice",
+        "priceMinor": 19000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "jo-sushi-zamalek-3",
+        "name": "Soup of the day",
+        "category": "Soup",
+        "description": "A warm bowl of soup",
+        "priceMinor": 6500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "taboon-zamalek",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Lebanese, Shawerma.",
+    "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 30,
+    "deliveryMinutesMax": 45,
+    "menu": [
+      {
+        "id": "taboon-zamalek-1",
+        "name": "Mezze plate",
+        "category": "Lebanese",
+        "description": "A selection of dips and bread",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "taboon-zamalek-2",
+        "name": "Shawarma wrap",
+        "category": "Shawerma",
+        "description": "Seasoned chicken in flatbread",
+        "priceMinor": 10500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "abou-ramy-nasr-city",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Sandwiches, Pasta, Shawarma.",
+    "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 35,
+    "deliveryMinutesMax": 50,
+    "menu": [
+      {
+        "id": "abou-ramy-nasr-city-1",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "abou-ramy-nasr-city-2",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "abou-ramy-nasr-city-3",
+        "name": "Shawarma wrap",
+        "category": "Shawarma",
+        "description": "Seasoned chicken in flatbread",
+        "priceMinor": 10500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "dawar-farah-mohandiseen",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Egyptian, Sandwiches, Grills, Pasta.",
+    "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 40,
+    "deliveryMinutesMax": 55,
+    "menu": [
+      {
+        "id": "dawar-farah-mohandiseen-1",
+        "name": "Koshari bowl",
+        "category": "Egyptian",
+        "description": "Rice, lentils, pasta and tomato sauce",
+        "priceMinor": 9000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "dawar-farah-mohandiseen-2",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "dawar-farah-mohandiseen-3",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "dawar-farah-mohandiseen-4",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "planet-africa-city-stars",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by International, Sandwiches.",
+    "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 25,
+    "deliveryMinutesMax": 40,
+    "menu": [
+      {
+        "id": "planet-africa-city-stars-1",
+        "name": "Rice bowl",
+        "category": "International",
+        "description": "Rice with vegetables and sauce",
+        "priceMinor": 12000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "planet-africa-city-stars-2",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "indira-city-stars",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Indian, Healthy.",
+    "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 30,
+    "deliveryMinutesMax": 45,
+    "menu": [
+      {
+        "id": "indira-city-stars-1",
+        "name": "Vegetable curry",
+        "category": "Indian",
+        "description": "Spiced vegetables with rice",
+        "priceMinor": 13500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "indira-city-stars-2",
+        "name": "Fresh salad bowl",
+        "category": "Healthy",
+        "description": "Mixed vegetables and dressing",
+        "priceMinor": 9000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "lan-yuan-maadi",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Asian, Chicken.",
+    "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 35,
+    "deliveryMinutesMax": 50,
+    "menu": [
+      {
+        "id": "lan-yuan-maadi-1",
+        "name": "Vegetable noodles",
+        "category": "Asian",
+        "description": "Noodles with vegetables",
+        "priceMinor": 11500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "lan-yuan-maadi-2",
+        "name": "Chicken rice bowl",
+        "category": "Chicken",
+        "description": "Chicken and rice",
+        "priceMinor": 13000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "al-sawy-hadayek-al-ahram",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Pizza, Grills.",
+    "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 40,
+    "deliveryMinutesMax": 55,
+    "menu": [
+      {
+        "id": "al-sawy-hadayek-al-ahram-1",
+        "name": "Cheese pizza",
+        "category": "Pizza",
+        "description": "Tomato sauce and cheese",
+        "priceMinor": 14000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "al-sawy-hadayek-al-ahram-2",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "hadrmout-heliopolis",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Grills, Mandi, Chicken.",
+    "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 25,
+    "deliveryMinutesMax": 40,
+    "menu": [
+      {
+        "id": "hadrmout-heliopolis-1",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "hadrmout-heliopolis-2",
+        "name": "Chicken mandi",
+        "category": "Mandi",
+        "description": "Spiced rice and chicken",
+        "priceMinor": 16000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "hadrmout-heliopolis-3",
+        "name": "Chicken rice bowl",
+        "category": "Chicken",
+        "description": "Chicken and rice",
+        "priceMinor": 13000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "chicken-wempy1",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Burgers, Grills, Fried chicken, Nuts & Snacks, Sandwiches.",
+    "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 30,
+    "deliveryMinutesMax": 45,
+    "menu": [
+      {
+        "id": "chicken-wempy1-1",
+        "name": "Classic burger",
+        "category": "Burgers",
+        "description": "Burger with lettuce and tomato",
+        "priceMinor": 12500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "chicken-wempy1-2",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "chicken-wempy1-3",
+        "name": "Fried chicken meal",
+        "category": "Fried Chicken",
+        "description": "Crispy chicken and fries",
+        "priceMinor": 15000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "chicken-wempy1-4",
+        "name": "Snack mix",
+        "category": "Nuts & Snacks",
+        "description": "A small selection of snacks",
+        "priceMinor": 5000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "chicken-wempy1-5",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "raoucha-and-kandahar-mohandiseen",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Indian, Lebanese, Grills, Chicken.",
+    "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 35,
+    "deliveryMinutesMax": 50,
+    "menu": [
+      {
+        "id": "raoucha-and-kandahar-mohandiseen-1",
+        "name": "Vegetable curry",
+        "category": "Indian",
+        "description": "Spiced vegetables with rice",
+        "priceMinor": 13500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "raoucha-and-kandahar-mohandiseen-2",
+        "name": "Mezze plate",
+        "category": "Lebanese",
+        "description": "A selection of dips and bread",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "raoucha-and-kandahar-mohandiseen-3",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "raoucha-and-kandahar-mohandiseen-4",
+        "name": "Chicken rice bowl",
+        "category": "Chicken",
+        "description": "Chicken and rice",
+        "priceMinor": 13000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "pastaliano-el-rehab",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Pasta, Pizza, Desserts.",
+    "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 40,
+    "deliveryMinutesMax": 55,
+    "menu": [
+      {
+        "id": "pastaliano-el-rehab-1",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "pastaliano-el-rehab-2",
+        "name": "Cheese pizza",
+        "category": "Pizza",
+        "description": "Tomato sauce and cheese",
+        "priceMinor": 14000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "pastaliano-el-rehab-3",
+        "name": "Dessert cup",
+        "category": "Desserts",
+        "description": "A sweet dessert",
+        "priceMinor": 7000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "spago-mohandiseen",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by International, Desserts, Pasta, American, Sandwiches.",
+    "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 25,
+    "deliveryMinutesMax": 40,
+    "menu": [
+      {
+        "id": "spago-mohandiseen-1",
+        "name": "Rice bowl",
+        "category": "International",
+        "description": "Rice with vegetables and sauce",
+        "priceMinor": 12000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "spago-mohandiseen-2",
+        "name": "Dessert cup",
+        "category": "Desserts",
+        "description": "A sweet dessert",
+        "priceMinor": 7000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "spago-mohandiseen-3",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "spago-mohandiseen-4",
+        "name": "Loaded fries",
+        "category": "American",
+        "description": "Fries with cheese",
+        "priceMinor": 8500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "spago-mohandiseen-5",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "tagen-setto-nasr-city",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Convenience Store, Electronics.",
+    "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 30,
+    "deliveryMinutesMax": 45,
+    "menu": [
+      {
+        "id": "tagen-setto-nasr-city-1",
+        "name": "Snack pack",
+        "category": "Convenience Store",
+        "description": "A selection of packaged snacks",
+        "priceMinor": 5500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "tagen-setto-nasr-city-2",
+        "name": "Charging cable",
+        "category": "Electronics",
+        "description": "A basic charging cable",
+        "priceMinor": 8500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "potasta-roushdy",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Pasta, Baked potatoes, Italian.",
+    "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 35,
+    "deliveryMinutesMax": 50,
+    "menu": [
+      {
+        "id": "potasta-roushdy-1",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "potasta-roushdy-2",
+        "name": "Baked potato",
+        "category": "Baked Potatoes",
+        "description": "Baked potato with cheese",
+        "priceMinor": 10000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "potasta-roushdy-3",
+        "name": "Herb pasta",
+        "category": "Italian",
+        "description": "Pasta with herbs and tomato",
+        "priceMinor": 11500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "pinoy-filipino-restaurant-maadi",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Asian, Desserts, Breakfast.",
+    "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 40,
+    "deliveryMinutesMax": 55,
+    "menu": [
+      {
+        "id": "pinoy-filipino-restaurant-maadi-1",
+        "name": "Vegetable noodles",
+        "category": "Asian",
+        "description": "Noodles with vegetables",
+        "priceMinor": 11500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "pinoy-filipino-restaurant-maadi-2",
+        "name": "Dessert cup",
+        "category": "Desserts",
+        "description": "A sweet dessert",
+        "priceMinor": 7000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "pinoy-filipino-restaurant-maadi-3",
+        "name": "Breakfast plate",
+        "category": "Breakfast",
+        "description": "Eggs, bread and vegetables",
+        "priceMinor": 10000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "waffle-joint-saba-basha",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Desserts, Pasta.",
+    "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 25,
+    "deliveryMinutesMax": 40,
+    "menu": [
+      {
+        "id": "waffle-joint-saba-basha-1",
+        "name": "Dessert cup",
+        "category": "Desserts",
+        "description": "A sweet dessert",
+        "priceMinor": 7000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "waffle-joint-saba-basha-2",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "china-house-san-stefano",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Chinese, Asian, Indian, Sushi.",
+    "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 30,
+    "deliveryMinutesMax": 45,
+    "menu": [
+      {
+        "id": "china-house-san-stefano-1",
+        "name": "Vegetable fried rice",
+        "category": "Chinese",
+        "description": "Rice with mixed vegetables",
+        "priceMinor": 10500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "china-house-san-stefano-2",
+        "name": "Vegetable noodles",
+        "category": "Asian",
+        "description": "Noodles with vegetables",
+        "priceMinor": 11500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "china-house-san-stefano-3",
+        "name": "Vegetable curry",
+        "category": "Indian",
+        "description": "Spiced vegetables with rice",
+        "priceMinor": 13500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "china-house-san-stefano-4",
+        "name": "Sushi rolls",
+        "category": "Sushi",
+        "description": "Rice and vegetable rolls",
+        "priceMinor": 14500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "munchies-madness-semouha",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Desserts, Cakes.",
+    "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 35,
+    "deliveryMinutesMax": 50,
+    "menu": [
+      {
+        "id": "munchies-madness-semouha-1",
+        "name": "Dessert cup",
+        "category": "Desserts",
+        "description": "A sweet dessert",
+        "priceMinor": 7000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "munchies-madness-semouha-2",
+        "name": "Cake slice",
+        "category": "Cakes",
+        "description": "A slice of cake",
+        "priceMinor": 7500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "china-house-semouha",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Chinese, Asian, Indian, Sushi.",
+    "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 40,
+    "deliveryMinutesMax": 55,
+    "menu": [
+      {
+        "id": "china-house-semouha-1",
+        "name": "Vegetable fried rice",
+        "category": "Chinese",
+        "description": "Rice with mixed vegetables",
+        "priceMinor": 10500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "china-house-semouha-2",
+        "name": "Vegetable noodles",
+        "category": "Asian",
+        "description": "Noodles with vegetables",
+        "priceMinor": 11500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "china-house-semouha-3",
+        "name": "Vegetable curry",
+        "category": "Indian",
+        "description": "Spiced vegetables with rice",
+        "priceMinor": 13500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "china-house-semouha-4",
+        "name": "Sushi rolls",
+        "category": "Sushi",
+        "description": "Rice and vegetable rolls",
+        "priceMinor": 14500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "el-forsan-koshari-el-zeitoun",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by grills, Egyptian, Sandwiches.",
+    "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 25,
+    "deliveryMinutesMax": 40,
+    "menu": [
+      {
+        "id": "el-forsan-koshari-el-zeitoun-1",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "el-forsan-koshari-el-zeitoun-2",
+        "name": "Koshari bowl",
+        "category": "Egyptian",
+        "description": "Rice, lentils, pasta and tomato sauce",
+        "priceMinor": 9000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "el-forsan-koshari-el-zeitoun-3",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "steak-out-maadi",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Grills, Pasta, Fish & Seafood.",
+    "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 30,
+    "deliveryMinutesMax": 45,
+    "menu": [
+      {
+        "id": "steak-out-maadi-1",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "steak-out-maadi-2",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "steak-out-maadi-3",
+        "name": "Seafood plate",
+        "category": "Fish & Seafood",
+        "description": "Seasoned seafood with rice",
+        "priceMinor": 19000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "remy-sidi-bishr",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Burgers, Sandwiches, Fast Food, Crepes.",
+    "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 35,
+    "deliveryMinutesMax": 50,
+    "menu": [
+      {
+        "id": "remy-sidi-bishr-1",
+        "name": "Classic burger",
+        "category": "Burgers",
+        "description": "Burger with lettuce and tomato",
+        "priceMinor": 12500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "remy-sidi-bishr-2",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "remy-sidi-bishr-3",
+        "name": "Fries",
+        "category": "Fast Food",
+        "description": "Seasoned potato fries",
+        "priceMinor": 5000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "remy-sidi-bishr-4",
+        "name": "Cheese crepe",
+        "category": "Crepes",
+        "description": "A savory cheese crepe",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "tacos-nasr-city",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Mexican.",
+    "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 40,
+    "deliveryMinutesMax": 55,
+    "menu": [
+      {
+        "id": "tacos-nasr-city-1",
+        "name": "Bean tacos",
+        "category": "Mexican",
+        "description": "Tacos with beans and vegetables",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "tacos-nasr-city-2",
+        "name": "Bottled water",
+        "category": "Drinks",
+        "description": "A bottle of water",
+        "priceMinor": 2500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "salad-store",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Healthy, Sandwiches, Seyami, Grills, Breakfast, Beverages, Vegetarian, Salad.",
+    "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 25,
+    "deliveryMinutesMax": 40,
+    "menu": [
+      {
+        "id": "salad-store-1",
+        "name": "Fresh salad bowl",
+        "category": "Healthy",
+        "description": "Mixed vegetables and dressing",
+        "priceMinor": 9000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "salad-store-2",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "salad-store-3",
+        "name": "Plant-based bowl",
+        "category": "Seyami",
+        "description": "Vegetables and rice",
+        "priceMinor": 9000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "salad-store-4",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "salad-store-5",
+        "name": "Breakfast plate",
+        "category": "Breakfast",
+        "description": "Eggs, bread and vegetables",
+        "priceMinor": 10000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "salad-store-6",
+        "name": "Fresh juice",
+        "category": "Beverages",
+        "description": "A glass of fruit juice",
+        "priceMinor": 5500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "salad-store-7",
+        "name": "Vegetable plate",
+        "category": "Vegetarian",
+        "description": "Seasonal vegetables",
+        "priceMinor": 9000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "salad-store-8",
+        "name": "Garden salad",
+        "category": "Salad",
+        "description": "Lettuce, cucumber and tomato",
+        "priceMinor": 8000,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "estoda-masaken-sheraton",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Pizza, Pasta, Italian, Sandwiches.",
+    "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 30,
+    "deliveryMinutesMax": 45,
+    "menu": [
+      {
+        "id": "estoda-masaken-sheraton-1",
+        "name": "Cheese pizza",
+        "category": "Pizza",
+        "description": "Tomato sauce and cheese",
+        "priceMinor": 14000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "estoda-masaken-sheraton-2",
+        "name": "Tomato pasta",
+        "category": "Pasta",
+        "description": "Pasta with tomato sauce",
+        "priceMinor": 11000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "estoda-masaken-sheraton-3",
+        "name": "Herb pasta",
+        "category": "Italian",
+        "description": "Pasta with herbs and tomato",
+        "priceMinor": 11500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "estoda-masaken-sheraton-4",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "limozin-nasr-city",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Egyptian, Grills.",
+    "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 35,
+    "deliveryMinutesMax": 50,
+    "menu": [
+      {
+        "id": "limozin-nasr-city-1",
+        "name": "Koshari bowl",
+        "category": "Egyptian",
+        "description": "Rice, lentils, pasta and tomato sauce",
+        "priceMinor": 9000,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "limozin-nasr-city-2",
+        "name": "Grilled chicken plate",
+        "category": "Grills",
+        "description": "Grilled chicken with rice",
+        "priceMinor": 15500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  },
+  {
+    "id": "mazagat-maadi",
+    "logoUrl": null,
+    "description": "An illustrative selection inspired by Italian, Sandwiches.",
+    "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
+    "deliveryMinutesMin": 40,
+    "deliveryMinutesMax": 55,
+    "menu": [
+      {
+        "id": "mazagat-maadi-1",
+        "name": "Herb pasta",
+        "category": "Italian",
+        "description": "Pasta with herbs and tomato",
+        "priceMinor": 11500,
+        "currency": "EGP",
+        "imageUrl": null
+      },
+      {
+        "id": "mazagat-maadi-2",
+        "name": "Chicken sandwich",
+        "category": "Sandwiches",
+        "description": "Chicken and vegetables in bread",
+        "priceMinor": 9500,
+        "currency": "EGP",
+        "imageUrl": null
+      }
+    ]
+  }
+]

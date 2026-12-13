@@ -12,7 +12,7 @@ Given('the restaurant catalog contains long details', async ({ page }) => {
   await page.route('**/api/restaurants?*', async route => {
     const search = new URL(route.request().url()).searchParams.get('search')
     await route.fulfill({ json: {
-      items: search ? [] : [{ id: '1', name: 'A'.repeat(200), cuisine: 'B'.repeat(200), location: 'C'.repeat(200) }],
+      items: search ? [] : [{ id: '1', name: 'A'.repeat(200), cuisine: 'B'.repeat(200), location: 'C'.repeat(200), logoUrl: null, sampleData: false }],
       page: 0, totalPages: search ? 0 : 1, totalElements: search ? 0 : 1,
     } })
   })
@@ -57,6 +57,8 @@ async function mockCatalog(page: import('@playwright/test').Page, failFirst: boo
       name: pageNumber === 0 ? 'Alpha' : 'Beta',
       cuisine: 'Italian',
       location: 'Cairo',
+      logoUrl: null,
+      sampleData: false,
     }]
     await route.fulfill({ json: {
       items, page: pageNumber, totalPages: search === 'missing' ? 0 : search ? 1 : 2,

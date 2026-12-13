@@ -120,9 +120,54 @@ h1 {
 }
 
 .restaurants-page,
-.restaurant-card {
+.restaurant-card,
+.restaurant-details,
+.menu-card {
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.catalog-image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--mantine-radius-md);
+}
+
+.catalog-image--restaurant {
+  width: min(100%, 8rem);
+  aspect-ratio: 1;
+}
+
+.catalog-image--food {
+  aspect-ratio: 16 / 9;
+}
+
+.catalog-image--placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: var(--qb-border);
+  color: var(--qb-text);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.restaurant-details-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.restaurant-details-header > div {
+  min-width: 0;
+}
+
+.menu-card {
+  gap: 1rem;
 }
 
 .restaurant-search-field {

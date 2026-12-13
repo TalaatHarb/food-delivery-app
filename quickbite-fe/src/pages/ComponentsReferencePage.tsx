@@ -16,6 +16,7 @@ import {
   UiTitle,
 } from '../components/ui'
 import { UiSelect, UiTextarea, UiTextInput } from '../components/form-controls'
+import { UiImage } from '../components/UiImage'
 import { useDisclosure } from '@mantine/hooks'
 
 const layoutExample = `<UiSimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
@@ -66,6 +67,7 @@ export default function ComponentsReferencePage() {
               </UiCard>
             ))}
           </UiSimpleGrid>
+          <UiImage id="reference-image-placeholder" src={null} kind="restaurant" />
         </UiStack>
       </section>
 

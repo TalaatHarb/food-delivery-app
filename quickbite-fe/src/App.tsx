@@ -6,6 +6,7 @@ import { AppSidebar } from './components/AppSidebar'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RestaurantsPage } from './pages/RestaurantsPage'
+import { RestaurantPage } from './pages/RestaurantPage'
 import './App.css'
 
 const ComponentsReferencePage = import.meta.env.DEV
@@ -22,6 +23,7 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/restaurants" element={<RestaurantsPage />} />
+            <Route path="/restaurants/:id" element={<RestaurantPage />} />
             {ComponentsReferencePage && (
               <Route
                 path="/dev/components"

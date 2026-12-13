@@ -1,8 +1,10 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { UiTextInput } from '../components/form-controls'
+import { UiImage } from '../components/UiImage'
 import { UiAlert, UiButton, UiCard, UiGroup, UiSimpleGrid, UiStack, UiText, UiTitle } from '../components/ui'
 
-type Restaurant = { id: string; name: string; cuisine: string; location: string }
+type Restaurant = { id: string; name: string; cuisine: string; location: string; logoUrl: string | null; sampleData: boolean }
 type RestaurantPage = { items: Restaurant[]; page: number; totalPages: number; totalElements: number }
 type LoadState = { status: 'loading' } | { status: 'error' } | { status: 'loaded'; data: RestaurantPage }
 
@@ -12,7 +14,8 @@ function isRestaurantPage(value: unknown): value is RestaurantPage {
   return Array.isArray(data.items) && data.items.every((item: unknown) => {
     if (typeof item !== 'object' || item === null) return false
     const restaurant = item as Record<string, unknown>
-    return ['id', 'name', 'cuisine', 'location'].every(key => typeof restaurant[key] === 'string')
+    return ['id', 'name', 'cuisine', 'location'].every(key => typeof restaurant[key] === 'string') &&
+      (restaurant.logoUrl === null || typeof restaurant.logoUrl === 'string') && typeof restaurant.sampleData === 'boolean'
   }) && Number.isSafeInteger(data.page) && Number.isSafeInteger(data.totalPages) &&
     Number.isSafeInteger(data.totalElements) && Number(data.page) >= 0 &&
     Number(data.totalPages) >= 0 && Number(data.totalElements) >= 0
@@ -86,9 +89,11 @@ export function RestaurantsPage() {
               <UiSimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
                 {state.data.items.map(restaurant => (
                   <UiCard key={restaurant.id} component="article" withBorder radius="md" padding="lg" className="restaurant-card">
-                    <UiTitle order={2} size="h3">{restaurant.name}</UiTitle>
+                    <UiImage src={restaurant.logoUrl} kind="restaurant" />
+                    <UiTitle order={2} size="h3"><Link to={`/restaurants/${encodeURIComponent(restaurant.id)}`}>{restaurant.name}</Link></UiTitle>
                     <UiText>{restaurant.cuisine}</UiText>
                     <UiText c="dimmed">{restaurant.location}</UiText>
+                    {restaurant.sampleData && <UiText size="sm">Sample data</UiText>}
                   </UiCard>
                 ))}
               </UiSimpleGrid>

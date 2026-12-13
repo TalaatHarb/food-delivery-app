@@ -4,3 +4,22 @@ CREATE TABLE IF NOT EXISTS restaurants (
     cuisine VARCHAR(200) NOT NULL,
     location VARCHAR(200) NOT NULL
 );
+
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS logo_url VARCHAR(1000);
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS description VARCHAR(1000);
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS opening_hours VARCHAR(200);
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS delivery_minutes_min INTEGER;
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS delivery_minutes_max INTEGER;
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS sample_data BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE TABLE IF NOT EXISTS menu_items (
+    id VARCHAR(80) PRIMARY KEY,
+    restaurant_id VARCHAR(36) NOT NULL REFERENCES restaurants(id) ON DELETE CASCADE,
+    name VARCHAR(200) NOT NULL,
+    category VARCHAR(200) NOT NULL,
+    description VARCHAR(1000),
+    price_minor INTEGER NOT NULL CHECK (price_minor >= 0),
+    currency VARCHAR(3) NOT NULL,
+    image_url VARCHAR(1000),
+    sample_data BOOLEAN NOT NULL DEFAULT FALSE
+);
