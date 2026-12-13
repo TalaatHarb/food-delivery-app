@@ -27,7 +27,7 @@ The frontend is served by unprivileged NGINX, with SPA route fallback and cache 
 
 - A Kubernetes cluster, `kubectl`, NGINX Ingress with class `nginx`, and cert-manager with an existing `letsencrypt-prod` ClusterIssuer.
 - DNS records for `quickbite.talaatharb.net` and `quickbite-uaa.talaatharb.net` pointing to the ingress controller.
-- A default StorageClass that provisions three 10Gi ReadWriteOnce volumes (two databases and the object store).
+- A default StorageClass that provisions three 10Gi ReadWriteOnce volumes (two databases and the object store), or separately provisioned matching PVs.
 - Published GHCR images. Make the packages publicly readable or configure `imagePullSecrets` on the app Deployments using a separately created registry Secret.
 
 The manifests are a single-replica starting point, not a high-availability production platform. PostgreSQL and object-store volumes persist across pod restarts. Configure backups, restore procedures, monitoring, network policies, and database least-privilege accounts before handling real customer data. The official PostgreSQL image's initialization user has superuser privileges; do not use that account for application traffic in a hardened deployment.
@@ -107,7 +107,28 @@ Existing database Secrets may still contain `POSTGRES_DB` from the earlier setup
 
 ## Object storage and images
 
-The single-node SeaweedFS `object-store` StatefulSet exposes a private S3-compatible Service and uses a dynamically provisioned 10Gi PVC, `data-object-store-0`. Master, volume, and filer metadata are stored under `/data` on that PVC. Replication is disabled (`000`); there is no redundancy. Back up the volume and test restores. Do not delete the PVC during application updates. SeaweedFS is used because the open-source MinIO server is no longer maintained.
+The single-node SeaweedFS `object-store` StatefulSet exposes a private S3-compatible Service and requests a 10Gi PVC, `data-object-store-0`. With a default dynamic StorageClass, its PV is provisioned automatically. Master, volume, and filer metadata are stored under `/data` on that PVC. Replication is disabled (`000`); there is no redundancy. Back up the volume and test restores. Do not delete the PVC during application updates. SeaweedFS is used because the open-source MinIO server is no longer maintained.
+
+### Static local volume
+
+If the cluster has no dynamic provisioner or default StorageClass, the claim remains pending until a matching PV is provided. For the existing single-node setup, [quickbite-object-store-local-pv.yaml](k8s/quickbite-object-store-local-pv.yaml) defines a retained local PV reserved for `data-object-store-0`, with the same node affinity as the database PVs. It is not included in the Kustomize bundle. Before using it:
+
+1. Confirm the node name and filesystem path in the manifest match the intended node and storage location. Use a dedicated directory and ensure the filesystem has at least 10Gi free; Kubernetes does not enforce the local PV's declared capacity.
+2. On that node, create a **new, empty** directory owned by the object-store UID and GID:
+
+   ```sh
+   sudo install -d -m 0750 -o 10001 -g 10001 /var/lib/quickbite/object-store
+   ```
+
+3. If the pending claim has no StorageClass, apply the PV separately and check the claim and StatefulSet:
+
+   ```powershell
+   kubectl apply -f .\infrastructure\k8s\quickbite-object-store-local-pv.yaml
+   kubectl -n quickbite get pvc data-object-store-0
+   kubectl -n quickbite rollout status statefulset/object-store
+   ```
+
+This PV has an empty `storageClassName` and only matches a claim without a StorageClass. Inspect the claim and provisioner events with `kubectl -n quickbite describe pvc data-object-store-0` if it remains pending; do not delete an existing claim or PV to force a match. Local storage is tied to this node and requires separate backups.
 
 The S3 gateway is not exposed by ingress. The included NetworkPolicy permits only the backend pod to reach its S3 port and blocks other object-store ports; **it requires a CNI that enforces NetworkPolicy**. Internal cluster traffic is unencrypted HTTP, so deploy transport encryption and stronger network isolation before handling sensitive files. The SeaweedFS filer and volume APIs are not independently authenticated; do not expose them. S3 credentials are required, and the backend uses the bucket-scoped read-only identity. The administrator identity is for provisioning and uploads only. Rotate credentials in both the Secret's JSON and reader keys together, then restart the object-store and backend workloads.
 
