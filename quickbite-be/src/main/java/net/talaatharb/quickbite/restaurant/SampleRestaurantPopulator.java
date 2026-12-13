@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,7 @@ import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
+@Order(10)
 @ConditionalOnProperty(name = "quickbite.populate-test-data", havingValue = "true", matchIfMissing = true)
 class SampleRestaurantPopulator implements CommandLineRunner {
 	private static final Logger log = LoggerFactory.getLogger(SampleRestaurantPopulator.class);

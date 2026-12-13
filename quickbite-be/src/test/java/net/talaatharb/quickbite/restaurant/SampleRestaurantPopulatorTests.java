@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import software.amazon.awssdk.services.s3.S3Client;
 
 class SampleRestaurantPopulatorTests {
 
@@ -16,6 +18,7 @@ class SampleRestaurantPopulatorTests {
 	class WhenFlagIsUndefined {
 		@Autowired JdbcTemplate jdbc;
 		@Autowired SampleRestaurantPopulator populator;
+		@MockitoBean(name = "sampleImageS3Client") S3Client writer;
 
 		@Test
 		void refreshesSampleDataWithoutDuplicatingIt() throws Exception {
@@ -61,6 +64,7 @@ class SampleRestaurantPopulatorTests {
 		@Test
 		void leavesCatalogEmpty() {
 			assertThat(context.getBeansOfType(SampleRestaurantPopulator.class)).isEmpty();
+			assertThat(context.getBeansOfType(SampleFoodImagePopulator.class)).isEmpty();
 			assertThat(jdbc.queryForObject("select count(*) from restaurants", Long.class)).isZero();
 		}
 	}

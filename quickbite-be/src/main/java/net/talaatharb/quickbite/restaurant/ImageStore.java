@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 
@@ -25,7 +26,7 @@ class ImageStore {
 	private final ObjectProvider<S3Client> clients;
 	private final String bucket;
 
-	ImageStore(ObjectProvider<S3Client> clients, @Value("${quickbite.storage.bucket:quickbite-images}") String bucket) {
+	ImageStore(@Qualifier("s3Client") ObjectProvider<S3Client> clients, @Value("${quickbite.storage.bucket:quickbite-images}") String bucket) {
 		this.clients = clients;
 		this.bucket = bucket;
 	}

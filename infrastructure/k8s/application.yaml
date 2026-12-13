@@ -51,6 +51,18 @@ spec:
                 secretKeyRef:
                   name: object-store
                   key: secret-key
+            - name: QUICKBITE_STORAGE_SAMPLE_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: sample-access-key
+                  optional: true
+            - name: QUICKBITE_STORAGE_SAMPLE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: sample-secret-key
+                  optional: true
           startupProbe:
             httpGet:
               path: /actuator/health/liveness
