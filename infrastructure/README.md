@@ -61,7 +61,7 @@ Copy the [Secret example](secrets.example.yaml) to an ignored local file:
 Copy-Item .\infrastructure\secrets.example.yaml .\infrastructure\secrets.local.yaml
 ```
 
-Replace every placeholder in `secrets.local.yaml` with your chosen usernames and independently generated passwords. In `object-store`, the reader access and secret keys must match their corresponding values inside `config.json`; the administrator keys must be different. The JSON must remain valid. Then create the Secrets:
+Replace every placeholder in `secrets.local.yaml` with your chosen usernames and independently generated passwords. In `object-store`, the reader and sample-writer access and secret keys must match their corresponding values inside `config.json`; use distinct credentials for the administrator, reader, and sample writer. The JSON must remain valid. Then create the Secrets:
 
 ```powershell
 kubectl apply -f .\infrastructure\secrets.local.yaml
@@ -133,6 +133,8 @@ This PV has an empty `storageClassName` and only matches a claim without a Stora
 The S3 gateway is not exposed by ingress. The included NetworkPolicy permits only the backend pod to reach its S3 port and blocks other object-store ports; **it requires a CNI that enforces NetworkPolicy**. Internal cluster traffic is unencrypted HTTP, so deploy transport encryption and stronger network isolation before handling sensitive files. The SeaweedFS filer and volume APIs are not independently authenticated; do not expose them. S3 credentials are required, and the backend uses the bucket-scoped read-only identity. The administrator identity is for provisioning and uploads only. Rotate credentials in both the Secret's JSON and reader keys together, then restart the object-store and backend workloads.
 
 The `quickbite-images` bucket is created at startup. To upload, use a trusted administrator machine with an S3-compatible client and an admin credential profile, temporarily port-forwarding the service:
+
+When `QUICKBITE_POPULATE_TEST_DATA=true` (or undefined), the backend uploads its bundled illustrative food images and restaurant logos automatically. Supply `sample-access-key` and `sample-secret-key` in the object-store Secret, matching the `sample-image-writer` identity in `config.json`. Its permissions are restricted to writing `quickbite-images/sample-food/*` and `quickbite-images/sample-logos/*`; ordinary image reads still use the separate read-only identity. Add the logo permission to an existing writer before enabling logo seeding. Missing writer credentials or storage failures prevent startup. With seeding disabled, writer keys are optional. Apply updated Secrets and restart both workloads when changing the identity or its permissions.
 
 ```powershell
 kubectl -n quickbite port-forward service/object-store 18333:8333

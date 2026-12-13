@@ -1,0 +1,509 @@
+[
+  {
+    "name": "Baked potato",
+    "resource": "images/baked-potato.png",
+    "objectKey": "sample-food/baked-potato.png",
+    "contentType": "image/png",
+    "sha256": "23ee104e09c3f702cf9e762dc5582fd52beec2265b13ff4fa2f53cc8bf22b574",
+    "model": "sd15",
+    "seed": 2201,
+    "prompt": "Professional food photography of baked potato, baked potato with cheese, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "potasta-roushdy-2"
+    ]
+  },
+  {
+    "name": "Bean tacos",
+    "resource": "images/bean-tacos.png",
+    "objectKey": "sample-food/bean-tacos.png",
+    "contentType": "image/png",
+    "sha256": "aade5bf1cc541c6b4deb06f15dc0a0613fefd927808510c9321ba77ba2405d06",
+    "model": "sd15",
+    "seed": 2202,
+    "prompt": "Professional food photography of bean tacos, tacos with beans and vegetables, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "tacos-nasr-city-1"
+    ]
+  },
+  {
+    "name": "Bottled water",
+    "resource": "images/bottled-water.png",
+    "objectKey": "sample-food/bottled-water.png",
+    "contentType": "image/png",
+    "sha256": "cb9ab6fe16dcc53069a0c843dfb9686becd9643110b948a98cb7f147baf7da99",
+    "model": "sd15",
+    "seed": 2203,
+    "prompt": "Product photograph of one transparent unbranded plastic water bottle filled with clear colorless drinking water, blue screw cap, condensation droplets, bottle standing upright alone on a neutral tabletop, natural daylight, no label, no text, no other objects",
+    "menuItemIds": [
+      "tacos-nasr-city-2"
+    ]
+  },
+  {
+    "name": "Breakfast plate",
+    "resource": "images/breakfast-plate.png",
+    "objectKey": "sample-food/breakfast-plate.png",
+    "contentType": "image/png",
+    "sha256": "220b0968b8084979b095db8c5104c507b5650ccfd20c4fd07bf3a21a29a56c94",
+    "model": "sd15",
+    "seed": 2204,
+    "prompt": "Professional food photography of breakfast plate, eggs, bread and vegetables, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "pinoy-filipino-restaurant-maadi-3",
+      "salad-store-5"
+    ]
+  },
+  {
+    "name": "Cake slice",
+    "resource": "images/cake-slice.png",
+    "objectKey": "sample-food/cake-slice.png",
+    "contentType": "image/png",
+    "sha256": "c0ffa6d3d97f7f968b221abe50d6e76ba4d3e848d70031efbb2506b1c5448a6d",
+    "model": "sd15",
+    "seed": 2205,
+    "prompt": "Professional food photography of cake slice, a slice of cake, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "munchies-madness-semouha-2"
+    ]
+  },
+  {
+    "name": "Cheese crepe",
+    "resource": "images/cheese-crepe.png",
+    "objectKey": "sample-food/cheese-crepe.png",
+    "contentType": "image/png",
+    "sha256": "e02ff0805758e3bc37f9323a5a936eb68b2c52ec8375be12156f1f304714e278",
+    "model": "sd15",
+    "seed": 2206,
+    "prompt": "Professional food photography of cheese crepe, a savory cheese crepe, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "remy-sidi-bishr-4"
+    ]
+  },
+  {
+    "name": "Cheese pizza",
+    "resource": "images/cheese-pizza.png",
+    "objectKey": "sample-food/cheese-pizza.png",
+    "contentType": "image/png",
+    "sha256": "8fd991688f839b3d2cf976ee25b7e223421662235dca21e60db4abdc926b2d35",
+    "model": "sd15",
+    "seed": 2207,
+    "prompt": "Professional food photography of cheese pizza, tomato sauce and cheese, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "al-sawy-hadayek-al-ahram-1",
+      "pastaliano-el-rehab-2",
+      "estoda-masaken-sheraton-1"
+    ]
+  },
+  {
+    "name": "Chicken mandi",
+    "resource": "images/chicken-mandi.png",
+    "objectKey": "sample-food/chicken-mandi.png",
+    "contentType": "image/png",
+    "sha256": "f09a6b811aa2d934cea7d021abb5cbf5fa6d0f0187da0281df41d3d9bf664983",
+    "model": "sd15",
+    "seed": 2208,
+    "prompt": "Professional food photography of chicken mandi, spiced rice and chicken, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "hadrmout-heliopolis-2"
+    ]
+  },
+  {
+    "name": "Chicken rice bowl",
+    "resource": "images/chicken-rice-bowl.png",
+    "objectKey": "sample-food/chicken-rice-bowl.png",
+    "contentType": "image/png",
+    "sha256": "b2c8c3dbaad13101431767935b5107606b2b39e50370acb0e0a01a01049fce54",
+    "model": "sd15",
+    "seed": 2209,
+    "prompt": "Professional food photography of chicken rice bowl, chicken and rice, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "lan-yuan-maadi-2",
+      "hadrmout-heliopolis-3",
+      "raoucha-and-kandahar-mohandiseen-4"
+    ]
+  },
+  {
+    "name": "Chicken sandwich",
+    "resource": "images/chicken-sandwich.png",
+    "objectKey": "sample-food/chicken-sandwich.png",
+    "contentType": "image/png",
+    "sha256": "244726ddc44c704818416ff60243484038dcb747db904708c8df082a77feb63f",
+    "model": "sd15",
+    "seed": 2210,
+    "prompt": "Professional food photography of chicken sandwich, chicken and vegetables in bread, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "abou-ramy-nasr-city-1",
+      "dawar-farah-mohandiseen-2",
+      "planet-africa-city-stars-2",
+      "chicken-wempy1-5",
+      "spago-mohandiseen-5",
+      "el-forsan-koshari-el-zeitoun-3",
+      "remy-sidi-bishr-2",
+      "salad-store-2",
+      "estoda-masaken-sheraton-4",
+      "mazagat-maadi-2"
+    ]
+  },
+  {
+    "name": "Classic burger",
+    "resource": "images/classic-burger.png",
+    "objectKey": "sample-food/classic-burger.png",
+    "contentType": "image/png",
+    "sha256": "151fddd2f3ecf0648c88d0df48e118f4d7be00517b755b0b86e8e5f9e7d3ffdf",
+    "model": "sd15",
+    "seed": 2211,
+    "prompt": "Professional food photography of classic burger, burger with lettuce and tomato, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "chicken-wempy1-1",
+      "remy-sidi-bishr-1"
+    ]
+  },
+  {
+    "name": "Dessert cup",
+    "resource": "images/dessert-cup.png",
+    "objectKey": "sample-food/dessert-cup.png",
+    "contentType": "image/png",
+    "sha256": "3b9e0453b32f88b05200076ebdc3e6b2bb8a9c9555d75b4772c9b0bebf6285c4",
+    "model": "sd15",
+    "seed": 2212,
+    "prompt": "Professional food photography of dessert cup, a sweet dessert, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "pastaliano-el-rehab-3",
+      "spago-mohandiseen-2",
+      "pinoy-filipino-restaurant-maadi-2",
+      "waffle-joint-saba-basha-1",
+      "munchies-madness-semouha-1"
+    ]
+  },
+  {
+    "name": "Fresh juice",
+    "resource": "images/fresh-juice.png",
+    "objectKey": "sample-food/fresh-juice.png",
+    "contentType": "image/png",
+    "sha256": "6b98bafa34f5e89a5c72041d2df5ea58ce18d0a5c432e99d47f0e745fa0f9e31",
+    "model": "sd15",
+    "seed": 2213,
+    "prompt": "Professional food photography of fresh juice, a glass of fruit juice, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "salad-store-6"
+    ]
+  },
+  {
+    "name": "Fresh salad bowl",
+    "resource": "images/fresh-salad-bowl.png",
+    "objectKey": "sample-food/fresh-salad-bowl.png",
+    "contentType": "image/png",
+    "sha256": "cd2f0d38e3a3d88009101a5a0eff31e82905c04614d1615e8c0ba38524bae257",
+    "model": "sd15",
+    "seed": 2214,
+    "prompt": "Professional food photography of fresh salad bowl, mixed vegetables and dressing, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "indira-city-stars-2",
+      "salad-store-1"
+    ]
+  },
+  {
+    "name": "Fried chicken meal",
+    "resource": "images/fried-chicken-meal.png",
+    "objectKey": "sample-food/fried-chicken-meal.png",
+    "contentType": "image/png",
+    "sha256": "9d9732a011e4fe7b7d16ddecb679672188f403b1412986dffbda1e2664750f01",
+    "model": "sd15",
+    "seed": 2215,
+    "prompt": "Professional food photography of fried chicken meal, crispy chicken and fries, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "chicken-wempy1-3"
+    ]
+  },
+  {
+    "name": "Fries",
+    "resource": "images/fries.png",
+    "objectKey": "sample-food/fries.png",
+    "contentType": "image/png",
+    "sha256": "9952e11d6ca825a0bd6ca8ccd14f3f2e246a78f2b0c5ad70c4deb29b2912451f",
+    "model": "sd15",
+    "seed": 2216,
+    "prompt": "Professional food photography of fries, seasoned potato fries, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "remy-sidi-bishr-3"
+    ]
+  },
+  {
+    "name": "Garden salad",
+    "resource": "images/garden-salad.png",
+    "objectKey": "sample-food/garden-salad.png",
+    "contentType": "image/png",
+    "sha256": "ed85caf28602a4c08cfe12783be25bc77e59276fbd8426c6d5d96e2f3b3499db",
+    "model": "sd15",
+    "seed": 2217,
+    "prompt": "Professional food photography of garden salad, lettuce, cucumber and tomato, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "salad-store-8"
+    ]
+  },
+  {
+    "name": "Grilled chicken plate",
+    "resource": "images/grilled-chicken-plate.png",
+    "objectKey": "sample-food/grilled-chicken-plate.png",
+    "contentType": "image/png",
+    "sha256": "bba8ae1289d5d092de387b4ffca05e624bd386aee2eb4f2e8bb06a8ee0ca3c93",
+    "model": "sd15",
+    "seed": 2218,
+    "prompt": "Professional food photography of grilled chicken plate, grilled chicken with rice, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "dawar-farah-mohandiseen-3",
+      "al-sawy-hadayek-al-ahram-2",
+      "hadrmout-heliopolis-1",
+      "chicken-wempy1-2",
+      "raoucha-and-kandahar-mohandiseen-3",
+      "el-forsan-koshari-el-zeitoun-1",
+      "steak-out-maadi-1",
+      "salad-store-4",
+      "limozin-nasr-city-2"
+    ]
+  },
+  {
+    "name": "Herb pasta",
+    "resource": "images/herb-pasta.png",
+    "objectKey": "sample-food/herb-pasta.png",
+    "contentType": "image/png",
+    "sha256": "b78c146e81942826922c2e8d089df9a8e36aededebb99a150322215d6b56db3d",
+    "model": "sd15",
+    "seed": 2219,
+    "prompt": "Professional food photography of herb pasta, pasta with herbs and tomato, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "potasta-roushdy-3",
+      "estoda-masaken-sheraton-3",
+      "mazagat-maadi-1"
+    ]
+  },
+  {
+    "name": "Koshari bowl",
+    "resource": "images/koshari-bowl.png",
+    "objectKey": "sample-food/koshari-bowl.png",
+    "contentType": "image/png",
+    "sha256": "af303778bccccd03eb0812918282aca0b8ae168329c828a99fe76680bebd8340",
+    "model": "sd15",
+    "seed": 2220,
+    "prompt": "Professional food photography of koshari bowl, rice, lentils, pasta and tomato sauce, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "dawar-farah-mohandiseen-1",
+      "el-forsan-koshari-el-zeitoun-2",
+      "limozin-nasr-city-1"
+    ]
+  },
+  {
+    "name": "Loaded fries",
+    "resource": "images/loaded-fries.png",
+    "objectKey": "sample-food/loaded-fries.png",
+    "contentType": "image/png",
+    "sha256": "307dfba9c6640a460dfaaa98637f43bcfd31f31ef39fb59051bb0da72a36c517",
+    "model": "sd15",
+    "seed": 2221,
+    "prompt": "Professional food photography of loaded fries, fries with cheese, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "spago-mohandiseen-4"
+    ]
+  },
+  {
+    "name": "Mezze plate",
+    "resource": "images/mezze-plate.png",
+    "objectKey": "sample-food/mezze-plate.png",
+    "contentType": "image/png",
+    "sha256": "2591e57f851d02ec609120bfb50dfcd9856e76715ab1c328c7127d452d607193",
+    "model": "sd15",
+    "seed": 2222,
+    "prompt": "Professional food photography of mezze plate, a selection of dips and bread, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "taboon-zamalek-1",
+      "raoucha-and-kandahar-mohandiseen-2"
+    ]
+  },
+  {
+    "name": "Plant-based bowl",
+    "resource": "images/plant-based-bowl.png",
+    "objectKey": "sample-food/plant-based-bowl.png",
+    "contentType": "image/png",
+    "sha256": "3ba083dfc14cd1968e9239033c2b2907f152e5ad31f565b5893003a5caae78aa",
+    "model": "sd15",
+    "seed": 2223,
+    "prompt": "Professional food photography of plant-based bowl, vegetables and rice, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "salad-store-3"
+    ]
+  },
+  {
+    "name": "Rice bowl",
+    "resource": "images/rice-bowl.png",
+    "objectKey": "sample-food/rice-bowl.png",
+    "contentType": "image/png",
+    "sha256": "554405247b64a7dd35b2e6260ffd1d01dad28108682a74469fb3e08bb5e066a9",
+    "model": "sd15",
+    "seed": 2224,
+    "prompt": "Professional food photography of rice bowl, rice with vegetables and sauce, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "planet-africa-city-stars-1",
+      "spago-mohandiseen-1"
+    ]
+  },
+  {
+    "name": "Seafood plate",
+    "resource": "images/seafood-plate.png",
+    "objectKey": "sample-food/seafood-plate.png",
+    "contentType": "image/png",
+    "sha256": "db30a976875652bc58714eb659850951e3a81bfc565b790805cc98898e33308a",
+    "model": "sd15",
+    "seed": 2225,
+    "prompt": "Professional food photography of seafood plate, seasoned seafood with rice, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "jo-sushi-zamalek-2",
+      "steak-out-maadi-3"
+    ]
+  },
+  {
+    "name": "Shawarma wrap",
+    "resource": "images/shawarma-wrap.png",
+    "objectKey": "sample-food/shawarma-wrap.png",
+    "contentType": "image/png",
+    "sha256": "1dd27a29895ca7b98aba113289978b07ad69e01323f98d5d8c02657f6c87853d",
+    "model": "sd15",
+    "seed": 2226,
+    "prompt": "Professional food photography of shawarma wrap, seasoned chicken in flatbread, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "taboon-zamalek-2",
+      "abou-ramy-nasr-city-3"
+    ]
+  },
+  {
+    "name": "Snack mix",
+    "resource": "images/snack-mix.png",
+    "objectKey": "sample-food/snack-mix.png",
+    "contentType": "image/png",
+    "sha256": "d21816bc3d395211713caa43805ee2083da9cfff8e09962f9e329ffe99848e02",
+    "model": "sd15",
+    "seed": 2227,
+    "prompt": "Professional food photography of snack mix, a small selection of snacks, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "chicken-wempy1-4"
+    ]
+  },
+  {
+    "name": "Snack pack",
+    "resource": "images/snack-pack.png",
+    "objectKey": "sample-food/snack-pack.png",
+    "contentType": "image/png",
+    "sha256": "720a54f477ef7c85ead28c73137e63f86296f87dd52d8ec4294a659e968e723c",
+    "model": "sd15",
+    "seed": 2228,
+    "prompt": "Professional food photography of snack pack, a selection of packaged snacks, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "tagen-setto-nasr-city-1"
+    ]
+  },
+  {
+    "name": "Soup of the day",
+    "resource": "images/soup-of-the-day.png",
+    "objectKey": "sample-food/soup-of-the-day.png",
+    "contentType": "image/png",
+    "sha256": "91019ca6ee2eedffce9953ca34d6b4ae41f06f6457fdc0d7d4e39ad048086c98",
+    "model": "sd15",
+    "seed": 2229,
+    "prompt": "Professional food photography of soup of the day, a warm bowl of soup, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "jo-sushi-zamalek-3"
+    ]
+  },
+  {
+    "name": "Sushi rolls",
+    "resource": "images/sushi-rolls.png",
+    "objectKey": "sample-food/sushi-rolls.png",
+    "contentType": "image/png",
+    "sha256": "51a103f9163213f3927fe1ce370a66527533169cca37bf684d1a4a90a506b1ae",
+    "model": "sd15",
+    "seed": 2230,
+    "prompt": "Professional food photography of sushi rolls, rice and vegetable rolls, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "jo-sushi-zamalek-1",
+      "china-house-san-stefano-4",
+      "china-house-semouha-4"
+    ]
+  },
+  {
+    "name": "Tomato pasta",
+    "resource": "images/tomato-pasta.png",
+    "objectKey": "sample-food/tomato-pasta.png",
+    "contentType": "image/png",
+    "sha256": "0a2f8e7eede1bc52b01499a1d48ed608d597ca67809da4feed1b2d342606936e",
+    "model": "sd15",
+    "seed": 2231,
+    "prompt": "Professional food photography of tomato pasta, pasta with tomato sauce, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "abou-ramy-nasr-city-2",
+      "dawar-farah-mohandiseen-4",
+      "pastaliano-el-rehab-1",
+      "spago-mohandiseen-3",
+      "potasta-roushdy-1",
+      "waffle-joint-saba-basha-2",
+      "steak-out-maadi-2",
+      "estoda-masaken-sheraton-2"
+    ]
+  },
+  {
+    "name": "Vegetable curry",
+    "resource": "images/vegetable-curry.png",
+    "objectKey": "sample-food/vegetable-curry.png",
+    "contentType": "image/png",
+    "sha256": "593bbe288da74ab0e0e6bcd6ac204a4dfa7c7c7c9c239b72a202876beed551aa",
+    "model": "sd15",
+    "seed": 2232,
+    "prompt": "Professional food photography of vegetable curry, spiced vegetables with rice, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "indira-city-stars-1",
+      "raoucha-and-kandahar-mohandiseen-1",
+      "china-house-san-stefano-3",
+      "china-house-semouha-3"
+    ]
+  },
+  {
+    "name": "Vegetable fried rice",
+    "resource": "images/vegetable-fried-rice.png",
+    "objectKey": "sample-food/vegetable-fried-rice.png",
+    "contentType": "image/png",
+    "sha256": "6308899ea4e598940714f0d51066e533ae82d9fa0ee1470b216f40c8a37b4612",
+    "model": "sd15",
+    "seed": 2233,
+    "prompt": "Professional food photography of vegetable fried rice, rice with mixed vegetables, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "china-house-san-stefano-1",
+      "china-house-semouha-1"
+    ]
+  },
+  {
+    "name": "Vegetable noodles",
+    "resource": "images/vegetable-noodles.png",
+    "objectKey": "sample-food/vegetable-noodles.png",
+    "contentType": "image/png",
+    "sha256": "fdb79f3afe51a57c2f5848ad7835dd1fe09d8befd1ee5d70505789b6bb9e15e1",
+    "model": "sd15",
+    "seed": 2234,
+    "prompt": "Professional food photography of vegetable noodles, noodles with vegetables, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "lan-yuan-maadi-1",
+      "pinoy-filipino-restaurant-maadi-1",
+      "china-house-san-stefano-2",
+      "china-house-semouha-2"
+    ]
+  },
+  {
+    "name": "Vegetable plate",
+    "resource": "images/vegetable-plate.png",
+    "objectKey": "sample-food/vegetable-plate.png",
+    "contentType": "image/png",
+    "sha256": "245d26b10bf021bae09434317c9aa785c53a7467d41845c7c5a906fab73d4c9e",
+    "model": "sd15",
+    "seed": 2235,
+    "prompt": "Professional food photography of vegetable plate, seasonal vegetables, appetizing single serving, ceramic plate or glass, natural daylight, neutral tabletop, restaurant menu photo, no text or logos",
+    "menuItemIds": [
+      "salad-store-7"
+    ]
+  }
+]

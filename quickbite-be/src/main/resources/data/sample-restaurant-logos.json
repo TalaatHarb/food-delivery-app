@@ -1,0 +1,450 @@
+[
+  {
+    "name": "Abou Ramy Restaurant",
+    "cuisine": "Sandwiches, Pasta, Shawarma",
+    "initials": "AR",
+    "resource": "images/logos/abou-ramy-nasr-city.png",
+    "objectKey": "sample-logos/abou-ramy-nasr-city.png",
+    "contentType": "image/png",
+    "sha256": "736fd7d5d2c51c99c84cd3f7ec7f1d4acc0f33d8e13aac82a1fb883bcb323d58",
+    "model": "sd15",
+    "seed": 3301,
+    "prompt": "Minimal flat vector clipart pictogram of a toasted sandwich, inspired by sandwiches cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "abou-ramy-nasr-city"
+    ]
+  },
+  {
+    "name": "Elsawy",
+    "cuisine": "Pizza, Grills",
+    "initials": "E",
+    "resource": "images/logos/al-sawy-hadayek-al-ahram.png",
+    "objectKey": "sample-logos/al-sawy-hadayek-al-ahram.png",
+    "contentType": "image/png",
+    "sha256": "adabd992e4b95eb6c1e4a1539704f0e2fabd079b8a1f7b3723dc09a27e9e3973",
+    "model": "sd15",
+    "seed": 3302,
+    "prompt": "Minimal flat vector clipart pictogram of a pizza slice, inspired by pizza cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "al-sawy-hadayek-al-ahram"
+    ]
+  },
+  {
+    "name": "Chicken Wempy",
+    "cuisine": "Burgers, Grills, Fried chicken, Nuts & Snacks, Sandwiches",
+    "initials": "CW",
+    "resource": "images/logos/chicken-wempy1.png",
+    "objectKey": "sample-logos/chicken-wempy1.png",
+    "contentType": "image/png",
+    "sha256": "63420fb2d088610820b295f0ec1f421e612b7ca5419293bd35e8faa153627ded",
+    "model": "sd15",
+    "seed": 3303,
+    "prompt": "Minimal flat vector clipart pictogram of a burger, inspired by burgers cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "chicken-wempy1"
+    ]
+  },
+  {
+    "name": "China House - San Stefano",
+    "cuisine": "Chinese, Asian, Indian, Sushi",
+    "initials": "CH",
+    "resource": "images/logos/china-house-san-stefano.png",
+    "objectKey": "sample-logos/china-house-san-stefano.png",
+    "contentType": "image/png",
+    "sha256": "063c9f8bb48ff76f64e5e72ffd1beb3c1a3ec2a84bf9da160dee1b82003d2a18",
+    "model": "sd15",
+    "seed": 3304,
+    "prompt": "Minimal flat vector clipart pictogram of a noodle bowl with chopsticks, inspired by chinese cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "china-house-san-stefano"
+    ]
+  },
+  {
+    "name": "China House - Semouha",
+    "cuisine": "Chinese, Asian, Indian, Sushi",
+    "initials": "CH",
+    "resource": "images/logos/china-house-semouha.png",
+    "objectKey": "sample-logos/china-house-semouha.png",
+    "contentType": "image/png",
+    "sha256": "31343c7154381187b723285c080a0ece997b86a9210c61a85083c07de38332dc",
+    "model": "sd15",
+    "seed": 3305,
+    "prompt": "Minimal flat vector clipart pictogram of a noodle bowl with chopsticks, inspired by chinese cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "china-house-semouha"
+    ]
+  },
+  {
+    "name": "Dawar Farah - Mohandiseen",
+    "cuisine": "Egyptian, Sandwiches, Grills, Pasta",
+    "initials": "DF",
+    "resource": "images/logos/dawar-farah-mohandiseen.png",
+    "objectKey": "sample-logos/dawar-farah-mohandiseen.png",
+    "contentType": "image/png",
+    "sha256": "b9cb7d1153960345637439c28df146349feeb7d34330bd26dd7e9481e2a0811e",
+    "model": "sd15",
+    "seed": 3306,
+    "prompt": "Minimal flat vector clipart pictogram of a traditional clay cooking pot, inspired by egyptian cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "dawar-farah-mohandiseen"
+    ]
+  },
+  {
+    "name": "El Forsan Koshari - El Zeitoun",
+    "cuisine": "grills, Egyptian, Sandwiches",
+    "initials": "EF",
+    "resource": "images/logos/el-forsan-koshari-el-zeitoun.png",
+    "objectKey": "sample-logos/el-forsan-koshari-el-zeitoun.png",
+    "contentType": "image/png",
+    "sha256": "d7fcea11be81bfd9156409820cdb17dab33af10b58ecf426ff6127e560749b8d",
+    "model": "sd15",
+    "seed": 201635,
+    "prompt": "Minimal flat vector clipart pictogram of a grilled skewer, inspired by grills cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "el-forsan-koshari-el-zeitoun"
+    ]
+  },
+  {
+    "name": "Estoda",
+    "cuisine": "Pizza, Pasta, Italian, Sandwiches",
+    "initials": "E",
+    "resource": "images/logos/estoda-masaken-sheraton.png",
+    "objectKey": "sample-logos/estoda-masaken-sheraton.png",
+    "contentType": "image/png",
+    "sha256": "b44c55daecbec3b19b8e9f85235072a8251ab2a8d8073a55e66daadd5557bcbf",
+    "model": "sd15",
+    "seed": 3308,
+    "prompt": "Minimal flat vector clipart pictogram of a pizza slice, inspired by pizza cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "estoda-masaken-sheraton"
+    ]
+  },
+  {
+    "name": "Hadrmout",
+    "cuisine": "Grills, Mandi, Chicken",
+    "initials": "H",
+    "resource": "images/logos/hadrmout-heliopolis.png",
+    "objectKey": "sample-logos/hadrmout-heliopolis.png",
+    "contentType": "image/png",
+    "sha256": "8f331bfc1a5545bb719663525ba45d9bf8b972d0ad6e52866e1bb73f350fcfd8",
+    "model": "sd15",
+    "seed": 3309,
+    "prompt": "Minimal flat vector clipart pictogram of a grilled skewer, inspired by grills cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "hadrmout-heliopolis"
+    ]
+  },
+  {
+    "name": "Indira",
+    "cuisine": "Indian, Healthy",
+    "initials": "I",
+    "resource": "images/logos/indira-city-stars.png",
+    "objectKey": "sample-logos/indira-city-stars.png",
+    "contentType": "image/png",
+    "sha256": "ab2340977201635a2058152d868bce56477304b494e2cf1875fd82cc310a4f75",
+    "model": "sd15",
+    "seed": 3310,
+    "prompt": "Minimal flat vector clipart pictogram of a bowl of curry, inspired by indian cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "indira-city-stars"
+    ]
+  },
+  {
+    "name": "Jo Sushi - Zamalek",
+    "cuisine": "Sushi, Fish & Seafood, Soup",
+    "initials": "JS",
+    "resource": "images/logos/jo-sushi-zamalek.png",
+    "objectKey": "sample-logos/jo-sushi-zamalek.png",
+    "contentType": "image/png",
+    "sha256": "65c973ca5e7b2df1277467ee3c7cab9fd9280843693b04fe878c16cf464250e1",
+    "model": "sd15",
+    "seed": 3311,
+    "prompt": "Minimal flat vector clipart pictogram of a sushi roll, inspired by sushi cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "jo-sushi-zamalek"
+    ]
+  },
+  {
+    "name": "Lan Yuan - Maadi",
+    "cuisine": "Asian, Chicken",
+    "initials": "LY",
+    "resource": "images/logos/lan-yuan-maadi.png",
+    "objectKey": "sample-logos/lan-yuan-maadi.png",
+    "contentType": "image/png",
+    "sha256": "016051eb590b61dd7a969f8fb153c1f4958fb0cf1e30c2b6d76ed14035225815",
+    "model": "sd15",
+    "seed": 3312,
+    "prompt": "Minimal flat vector clipart pictogram of a noodle bowl with chopsticks, inspired by asian cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "lan-yuan-maadi"
+    ]
+  },
+  {
+    "name": "Limozin",
+    "cuisine": "Egyptian, Grills",
+    "initials": "L",
+    "resource": "images/logos/limozin-nasr-city.png",
+    "objectKey": "sample-logos/limozin-nasr-city.png",
+    "contentType": "image/png",
+    "sha256": "3e6e7f9ef2d6c4100ffbacb6b5016a49bee79c471cc5b1f9794f6d34c603f42c",
+    "model": "sd15",
+    "seed": 3313,
+    "prompt": "Minimal flat vector clipart pictogram of a traditional clay cooking pot, inspired by egyptian cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "limozin-nasr-city"
+    ]
+  },
+  {
+    "name": "Mazagat - Maadi",
+    "cuisine": "Italian, Sandwiches",
+    "initials": "M",
+    "resource": "images/logos/mazagat-maadi.png",
+    "objectKey": "sample-logos/mazagat-maadi.png",
+    "contentType": "image/png",
+    "sha256": "7a3de2f99ef9d68bc717f03d868cc55b586ff11a26cad0fac78d583f06636512",
+    "model": "sd15",
+    "seed": 3314,
+    "prompt": "Minimal flat vector clipart pictogram of a fork with pasta, inspired by italian cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "mazagat-maadi"
+    ]
+  },
+  {
+    "name": "Munchies Madness",
+    "cuisine": "Desserts, Cakes",
+    "initials": "MM",
+    "resource": "images/logos/munchies-madness-semouha.png",
+    "objectKey": "sample-logos/munchies-madness-semouha.png",
+    "contentType": "image/png",
+    "sha256": "16dde1ef3b0b2e4dc6b98cff9ecd87c1e4ca2b0c55eefaaffa5ea385fdaac78a",
+    "model": "sd15",
+    "seed": 3315,
+    "prompt": "Minimal flat vector clipart pictogram of a slice of cake, inspired by desserts cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "munchies-madness-semouha"
+    ]
+  },
+  {
+    "name": "Pastaliano",
+    "cuisine": "Pasta, Pizza, Desserts",
+    "initials": "P",
+    "resource": "images/logos/pastaliano-el-rehab.png",
+    "objectKey": "sample-logos/pastaliano-el-rehab.png",
+    "contentType": "image/png",
+    "sha256": "dca17593638bc34acd9f2d74896222bde01cc4222f85216b3760e5554075bfba",
+    "model": "sd15",
+    "seed": 3316,
+    "prompt": "Minimal flat vector clipart pictogram of a fork with pasta, inspired by pasta cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "pastaliano-el-rehab"
+    ]
+  },
+  {
+    "name": "Pinoy",
+    "cuisine": "Asian, Desserts, Breakfast",
+    "initials": "P",
+    "resource": "images/logos/pinoy-filipino-restaurant-maadi.png",
+    "objectKey": "sample-logos/pinoy-filipino-restaurant-maadi.png",
+    "contentType": "image/png",
+    "sha256": "d07c533ff8be85f9b1458def491760f6f59cb3288f4078c4a8734333b42fcd4c",
+    "model": "sd15",
+    "seed": 3317,
+    "prompt": "Minimal flat vector clipart pictogram of a noodle bowl with chopsticks, inspired by asian cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "pinoy-filipino-restaurant-maadi"
+    ]
+  },
+  {
+    "name": "Planet Africa",
+    "cuisine": "International, Sandwiches",
+    "initials": "PA",
+    "resource": "images/logos/planet-africa-city-stars.png",
+    "objectKey": "sample-logos/planet-africa-city-stars.png",
+    "contentType": "image/png",
+    "sha256": "b22137fc5e051926abbb323530e2a5b85a938528093cbb3f979563148a72dee0",
+    "model": "sd15",
+    "seed": 3318,
+    "prompt": "Minimal flat vector clipart pictogram of a crossed fork and spoon, inspired by international cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "planet-africa-city-stars"
+    ]
+  },
+  {
+    "name": "Potasta",
+    "cuisine": "Pasta, Baked potatoes, Italian",
+    "initials": "P",
+    "resource": "images/logos/potasta-roushdy.png",
+    "objectKey": "sample-logos/potasta-roushdy.png",
+    "contentType": "image/png",
+    "sha256": "636beca2d404c5b5ae212981abf28ecf9821d296fd9a46e80d5a1ff656fe7370",
+    "model": "sd15",
+    "seed": 3319,
+    "prompt": "Minimal flat vector clipart pictogram of a bowl of pasta noodles, inspired by pasta cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "potasta-roushdy"
+    ]
+  },
+  {
+    "name": "Raoucha and Kandahar",
+    "cuisine": "Indian, Lebanese, Grills, Chicken",
+    "initials": "RK",
+    "resource": "images/logos/raoucha-and-kandahar-mohandiseen.png",
+    "objectKey": "sample-logos/raoucha-and-kandahar-mohandiseen.png",
+    "contentType": "image/png",
+    "sha256": "52a40cc3f386bf4639dd0f45a67730deb19feb7296189d2b37602f5a414be3e0",
+    "model": "sd15",
+    "seed": 3320,
+    "prompt": "Minimal flat vector clipart pictogram of a bowl of curry, inspired by indian cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "raoucha-and-kandahar-mohandiseen"
+    ]
+  },
+  {
+    "name": "REMY",
+    "cuisine": "Burgers, Sandwiches, Fast Food, Crepes",
+    "initials": "R",
+    "resource": "images/logos/remy-sidi-bishr.png",
+    "objectKey": "sample-logos/remy-sidi-bishr.png",
+    "contentType": "image/png",
+    "sha256": "a4a7168b28a3e4461743631c7b5b995ebd7f059cb67649010588fb0559deab4f",
+    "model": "sd15",
+    "seed": 3321,
+    "prompt": "Minimal flat vector clipart pictogram of a burger, inspired by burgers cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "remy-sidi-bishr"
+    ]
+  },
+  {
+    "name": "Salad Store",
+    "cuisine": "Healthy, Sandwiches, Seyami, Grills, Breakfast, Beverages, Vegetarian, Salad",
+    "initials": "SS",
+    "resource": "images/logos/salad-store.png",
+    "objectKey": "sample-logos/salad-store.png",
+    "contentType": "image/png",
+    "sha256": "05ad49b3bf70f61624d4e23d67b2c3b0b180fa984dc687d202f8ce5ec3fc1a23",
+    "model": "sd15",
+    "seed": 3322,
+    "prompt": "Minimal flat vector clipart pictogram of a leafy salad bowl, inspired by healthy cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "salad-store"
+    ]
+  },
+  {
+    "name": "Spago - Mohandiseen",
+    "cuisine": "International, Desserts, Pasta, American, Sandwiches",
+    "initials": "S",
+    "resource": "images/logos/spago-mohandiseen.png",
+    "objectKey": "sample-logos/spago-mohandiseen.png",
+    "contentType": "image/png",
+    "sha256": "b3b799d11cb0a873cc808af4622ef6034f3f27460858c49bf31f72378a064a12",
+    "model": "sd15",
+    "seed": 3323,
+    "prompt": "Minimal flat vector clipart pictogram of a crossed fork and spoon, inspired by international cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "spago-mohandiseen"
+    ]
+  },
+  {
+    "name": "Steak Out - Maadi",
+    "cuisine": "Grills, Pasta, Fish & Seafood",
+    "initials": "SO",
+    "resource": "images/logos/steak-out-maadi.png",
+    "objectKey": "sample-logos/steak-out-maadi.png",
+    "contentType": "image/png",
+    "sha256": "46cb26428d7410d0e3fa2fcaa3c154d1791ab50c8ac087b13c6ae25874b45ccd",
+    "model": "sd15",
+    "seed": 3324,
+    "prompt": "Minimal flat vector clipart pictogram of a grilled skewer, inspired by grills cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "steak-out-maadi"
+    ]
+  },
+  {
+    "name": "Taboon",
+    "cuisine": "Lebanese, Shawerma",
+    "initials": "T",
+    "resource": "images/logos/taboon-zamalek.png",
+    "objectKey": "sample-logos/taboon-zamalek.png",
+    "contentType": "image/png",
+    "sha256": "713c634c8551d55c109aab31c0a1e69dd89783be16f285b074c07dabb725e361",
+    "model": "sd15",
+    "seed": 3325,
+    "prompt": "Minimal flat vector clipart pictogram of a bowl of hummus with pita bread, inspired by lebanese cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "taboon-zamalek"
+    ]
+  },
+  {
+    "name": "Taco's - Nasr City",
+    "cuisine": "Mexican",
+    "initials": "T",
+    "resource": "images/logos/tacos-nasr-city.png",
+    "objectKey": "sample-logos/tacos-nasr-city.png",
+    "contentType": "image/png",
+    "sha256": "04b0453776ea76ff3eab7787820a0220e06cf415ef51e502568bc2cf5330fc27",
+    "model": "sd15",
+    "seed": 3326,
+    "prompt": "Minimal flat vector clipart pictogram of a taco, inspired by mexican cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "tacos-nasr-city"
+    ]
+  },
+  {
+    "name": "Tagen Setto",
+    "cuisine": "Convenience Store, Electronics",
+    "initials": "TS",
+    "resource": "images/logos/tagen-setto-nasr-city.png",
+    "objectKey": "sample-logos/tagen-setto-nasr-city.png",
+    "contentType": "image/png",
+    "sha256": "cdb1874c48bd90bb7d84f633719f5f1aff68f0cb53582f95f5129cb731fec25b",
+    "model": "sd15",
+    "seed": 3327,
+    "prompt": "Minimal flat vector clipart pictogram of a shopping bag, inspired by convenience store cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "tagen-setto-nasr-city"
+    ]
+  },
+  {
+    "name": "Waffle Joint - Saba Basha",
+    "cuisine": "Desserts, Pasta",
+    "initials": "WJ",
+    "resource": "images/logos/waffle-joint-saba-basha.png",
+    "objectKey": "sample-logos/waffle-joint-saba-basha.png",
+    "contentType": "image/png",
+    "sha256": "f023cba1885f5b2df763f03e81c2d2036c520cc3a54f7f8733ba84641308139f",
+    "model": "sd15",
+    "seed": 3328,
+    "prompt": "Minimal flat vector clipart pictogram of a slice of cake, inspired by desserts cuisine, single isolated food icon, bold simple geometric shapes, warm muted colors, plain ivory background, no frame, no banners, no labels, no typography",
+    "letteringFont": "arialbd.ttf",
+    "restaurantIds": [
+      "waffle-joint-saba-basha"
+    ]
+  }
+]
