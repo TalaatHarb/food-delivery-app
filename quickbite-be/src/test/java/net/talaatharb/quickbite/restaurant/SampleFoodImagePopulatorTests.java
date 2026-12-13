@@ -1,6 +1,8 @@
 package net.talaatharb.quickbite.restaurant;
 
 import java.util.List;
+import java.util.Arrays;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
@@ -61,10 +63,64 @@ class SampleFoodImagePopulatorTests {
 		assertThat(jdbc.queryForObject("select image_object_key from menu_items where id = 'jo-sushi-zamalek-1'", String.class))
 			.isEqualTo("custom/sushi.png");
 		assertThat(jdbc.queryForObject("select image_object_key from menu_items where id = 'tacos-nasr-city-1'", String.class)).isNull();
-		verify(client, times(35)).putObject(any(PutObjectRequest.class), any(RequestBody.class));
+		verify(client, times(63)).putObject(any(PutObjectRequest.class), any(RequestBody.class));
 		populator.run();
 		assertThat(jdbc.queryForObject("select count(*) from menu_items", Long.class)).isEqualTo(3);
-		verify(client, times(70)).putObject(any(PutObjectRequest.class), any(RequestBody.class));
+		verify(client, times(126)).putObject(any(PutObjectRequest.class), any(RequestBody.class));
+	}
+
+	@Test
+	void uploadsRestaurantLogosAndPreservesCustomAndNonSampleLogos() throws Exception {
+		for (String id : new String[] {"potasta-roushdy", "jo-sushi-zamalek", "taboon-zamalek"}) {
+			jdbc.update("""
+					insert into restaurants (id, name, cuisine, location, sample_data)
+					values (?, 'Test', 'Test', 'Test', true)""", id);
+		}
+		jdbc.update("update restaurants set logo_object_key = 'custom/jo.png' where id = 'jo-sushi-zamalek'");
+		jdbc.update("update restaurants set sample_data = false where id = 'taboon-zamalek'");
+		populator.run();
+		assertThat(jdbc.queryForObject("select logo_object_key from restaurants where id = 'potasta-roushdy'", String.class))
+			.isEqualTo("sample-logos/potasta-roushdy.png");
+		assertThat(jdbc.queryForObject("select logo_object_key from restaurants where id = 'jo-sushi-zamalek'", String.class))
+			.isEqualTo("custom/jo.png");
+		assertThat(jdbc.queryForObject("select logo_object_key from restaurants where id = 'taboon-zamalek'", String.class)).isNull();
+		populator.run();
+		assertThat(jdbc.queryForObject("select count(*) from restaurants", Long.class)).isEqualTo(4);
+	}
+
+	@Test
+	void logoManifestCoversEveryRestaurantWithReadableCuisineBasedInitialLogos() throws Exception {
+		List<SampleFoodImagePopulator.SampleImage> logos;
+		List<SampleRestaurantPopulator.SampleRestaurant> restaurants;
+		try (var input = new ClassPathResource("data/sample-restaurant-logos.json").getInputStream()) {
+			logos = json.readValue(input, new TypeReference<List<SampleFoodImagePopulator.SampleImage>>() {});
+		}
+		try (var input = new ClassPathResource("data/sample-restaurants.json").getInputStream()) {
+			restaurants = json.readValue(input, new TypeReference<List<SampleRestaurantPopulator.SampleRestaurant>>() {});
+		}
+		assertThat(logos).hasSize(28);
+		assertThat(logos.stream().flatMap(logo -> logo.restaurantIds().stream()).toList())
+			.doesNotHaveDuplicates().containsExactlyInAnyOrderElementsOf(restaurants.stream().map(r -> r.id()).toList());
+		for (var logo : logos) {
+			var restaurant = restaurants.stream().filter(r -> r.id().equals(logo.restaurantIds().getFirst())).findFirst().orElseThrow();
+			assertThat(logo.name()).isEqualTo(restaurant.name());
+			assertThat(logo.cuisine()).isEqualTo(restaurant.cuisine());
+			assertThat(logo.initials()).matches("[A-Z0-9]{1,2}");
+			String expectedInitials = Arrays.stream(restaurant.name().split(" - ", 2)[0].replace("'", "")
+					.split("[^A-Za-z0-9]+"))
+				.filter(word -> !word.isBlank() && !word.equalsIgnoreCase("and") && !word.equalsIgnoreCase("restaurant"))
+				.limit(2).map(word -> word.substring(0, 1).toUpperCase(Locale.ROOT)).collect(Collectors.joining());
+			assertThat(logo.initials()).isEqualTo(expectedInitials);
+			assertThat(logo.prompt()).contains(restaurant.cuisine().split(",", 2)[0].trim().toLowerCase(Locale.ROOT));
+			assertThat(logo.resource()).isEqualTo("images/logos/" + restaurant.id() + ".png");
+			assertThat(logo.objectKey()).isEqualTo("sample-logos/" + restaurant.id() + ".png");
+			try (var input = new ClassPathResource(logo.resource()).getInputStream()) {
+				var png = ImageIO.read(input);
+				assertThat(png).isNotNull();
+				assertThat(png.getWidth()).isEqualTo(512);
+				assertThat(png.getHeight()).isEqualTo(512);
+			}
+		}
 	}
 
 	@Test
@@ -117,5 +173,21 @@ class SampleFoodImagePopulatorTests {
 		var unconfigured = new SampleFoodImagePopulator(empty.getBeanProvider(S3Client.class), jdbc, json, "quickbite-images");
 		assertThatThrownBy(() -> unconfigured.run()).isInstanceOf(IllegalStateException.class)
 			.hasMessageContaining("sample image");
+	}
+
+	@Test
+	void aLogoUploadFailureDoesNotLinkAnyNewFoodOrLogoReferences() {
+		jdbc.update("""
+				insert into restaurants (id, name, cuisine, location, sample_data)
+				values ('potasta-roushdy', 'Potasta', 'Pasta', 'Roushdy', true)""");
+		var calls = new java.util.concurrent.atomic.AtomicInteger();
+		doAnswer(invocation -> {
+			if (calls.incrementAndGet() == 36) throw SdkClientException.create("logo storage offline");
+			return PutObjectResponse.builder().build();
+		}).when(client).putObject(any(PutObjectRequest.class), any(RequestBody.class));
+		assertThatThrownBy(() -> populator.run()).isInstanceOf(SdkClientException.class);
+		assertThat(jdbc.queryForObject("select image_object_key from menu_items where id = 'potasta-roushdy-2'", String.class)).isNull();
+		assertThat(jdbc.queryForObject("select logo_object_key from restaurants where id = 'potasta-roushdy'", String.class)).isNull();
+		verify(client, times(36)).putObject(any(PutObjectRequest.class), any(RequestBody.class));
 	}
 }

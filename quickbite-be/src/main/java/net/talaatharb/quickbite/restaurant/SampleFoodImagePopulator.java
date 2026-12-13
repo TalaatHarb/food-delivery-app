@@ -52,19 +52,29 @@ class SampleFoodImagePopulator implements CommandLineRunner {
 		S3Client writer = writers.getIfAvailable();
 		if (writer == null) throw new IllegalStateException("S3 must be configured with sample image writer credentials when populate test data is enabled");
 		List<SampleImage> images;
-		try (InputStream input = new ClassPathResource("data/sample-food-images.json").getInputStream()) {
-			images = json.readValue(input, new TypeReference<List<SampleImage>>() {});
+		try (InputStream input = new ClassPathResource("data/sample-food-images.json").getInputStream();
+				InputStream logoInput = new ClassPathResource("data/sample-restaurant-logos.json").getInputStream()) {
+			images = new ArrayList<>(json.readValue(input, new TypeReference<List<SampleImage>>() {}));
+			List<SampleImage> logos = json.readValue(logoInput, new TypeReference<List<SampleImage>>() {});
+			if (images.isEmpty() || logos.isEmpty()) throw new IllegalStateException("Sample image manifest is empty");
+			images.addAll(logos);
 		}
-		if (images.isEmpty()) throw new IllegalStateException("Sample image manifest is empty");
 		var assets = new ArrayList<byte[]>();
 		var keys = new HashSet<String>();
-		var itemIds = new HashSet<String>();
+		var targetIds = new HashSet<String>();
 		for (SampleImage image : images) {
-			if (image.resource() == null || !image.resource().matches("images/[a-z0-9-]+\\.png")
-					|| image.objectKey() == null || !image.objectKey().matches("sample-food/[a-z0-9-]+\\.png")
+			boolean logo = image.restaurantIds() != null;
+			List<String> targets = logo ? image.restaurantIds() : image.menuItemIds();
+			String resourcePattern = logo ? "images/logos/[a-z0-9-]+\\.png" : "images/[a-z0-9-]+\\.png";
+			String prefix = logo ? "sample-logos/" : "sample-food/";
+			if (image.resource() == null || !image.resource().matches(resourcePattern)
+					|| image.objectKey() == null || !image.objectKey().matches(prefix + "[a-z0-9-]+\\.png")
 					|| !"image/png".equals(image.contentType()) || !keys.add(image.objectKey())
-					|| image.menuItemIds() == null || image.menuItemIds().isEmpty()
-					|| image.menuItemIds().stream().anyMatch(id -> id == null || id.isBlank() || !itemIds.add(id))) {
+					|| targets == null || targets.isEmpty()
+					|| (logo && (targets.size() != 1 || image.menuItemIds() != null
+							|| image.initials() == null || !image.initials().matches("[A-Z0-9]{1,2}")
+							|| image.cuisine() == null || image.cuisine().isBlank()))
+					|| targets.stream().anyMatch(id -> id == null || id.isBlank() || !targetIds.add(prefix + id))) {
 				throw new IllegalStateException("Invalid sample image manifest");
 			}
 			byte[] bytes;
@@ -84,15 +94,25 @@ class SampleFoodImagePopulator implements CommandLineRunner {
 					.contentType(image.contentType()).build(), RequestBody.fromBytes(assets.get(index)));
 		}
 		int linked = 0;
+		int linkedLogos = 0;
 		for (SampleImage image : images) {
-			for (String id : image.menuItemIds()) {
-				linked += jdbc.update("""
-						UPDATE menu_items SET image_object_key = ? WHERE id = ? AND sample_data = true
-						AND (image_object_key IS NULL OR image_object_key = '' OR image_object_key = ?)""",
-						image.objectKey(), id, image.objectKey());
+			if (image.restaurantIds() != null) {
+				linkedLogos += jdbc.update("""
+						UPDATE restaurants SET logo_object_key = ? WHERE id = ? AND sample_data = true
+						AND (logo_object_key IS NULL OR logo_object_key = '' OR logo_object_key = ?)""",
+						image.objectKey(), image.restaurantIds().getFirst(), image.objectKey());
+			}
+			else {
+				for (String id : image.menuItemIds()) {
+					linked += jdbc.update("""
+							UPDATE menu_items SET image_object_key = ? WHERE id = ? AND sample_data = true
+							AND (image_object_key IS NULL OR image_object_key = '' OR image_object_key = ?)""",
+							image.objectKey(), id, image.objectKey());
+				}
 			}
 		}
-		log.info("Uploaded {} illustrative food images and linked {} sample menu items", images.size(), linked);
+		log.info("Uploaded {} illustrative sample images and linked {} menu items and {} restaurant logos",
+				images.size(), linked, linkedLogos);
 	}
 
 	private static String sha256(byte[] bytes) {
@@ -105,5 +125,6 @@ class SampleFoodImagePopulator implements CommandLineRunner {
 	}
 
 	record SampleImage(String name, String resource, String objectKey, String contentType, String sha256,
-			String model, int seed, String prompt, List<String> menuItemIds) {}
+			String model, int seed, String prompt, List<String> menuItemIds, List<String> restaurantIds,
+			String cuisine, String initials, String letteringFont) {}
 }

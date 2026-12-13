@@ -134,7 +134,7 @@ The S3 gateway is not exposed by ingress. The included NetworkPolicy permits onl
 
 The `quickbite-images` bucket is created at startup. To upload, use a trusted administrator machine with an S3-compatible client and an admin credential profile, temporarily port-forwarding the service:
 
-When `QUICKBITE_POPULATE_TEST_DATA=true` (or undefined), the backend uploads its bundled illustrative food images automatically. Supply `sample-access-key` and `sample-secret-key` in the object-store Secret, matching the `sample-image-writer` identity in `config.json`. Its permissions are restricted to writing `quickbite-images/sample-food/*`; ordinary image reads still use the separate read-only identity. Missing writer credentials or storage failures prevent startup. With seeding disabled, writer keys are optional. Apply updated Secrets and restart both workloads when adding the new identity.
+When `QUICKBITE_POPULATE_TEST_DATA=true` (or undefined), the backend uploads its bundled illustrative food images and restaurant logos automatically. Supply `sample-access-key` and `sample-secret-key` in the object-store Secret, matching the `sample-image-writer` identity in `config.json`. Its permissions are restricted to writing `quickbite-images/sample-food/*` and `quickbite-images/sample-logos/*`; ordinary image reads still use the separate read-only identity. Add the logo permission to an existing writer before enabling logo seeding. Missing writer credentials or storage failures prevent startup. With seeding disabled, writer keys are optional. Apply updated Secrets and restart both workloads when changing the identity or its permissions.
 
 ```powershell
 kubectl -n quickbite port-forward service/object-store 18333:8333

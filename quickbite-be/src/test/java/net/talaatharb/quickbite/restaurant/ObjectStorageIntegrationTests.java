@@ -60,6 +60,15 @@ class ObjectStorageIntegrationTests {
 			assertThat(jdbc.queryForObject("""
 					select count(*) from menu_items where sample_data = true and image_object_key like 'sample-food/%'""",
 					Long.class)).isEqualTo(87);
+			assertThat(jdbc.queryForObject("""
+					select count(*) from restaurants where sample_data = true and logo_object_key like 'sample-logos/%'""",
+					Long.class)).isEqualTo(28);
+			try (var input = new ClassPathResource("images/logos/potasta-roushdy.png").getInputStream()) {
+				mvc.perform(get("/api/restaurants/potasta-roushdy/logo"))
+					.andExpect(status().isOk())
+					.andExpect(content().contentType("image/png"))
+					.andExpect(content().bytes(input.readAllBytes()));
+			}
 			try (var input = new ClassPathResource("images/baked-potato.png").getInputStream()) {
 				mvc.perform(get("/api/restaurants/potasta-roushdy/menu/potasta-roushdy-2/image"))
 					.andExpect(status().isOk())

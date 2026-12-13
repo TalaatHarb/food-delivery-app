@@ -22,13 +22,15 @@ Configure `QUICKBITE_STORAGE_ENDPOINT`, `QUICKBITE_STORAGE_BUCKET`, `QUICKBITE_S
 
 ## Sample data
 
-[sample-restaurants.json](src/main/resources/data/sample-restaurants.json) contains 28 sample restaurants. [sample-restaurant-details.json](src/main/resources/data/sample-restaurant-details.json) supplies illustrative menus, prices, hours and delivery estimates, not actual restaurant offerings. Logos remain empty. Sample records are marked in the API and labeled in the UI.
+[sample-restaurants.json](src/main/resources/data/sample-restaurants.json) contains 28 sample restaurants. [sample-restaurant-details.json](src/main/resources/data/sample-restaurant-details.json) supplies illustrative menus, prices, hours and delivery estimates, not actual restaurant offerings. Sample records are marked in the API and labeled in the UI.
 
 [sample-food-images.json](src/main/resources/data/sample-food-images.json) summarizes 35 locally AI-generated PNGs in [images](src/main/resources/images), including prompts, model, seed, SHA-256 checksums, object keys, and associated sample menu IDs. Images are reused for the same dish across restaurants; the non-food charging cable keeps its placeholder. These are illustrative pictures, not photographs of actual restaurant offerings.
 
-After the catalog runner completes, a second command-line runner validates and uploads every bundled PNG to `sample-food/` in the configured bucket, then links sample menu records. It preserves custom image keys and non-sample records. Repeated startups replace the same reserved sample object keys without duplicating menu items. The bucket must exist. Upload failures fail startup and no new image references are written; successfully uploaded objects may remain and are safely overwritten on retry.
+[sample-restaurant-logos.json](src/main/resources/data/sample-restaurant-logos.json) summarizes 28 sample logos in [images/logos](src/main/resources/images/logos), recording the restaurant name, cuisine, one- or two-character initials, generation prompt, seed, font, checksum, and object key. The cuisine-themed icons are generated locally; initials are rendered separately for reliable lettering. Branch suffixes, apostrophes, and the words "and" / "restaurant" are excluded when deriving initials. These are fictional sample logos, not the restaurants' actual branding.
 
-**Sample data enabled (including when the flag is undefined) requires configured S3**, reader credentials, and separate `QUICKBITE_STORAGE_SAMPLE_ACCESS_KEY` / `QUICKBITE_STORAGE_SAMPLE_SECRET_KEY` credentials with write access limited to `sample-food/*`. If storage or writer credentials are missing, startup fails explicitly. For local development without S3, set `QUICKBITE_POPULATE_TEST_DATA=false`. Tests use mocked uploads unless live S3 integration is explicitly enabled.
+After the catalog runner completes, the existing image command-line runner validates all food pictures and logos, uploads them to `sample-food/` and `sample-logos/` in the configured bucket, then links sample menu and restaurant records. It preserves custom object keys and non-sample records. Repeated startups replace the same reserved sample object keys without duplicating records. The bucket must exist. Upload failures fail startup and no new food or logo references are written; successfully uploaded objects may remain and are safely overwritten on retry.
+
+**Sample data enabled (including when the flag is undefined) requires configured S3**, reader credentials, and separate `QUICKBITE_STORAGE_SAMPLE_ACCESS_KEY` / `QUICKBITE_STORAGE_SAMPLE_SECRET_KEY` credentials with write access limited to `sample-food/*` and `sample-logos/*`. Update an existing writer's permissions to include the logo prefix before enabling seeding. If storage or writer credentials are missing, startup fails explicitly. For local development without S3, set `QUICKBITE_POPULATE_TEST_DATA=false`. Tests use mocked uploads unless live S3 integration is explicitly enabled.
 
 At startup the seeder inserts missing sample restaurants and **refreshes their sample fields for matching IDs**, including legacy image URLs. Object keys attached to retained sample restaurants and menu items are preserved. Obsolete sample menu items are removed; non-sample menu items are not deleted. An ID collision with a non-sample menu item fails startup instead of overwriting it. Do not enable seeding on a database containing real restaurants with those IDs. This is controlled by `quickbite.populate-test-data` (environment variable `QUICKBITE_POPULATE_TEST_DATA`); it is enabled when undefined and disabled by setting it to `false`. The Kubernetes ConfigMap disables it.
 
@@ -49,6 +51,16 @@ python scripts\generate_sample_food_images.py --endpoint http://127.0.0.1:8764/m
 ```
 
 The script uses only the Python standard library, stores PNGs and the manifest in backend resources, and resumes without regenerating checksum-matching files. `--limit N` bounds the number of new images. To deliberately regenerate a dish, remove its PNG first and rerun; review generated images before committing them.
+
+To generate restaurant logos with the same local MCP server, install Pillow if it is missing, then run:
+
+```powershell
+python -m pip install -r scripts\requirements-images.txt
+python scripts\generate_sample_restaurant_logos.py --endpoint http://127.0.0.1:8764/mcp
+python -m unittest discover -s scripts -p test_generate_sample_restaurant_logos.py
+```
+
+The default lettering font is Windows Arial Bold. On other systems supply `--font` with an installed bold TrueType font path; fonts are not bundled. The script resumes checksum-matching logos and supports `--limit N`. Remove a logo PNG and rerun to deliberately regenerate it, including after changes to its cuisine or initials.
 
 Live object-store tests are opt-in with `QUICKBITE_S3_INTEGRATION_TEST=true`. Point `QUICKBITE_TEST_S3_ENDPOINT` at an isolated store with the bucket already created, and supply `QUICKBITE_TEST_S3_ADMIN_KEY` / `QUICKBITE_TEST_S3_ADMIN_SECRET`, `QUICKBITE_TEST_S3_READER_KEY` / `QUICKBITE_TEST_S3_READER_SECRET`, and `QUICKBITE_TEST_S3_SAMPLE_KEY` / `QUICKBITE_TEST_S3_SAMPLE_SECRET`. These tests upload all sample objects and check backend reads and denied writes outside the sample prefix; never target production storage.
 
