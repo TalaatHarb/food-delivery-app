@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -62,12 +63,24 @@ class SampleRestaurantPopulator implements CommandLineRunner {
 					WHERE id = ?""",
 					restaurant.name(), restaurant.cuisine(), restaurant.location(), detail.logoUrl(), detail.description(),
 					detail.openingHours(), detail.deliveryMinutesMin(), detail.deliveryMinutesMax(), restaurant.id());
-			jdbc.update("DELETE FROM menu_items WHERE restaurant_id = ? AND sample_data = true", restaurant.id());
+			List<String> oldIds = jdbc.queryForList(
+					"SELECT id FROM menu_items WHERE restaurant_id = ? AND sample_data = true", String.class, restaurant.id());
+			Set<String> newIds = detail.menu().stream().map(SampleMenuItem::id).collect(Collectors.toSet());
 			for (SampleMenuItem item : detail.menu()) {
-				jdbc.update("""
+				int updated = jdbc.update("""
+						UPDATE menu_items SET name = ?, category = ?, description = ?, price_minor = ?, currency = ?, image_url = ?
+						WHERE id = ? AND restaurant_id = ? AND sample_data = true""", item.name(), item.category(),
+						item.description(), item.priceMinor(), item.currency(), item.imageUrl(), item.id(), restaurant.id());
+				if (updated == 0) jdbc.update("""
 						INSERT INTO menu_items (id, restaurant_id, name, category, description, price_minor, currency, image_url, sample_data)
 						VALUES (?, ?, ?, ?, ?, ?, ?, ?, true)""", item.id(), restaurant.id(), item.name(), item.category(),
 						item.description(), item.priceMinor(), item.currency(), item.imageUrl());
+			}
+			for (String oldId : oldIds) {
+				if (!newIds.contains(oldId)) {
+					jdbc.update("DELETE FROM menu_items WHERE restaurant_id = ? AND id = ? AND sample_data = true",
+							restaurant.id(), oldId);
+				}
 			}
 		}
 		log.info("Refreshed {} sample restaurants ({} inserted)", restaurants.size(), inserted);

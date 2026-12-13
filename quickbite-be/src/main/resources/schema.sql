@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS restaurants (
 );
 
 ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS logo_url VARCHAR(1000);
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS logo_object_key VARCHAR(1024);
 ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS description VARCHAR(1000);
 ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS opening_hours VARCHAR(200);
 ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS delivery_minutes_min INTEGER;
@@ -23,3 +24,5 @@ CREATE TABLE IF NOT EXISTS menu_items (
     image_url VARCHAR(1000),
     sample_data BOOLEAN NOT NULL DEFAULT FALSE
 );
+
+ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS image_object_key VARCHAR(1024);

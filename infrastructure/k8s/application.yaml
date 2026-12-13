@@ -41,6 +41,16 @@ spec:
                 secretKeyRef:
                   name: app-database
                   key: POSTGRES_PASSWORD
+            - name: QUICKBITE_STORAGE_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: access-key
+            - name: QUICKBITE_STORAGE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: object-store
+                  key: secret-key
           startupProbe:
             httpGet:
               path: /actuator/health/liveness

@@ -27,10 +27,10 @@ The frontend is served by unprivileged NGINX, with SPA route fallback and cache 
 
 - A Kubernetes cluster, `kubectl`, NGINX Ingress with class `nginx`, and cert-manager with an existing `letsencrypt-prod` ClusterIssuer.
 - DNS records for `quickbite.talaatharb.net` and `quickbite-uaa.talaatharb.net` pointing to the ingress controller.
-- A default StorageClass that provisions two 10Gi ReadWriteOnce volumes.
+- A default StorageClass that provisions three 10Gi ReadWriteOnce volumes (two databases and the object store).
 - Published GHCR images. Make the packages publicly readable or configure `imagePullSecrets` on the app Deployments using a separately created registry Secret.
 
-The manifests are a single-replica starting point, not a high-availability production platform. PostgreSQL volumes persist across pod restarts. Configure backups, restore procedures, network policies, monitoring, and database least-privilege accounts before handling real customer data. The official PostgreSQL image's initialization user has superuser privileges; do not use that account for application traffic in a hardened deployment.
+The manifests are a single-replica starting point, not a high-availability production platform. PostgreSQL and object-store volumes persist across pod restarts. Configure backups, restore procedures, monitoring, network policies, and database least-privilege accounts before handling real customer data. The official PostgreSQL image's initialization user has superuser privileges; do not use that account for application traffic in a hardened deployment.
 
 ## Runtime configuration
 
@@ -38,7 +38,7 @@ Kustomize generates ConfigMaps from the non-secret files in [k8s/config](k8s/con
 
 | File | Settings |
 | --- | --- |
-| [quickbite-be.env](k8s/config/quickbite-be.env) | Backend datasource URL, readiness checks, API documentation flags, and sample-data loading (disabled) |
+| [quickbite-be.env](k8s/config/quickbite-be.env) | Backend datasource and object-store URLs, bucket name, readiness checks, API documentation flags, and sample-data loading |
 | [keycloak.env](k8s/config/keycloak.env) | Keycloak hostname, proxy, health, and database connection settings |
 | [app-database.env](k8s/config/app-database.env) | Application database name and PostgreSQL data directory |
 | [keycloak-database.env](k8s/config/keycloak-database.env) | Keycloak database name and PostgreSQL data directory |
@@ -61,7 +61,7 @@ Copy the [Secret example](secrets.example.yaml) to an ignored local file:
 Copy-Item .\infrastructure\secrets.example.yaml .\infrastructure\secrets.local.yaml
 ```
 
-Replace every placeholder in `secrets.local.yaml` with your chosen usernames and independently generated passwords, then create the Secrets:
+Replace every placeholder in `secrets.local.yaml` with your chosen usernames and independently generated passwords. In `object-store`, the reader access and secret keys must match their corresponding values inside `config.json`; the administrator keys must be different. The JSON must remain valid. Then create the Secrets:
 
 ```powershell
 kubectl apply -f .\infrastructure\secrets.local.yaml
@@ -69,7 +69,7 @@ kubectl apply -f .\infrastructure\secrets.local.yaml
 
 The example contains no real credentials and is not included in the Kustomize bundle. Do not apply it unchanged or commit the populated local file. Kubernetes Secrets are not encrypted merely because they use `stringData`; protect access to them and configure cluster encryption at rest.
 
-Alternatively, create three local environment files under `infrastructure` (ignored by Git):
+Alternatively, create three local environment files under `infrastructure` (ignored by Git), and apply the `object-store` Secret from the populated example separately:
 
 | File | Required keys |
 | --- | --- |
@@ -92,6 +92,7 @@ kubectl kustomize .\infrastructure\k8s
 kubectl apply -k .\infrastructure\k8s
 kubectl -n quickbite rollout status statefulset/postgres
 kubectl -n quickbite rollout status statefulset/keycloak-postgres
+kubectl -n quickbite rollout status statefulset/object-store
 kubectl -n quickbite rollout status deployment/keycloak
 kubectl -n quickbite rollout status deployment/quickbite-be
 kubectl -n quickbite rollout status deployment/quickbite-fe
@@ -103,6 +104,26 @@ If individual YAML files were previously applied, reapply the complete bundle wi
 Do not delete PVCs as part of application updates. Changing a PostgreSQL initialization password Secret does not rotate an existing database password; rotate it in PostgreSQL and update the matching Secret together.
 
 Existing database Secrets may still contain `POSTGRES_DB` from the earlier setup. That key is no longer read from Secrets; database names come from ConfigMaps. Secret updates do not automatically restart pods; restart the affected workloads after a coordinated credential rotation.
+
+## Object storage and images
+
+The single-node SeaweedFS `object-store` StatefulSet exposes a private S3-compatible Service and uses a dynamically provisioned 10Gi PVC, `data-object-store-0`. Master, volume, and filer metadata are stored under `/data` on that PVC. Replication is disabled (`000`); there is no redundancy. Back up the volume and test restores. Do not delete the PVC during application updates. SeaweedFS is used because the open-source MinIO server is no longer maintained.
+
+The S3 gateway is not exposed by ingress. The included NetworkPolicy permits only the backend pod to reach its S3 port and blocks other object-store ports; **it requires a CNI that enforces NetworkPolicy**. Internal cluster traffic is unencrypted HTTP, so deploy transport encryption and stronger network isolation before handling sensitive files. The SeaweedFS filer and volume APIs are not independently authenticated; do not expose them. S3 credentials are required, and the backend uses the bucket-scoped read-only identity. The administrator identity is for provisioning and uploads only. Rotate credentials in both the Secret's JSON and reader keys together, then restart the object-store and backend workloads.
+
+The `quickbite-images` bucket is created at startup. To upload, use a trusted administrator machine with an S3-compatible client and an admin credential profile, temporarily port-forwarding the service:
+
+```powershell
+kubectl -n quickbite port-forward service/object-store 18333:8333
+```
+
+In another terminal, with an AWS CLI profile already configured with the administrator credentials:
+
+```powershell
+aws --profile quickbite-object-admin --endpoint-url http://127.0.0.1:18333 s3 cp .\logo.png s3://quickbite-images/logos/logo.png --content-type image/png
+```
+
+An authorized database operator can then set `restaurants.logo_object_key` or `menu_items.image_object_key` to the object key (for example `logos/logo.png`). The public catalog returns backend image URLs; it does not expose object keys or storage credentials. See the [backend API guide](../quickbite-be/README.md) for supported image types and error behavior. Only referenced catalog images are public; do not store confidential files under a key referenced by a public record. There is no application upload or administration UI. Local development works without a running S3 server until an object-backed image is requested.
 
 ## Keycloak and authentication boundaries
 

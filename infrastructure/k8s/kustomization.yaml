@@ -4,6 +4,7 @@ namespace: quickbite
 resources:
   - namespace.yaml
   - postgres.yaml
+  - object-store.yaml
   - keycloak.yaml
   - application.yaml
   - ingress.yaml

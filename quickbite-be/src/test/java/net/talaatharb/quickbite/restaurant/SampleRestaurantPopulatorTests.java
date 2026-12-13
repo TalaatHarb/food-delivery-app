@@ -22,6 +22,8 @@ class SampleRestaurantPopulatorTests {
 			assertThat(count()).isEqualTo(28);
 			jdbc.update("update restaurants set name = 'Changed' where id = 'jo-sushi-zamalek'");
 			jdbc.update("update menu_items set name = 'Changed' where restaurant_id = 'jo-sushi-zamalek'");
+			jdbc.update("update restaurants set logo_object_key = 'logos/sample.png' where id = 'jo-sushi-zamalek'");
+			jdbc.update("update menu_items set image_object_key = 'food/sample.png' where id = 'jo-sushi-zamalek-1'");
 			jdbc.update("""
 					insert into menu_items (id, restaurant_id, name, category, price_minor, currency, sample_data)
 					values ('obsolete', 'jo-sushi-zamalek', 'Obsolete', 'Test', 1, 'EGP', true)""");
@@ -40,6 +42,8 @@ class SampleRestaurantPopulatorTests {
 			assertThat(jdbc.queryForObject("select count(*) from menu_items where name = 'Changed'", Long.class)).isZero();
 			assertThat(jdbc.queryForObject("select count(*) from menu_items where id = 'obsolete'", Long.class)).isZero();
 			assertThat(jdbc.queryForObject("select count(*) from menu_items where id = 'custom'", Long.class)).isEqualTo(1);
+			assertThat(jdbc.queryForObject("select logo_object_key from restaurants where id = 'jo-sushi-zamalek'", String.class)).isEqualTo("logos/sample.png");
+			assertThat(jdbc.queryForObject("select image_object_key from menu_items where id = 'jo-sushi-zamalek-1'", String.class)).isEqualTo("food/sample.png");
 			assertThat(jdbc.queryForObject("select count(distinct opening_hours) from restaurants", Long.class)).isGreaterThan(1);
 		}
 
