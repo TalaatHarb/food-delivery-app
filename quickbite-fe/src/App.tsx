@@ -10,6 +10,7 @@ import { RestaurantPage } from './pages/RestaurantPage'
 import { CartPage } from './pages/CartPage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { OrderConfirmationPage } from './pages/OrderConfirmationPage'
+import { OrdersPage } from './pages/OrdersPage'
 import './App.css'
 
 const ComponentsReferencePage = import.meta.env.DEV
@@ -29,6 +30,7 @@ function App() {
             <Route path="/restaurants/:id" element={<RestaurantPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders" element={<OrdersPage />} />
             <Route path="/orders/:id" element={<OrderConfirmationPage />} />
             {ComponentsReferencePage && (
               <Route

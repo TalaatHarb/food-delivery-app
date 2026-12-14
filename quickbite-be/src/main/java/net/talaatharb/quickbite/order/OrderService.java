@@ -26,6 +26,8 @@ import net.talaatharb.quickbite.order.OrderModels.DeliveryAddress;
 import net.talaatharb.quickbite.order.OrderModels.OrderDetails;
 import net.talaatharb.quickbite.order.OrderModels.OrderLine;
 import net.talaatharb.quickbite.order.OrderModels.OrderQuote;
+import net.talaatharb.quickbite.order.OrderModels.OrderPage;
+import net.talaatharb.quickbite.order.OrderModels.OrderSummary;
 import net.talaatharb.quickbite.order.OrderModels.PlaceOrderRequest;
 import net.talaatharb.quickbite.order.OrderModels.PlaceOrderResult;
 
@@ -56,6 +58,35 @@ class OrderService {
 
 	OrderQuote quote(PlaceOrderRequest request) {
 		return transactions.execute(status -> calculateQuote(request, false));
+	}
+
+	OrderPage listOrders(String customerSub, int page, int size) {
+		if (page < 0 || size < 1 || size > 100) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid order pagination");
+		}
+		List<OrderSummary> rows = jdbc.query("""
+				SELECT id, restaurant_name, sample_data, status, currency, total_minor, created_at
+				FROM customer_orders WHERE customer_sub = ?
+				ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?""",
+				(rs, row) -> new OrderSummary(rs.getString("id"), rs.getString("restaurant_name"),
+						rs.getBoolean("sample_data"), rs.getString("status"), rs.getString("currency"),
+						rs.getLong("total_minor"), rs.getTimestamp("created_at").toInstant().toString()),
+				customerSub, size + 1, (long) page * size);
+		return new OrderPage(List.copyOf(rows.subList(0, Math.min(size, rows.size()))), page, rows.size() > size);
+	}
+
+	List<DeliveryAddress> savedAddresses(String customerSub) {
+		return jdbc.query("""
+				SELECT contact_name, phone, governorate, delivery_area, street_address, building,
+				       apartment, delivery_instructions
+				FROM customer_orders WHERE customer_sub = ?
+				GROUP BY contact_name, phone, governorate, delivery_area, street_address, building,
+				         apartment, delivery_instructions
+				ORDER BY MAX(created_at) DESC, street_address, building""",
+				(rs, row) -> new DeliveryAddress(rs.getString("contact_name"), rs.getString("phone"),
+						rs.getString("governorate"), rs.getString("delivery_area"), rs.getString("street_address"),
+						rs.getString("building"), rs.getString("apartment"), rs.getString("delivery_instructions")),
+				customerSub);
 	}
 
 	PlaceOrderResult placeOrder(String customerSub, String idempotencyKey, PlaceOrderRequest request) {

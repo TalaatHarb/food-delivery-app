@@ -27,11 +27,16 @@ class OrderSecurityTests {
 	void checkoutRequiresAuthentication() throws Exception {
 		mvc.perform(post("/api/orders/quote"))
 			.andExpect(status().isUnauthorized());
+		mvc.perform(get("/api/orders")).andExpect(status().isUnauthorized());
+		mvc.perform(get("/api/orders/addresses")).andExpect(status().isUnauthorized());
 	}
 
 	@Test
 	void checkoutRequiresCustomerRealmRole() throws Exception {
 		mvc.perform(post("/api/orders/quote")
+				.with(jwt().authorities(new SimpleGrantedAuthority("ROLE_RESTAURANT_STAFF"))))
+			.andExpect(status().isForbidden());
+		mvc.perform(get("/api/orders/addresses")
 				.with(jwt().authorities(new SimpleGrantedAuthority("ROLE_RESTAURANT_STAFF"))))
 			.andExpect(status().isForbidden());
 	}

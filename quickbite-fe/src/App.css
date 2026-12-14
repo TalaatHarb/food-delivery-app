@@ -79,6 +79,15 @@
   width: 9rem;
 }
 
+.header-account {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .app-body {
   width: min(100% - 3rem, 80rem);
   margin: 0 auto;

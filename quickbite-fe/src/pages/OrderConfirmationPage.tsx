@@ -27,6 +27,11 @@ function isOrder(value: unknown): value is OrderDetails {
 export function OrderConfirmationPage() {
   const { id = '' } = useParams()
   const auth = useAuth()
+  return <OrderDetailsView key={`${auth.user?.profile.sub ?? 'guest'}:${id}`} id={id} />
+}
+
+function OrderDetailsView({ id }: { id: string }) {
+  const auth = useAuth()
   const [order, setOrder] = useState<OrderDetails | null>(null)
   const [error, setError] = useState<string | null>(null)
 
@@ -74,11 +79,11 @@ export function OrderConfirmationPage() {
           <UiAlert color="blue" title="Demo only">
             This sample order was saved as a demo. It was not sent to a restaurant and will not be prepared or delivered.
           </UiAlert>
-        ) : (
+        ) : order.status === 'AWAITING_RESTAURANT' ? (
           <UiAlert color="green" title="Awaiting restaurant confirmation">
             Your order has been recorded. It is not confirmed until the restaurant accepts it.
           </UiAlert>
-        )}
+        ) : null}
         <UiText>Order reference: {order.id}</UiText>
         <UiText>Restaurant: {order.restaurantName}</UiText>
         <UiText>Status: {order.status}</UiText>
@@ -87,6 +92,7 @@ export function OrderConfirmationPage() {
           <UiText key={`${item.name}-${index}`}>{item.quantity} × {item.name}: {formatPrice(item.lineTotalMinor, order.currency)}</UiText>
         ))}
         <UiTitle order={2} size="h3">Total: {formatPrice(order.totalMinor, order.currency)}</UiTitle>
+        <Link to="/orders">My orders</Link>
         <Link to="/restaurants">Browse more restaurants</Link>
       </UiStack>
     </section>

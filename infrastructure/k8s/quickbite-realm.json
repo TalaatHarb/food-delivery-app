@@ -29,7 +29,7 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "fullScopeAllowed": false,
-      "defaultClientScopes": ["profile", "email", "roles"],
+      "defaultClientScopes": ["basic", "profile", "email", "roles"],
       "redirectUris": ["https://quickbite.talaatharb.net/*", "http://localhost:5173/*"],
       "webOrigins": ["https://quickbite.talaatharb.net", "http://localhost:5173"],
       "attributes": {

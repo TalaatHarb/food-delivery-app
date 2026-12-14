@@ -1,8 +1,8 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useAuth } from 'react-oidc-context'
 import { Link, useNavigate } from 'react-router-dom'
 import { UiAlert, UiButton, UiStack, UiText, UiTitle } from '../components/ui'
-import { UiTextInput, UiTextarea } from '../components/form-controls'
+import { UiNativeSelect, UiTextInput, UiTextarea } from '../components/form-controls'
 import { useCart } from '../cart/CartContext'
 import { formatPrice } from '../cart/formatPrice'
 
@@ -13,8 +13,16 @@ type DeliveryAddress = {
   area: string
   streetAddress: string
   building: string
-  apartment: string
-  instructions: string
+  apartment: string | null
+  instructions: string | null
+}
+
+function isAddress(value: unknown): value is DeliveryAddress {
+  if (typeof value !== 'object' || value === null) return false
+  const address = value as Record<string, unknown>
+  return ['contactName', 'phone', 'governorate', 'area', 'streetAddress', 'building']
+    .every(key => typeof address[key] === 'string') &&
+    ['apartment', 'instructions'].every(key => address[key] === null || typeof address[key] === 'string')
 }
 
 type OrderLine = {
@@ -60,12 +68,40 @@ async function responseError(response: Response) {
 
 export function CheckoutPage() {
   const auth = useAuth()
+  return <CheckoutForm key={auth.user?.profile.sub ?? 'guest'} />
+}
+
+function CheckoutForm() {
+  const auth = useAuth()
   const navigate = useNavigate()
   const { cart, clearCart } = useCart()
   const [quote, setQuote] = useState<Quote | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const idempotencyKey = useRef<string | null>(null)
+  const [addresses, setAddresses] = useState<DeliveryAddress[]>([])
+  const [addressError, setAddressError] = useState<string | null>(null)
+  const [selectedAddress, setSelectedAddress] = useState('')
+  const [addressRetry, setAddressRetry] = useState(0)
+
+  useEffect(() => {
+    if (!auth.user?.access_token) return
+    const controller = new AbortController()
+    fetch('/api/orders/addresses', {
+      headers: { Authorization: `Bearer ${auth.user.access_token}` }, signal: controller.signal,
+    }).then(async response => {
+      if (!response.ok) throw new Error(`Unable to load saved addresses (${response.status})`)
+      const data: unknown = await response.json()
+      if (!Array.isArray(data) || !data.every(isAddress)) throw new Error('Invalid saved addresses')
+      setAddresses(data)
+      setAddressError(null)
+    }).catch((reason: unknown) => {
+      if (controller.signal.aborted) return
+      console.error('Unable to load saved addresses', reason)
+      setAddressError('Unable to load saved addresses. You can still enter an address manually.')
+    })
+    return () => controller.abort()
+  }, [auth.user?.access_token, addressRetry])
 
   async function signIn() {
     try {
@@ -160,6 +196,7 @@ export function CheckoutPage() {
     return <UiStack><UiTitle order={1}>Your cart is empty</UiTitle><Link to="/restaurants">Browse restaurants</Link></UiStack>
   }
 
+  const selected = selectedAddress === '' ? undefined : addresses[Number(selectedAddress)]
   return (
     <section aria-labelledby="checkout-heading">
       <UiStack gap="lg">
@@ -170,6 +207,9 @@ export function CheckoutPage() {
           </UiAlert>
         )}
         {error && <UiAlert color="red" role="alert" title="Checkout could not continue">{error}</UiAlert>}
+        {addressError && <UiAlert color="red" role="alert" title="Saved addresses unavailable">
+          {addressError} <UiButton id="checkout-address-retry" type="button" onClick={() => setAddressRetry(value => value + 1)}>Try again</UiButton>
+        </UiAlert>}
         <form onSubmit={event => void submit(event)} onInput={() => {
           if (quote) setQuote(null)
           idempotencyKey.current = null
@@ -177,14 +217,22 @@ export function CheckoutPage() {
           <fieldset disabled={busy} className="checkout-fields">
             <legend>Delivery address and payment</legend>
             <UiStack gap="md">
-            <UiTextInput id="checkout-contact-name" name="contactName" label="Contact name" required maxLength={100} />
-            <UiTextInput id="checkout-phone" name="phone" label="Phone number" type="tel" autoComplete="tel" required maxLength={25} />
-            <UiTextInput id="checkout-governorate" name="governorate" label="Governorate" required maxLength={100} />
-            <UiTextInput id="checkout-area" name="area" label="Area or neighborhood" required maxLength={100} />
-            <UiTextInput id="checkout-street" name="streetAddress" label="Street address" required maxLength={300} />
-            <UiTextInput id="checkout-building" name="building" label="Building" required maxLength={100} />
-            <UiTextInput id="checkout-apartment" name="apartment" label="Apartment (optional)" maxLength={100} />
-            <UiTextarea id="checkout-instructions" name="instructions" label="Delivery instructions (optional)" maxLength={500} />
+            {addresses.length > 0 && <UiNativeSelect id="checkout-saved-address" label="Saved delivery address"
+              value={selectedAddress} data={[{ value: '', label: 'Enter a new address' },
+                ...addresses.map((address, index) => ({ value: String(index),
+                  label: `${address.streetAddress}, ${address.building}, ${address.area}` }))]}
+              onChange={event => { setSelectedAddress(event.currentTarget.value); setQuote(null); idempotencyKey.current = null }} />}
+            <UiText size="sm">Addresses used for placed orders are saved with those orders and can be reused.</UiText>
+            <UiStack key={selectedAddress} gap="md">
+            <UiTextInput id="checkout-contact-name" name="contactName" label="Contact name" defaultValue={selected?.contactName} required maxLength={100} />
+            <UiTextInput id="checkout-phone" name="phone" label="Phone number" type="tel" autoComplete="tel" defaultValue={selected?.phone} required maxLength={25} />
+            <UiTextInput id="checkout-governorate" name="governorate" label="Governorate" defaultValue={selected?.governorate} required maxLength={100} />
+            <UiTextInput id="checkout-area" name="area" label="Area or neighborhood" defaultValue={selected?.area} required maxLength={100} />
+            <UiTextInput id="checkout-street" name="streetAddress" label="Street address" defaultValue={selected?.streetAddress} required maxLength={300} />
+            <UiTextInput id="checkout-building" name="building" label="Building" defaultValue={selected?.building} required maxLength={100} />
+            <UiTextInput id="checkout-apartment" name="apartment" label="Apartment (optional)" defaultValue={selected?.apartment ?? ''} maxLength={100} />
+            <UiTextarea id="checkout-instructions" name="instructions" label="Delivery instructions (optional)" defaultValue={selected?.instructions ?? ''} maxLength={500} />
+            </UiStack>
             <fieldset className="payment-choice">
               <legend>Payment method</legend>
               <label><input type="radio" name="paymentMethod" value="CASH_ON_DELIVERY" checked readOnly /> Cash on delivery</label>

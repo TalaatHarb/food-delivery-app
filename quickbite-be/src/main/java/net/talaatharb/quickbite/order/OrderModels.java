@@ -20,6 +20,11 @@ final class OrderModels {
 			List<OrderLine> items, long subtotalMinor, long deliveryFeeMinor, int taxBasisPoints,
 			long taxMinor, long totalMinor) {}
 
+	record OrderSummary(String id, String restaurantName, boolean sampleData, String status,
+			String currency, long totalMinor, String createdAt) {}
+
+	record OrderPage(List<OrderSummary> items, int page, boolean hasNext) {}
+
 	record OrderDetails(String id, String restaurantId, String restaurantName, boolean sampleData,
 			String status, String paymentMethod, String currency, List<OrderLine> items,
 			DeliveryAddress address, long subtotalMinor, long deliveryFeeMinor,

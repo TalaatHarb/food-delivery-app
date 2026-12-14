@@ -70,6 +70,7 @@ UPDATE customer_orders SET restaurant_name = (
     SELECT name FROM restaurants WHERE restaurants.id = customer_orders.restaurant_id
 ) WHERE restaurant_name IS NULL;
 ALTER TABLE customer_orders ALTER COLUMN restaurant_name SET NOT NULL;
+CREATE INDEX IF NOT EXISTS customer_orders_history_idx ON customer_orders (customer_sub, created_at DESC, id DESC);
 
 CREATE TABLE IF NOT EXISTS customer_order_items (
     order_id VARCHAR(36) NOT NULL REFERENCES customer_orders(id) ON DELETE CASCADE,

@@ -141,6 +141,57 @@ class OrderApiTests {
 			.andExpect(jsonPath("$.address.phone").value("+201012345678"));
 	}
 
+	@Test
+	void listsOnlyTheCustomersOrdersAndSavedAddresses() throws Exception {
+		mvc.perform(post("/api/orders").with(customer("customer-1"))
+				.header("Idempotency-Key", "4dcd70a8-fb6d-44f1-8c31-45c9518e2dd4")
+				.contentType(MediaType.APPLICATION_JSON).content(REQUEST))
+			.andExpect(status().isCreated());
+		mvc.perform(post("/api/orders").with(customer("customer-1"))
+				.header("Idempotency-Key", "5f35eff2-4c0f-4677-9023-e69b3dc597fe")
+				.contentType(MediaType.APPLICATION_JSON).content(REQUEST))
+			.andExpect(status().isCreated());
+		mvc.perform(post("/api/orders").with(customer("customer-2"))
+				.header("Idempotency-Key", "662ada96-6ddd-4504-9b57-625b709a3a13")
+				.contentType(MediaType.APPLICATION_JSON).content(REQUEST.replace("1 Example Street", "Other Street")))
+			.andExpect(status().isCreated());
+		mvc.perform(post("/api/orders").with(customer("customer-1"))
+				.header("Idempotency-Key", "bfab4b78-66bf-4a41-ac74-40c09458dc6f")
+				.contentType(MediaType.APPLICATION_JSON).content(REQUEST.replace("1 Example Street", "Second Street")))
+			.andExpect(status().isCreated());
+		mvc.perform(get("/api/orders").with(customer("customer-1")))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.items", hasSize(3)))
+			.andExpect(jsonPath("$.items[0].status").value("AWAITING_RESTAURANT"));
+		mvc.perform(get("/api/orders?page=0&size=2").with(customer("customer-1")))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.items", hasSize(2)))
+			.andExpect(jsonPath("$.hasNext").value(true));
+		mvc.perform(get("/api/orders?page=1&size=2").with(customer("customer-1")))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.items", hasSize(1)))
+			.andExpect(jsonPath("$.hasNext").value(false));
+		mvc.perform(get("/api/orders/addresses").with(customer("customer-1")))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$", hasSize(2)))
+			.andExpect(jsonPath("$[*].streetAddress", containsInAnyOrder("1 Example Street", "Second Street")));
+		mvc.perform(get("/api/orders/addresses").with(customer("customer-2")))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$", hasSize(1)))
+			.andExpect(jsonPath("$[0].streetAddress").value("Other Street"));
+		mvc.perform(get("/api/orders").with(customer("customer-3")))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.items", hasSize(0)));
+	}
+
+	@Test
+	void rejectsInvalidOrderHistoryPagination() throws Exception {
+		mvc.perform(get("/api/orders?page=-1").with(customer("customer-1")))
+			.andExpect(status().isBadRequest());
+		mvc.perform(get("/api/orders?size=101").with(customer("customer-1")))
+			.andExpect(status().isBadRequest());
+	}
+
 	private static org.springframework.test.web.servlet.request.RequestPostProcessor customer(String subject) {
 		return jwt().jwt(token -> token.subject(subject))
 				.authorities(new SimpleGrantedAuthority("ROLE_CUSTOMER"));
