@@ -1,0 +1,94 @@
+import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { useAuth } from 'react-oidc-context'
+import { UiAlert, UiStack, UiText, UiTitle } from '../components/ui'
+import { formatPrice } from '../cart/formatPrice'
+
+type OrderDetails = {
+  id: string
+  restaurantName: string
+  sampleData: boolean
+  status: string
+  paymentMethod: string
+  currency: string
+  items: Array<{ name: string; quantity: number; lineTotalMinor: number }>
+  totalMinor: number
+}
+
+function isOrder(value: unknown): value is OrderDetails {
+  if (typeof value !== 'object' || value === null) return false
+  const data = value as Record<string, unknown>
+  return typeof data.id === 'string' && typeof data.restaurantName === 'string' &&
+    typeof data.sampleData === 'boolean' && typeof data.status === 'string' &&
+    typeof data.paymentMethod === 'string' && typeof data.currency === 'string' &&
+    Number.isSafeInteger(data.totalMinor) && Array.isArray(data.items)
+}
+
+export function OrderConfirmationPage() {
+  const { id = '' } = useParams()
+  const auth = useAuth()
+  const [order, setOrder] = useState<OrderDetails | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!auth.user?.access_token || !id) return
+    const controller = new AbortController()
+    fetch(`/api/orders/${encodeURIComponent(id)}`, {
+      headers: { Authorization: `Bearer ${auth.user.access_token}` },
+      signal: controller.signal,
+    }).then(async response => {
+      if (!response.ok) throw new Error(`Unable to load order (${response.status})`)
+      const value: unknown = await response.json()
+      if (!isOrder(value) || value.id !== id) throw new Error('The server returned an invalid order')
+      setOrder(value)
+    }).catch((reason: unknown) => {
+      if (controller.signal.aborted) return
+      console.error('Unable to load order details', reason)
+      setError(reason instanceof Error ? reason.message : 'Unable to load order details')
+    })
+    return () => controller.abort()
+  }, [auth.user?.access_token, id])
+
+  if (auth.isLoading) return <p role="status">Loading order...</p>
+  if (!auth.isAuthenticated) {
+    return <UiStack><UiTitle order={1}>Sign in to view your order</UiTitle>
+      <UiText>Order details are private to the customer who placed the order.</UiText>
+      <button type="button" className="sign-in-link" onClick={() => {
+        sessionStorage.setItem('quickbite.oidc-return-to', window.location.pathname)
+        void auth.signinRedirect().catch((reason: unknown) => {
+          console.error('Unable to start sign-in', reason)
+          setError(reason instanceof Error ? reason.message : 'Unable to start sign-in')
+        })
+      }}>Sign in with QuickBite</button>
+      {error && <UiAlert color="red" role="alert" title="Sign-in unavailable">{error}</UiAlert>}
+    </UiStack>
+  }
+  if (error) return <UiAlert color="red" role="alert" title="Unable to load order">{error}</UiAlert>
+  if (!order) return <p role="status">Loading order...</p>
+
+  return (
+    <section aria-labelledby="order-heading">
+      <UiStack gap="md">
+        <UiTitle id="order-heading" order={1}>{order.sampleData ? 'Demo order' : 'Order received'}</UiTitle>
+        {order.sampleData ? (
+          <UiAlert color="blue" title="Demo only">
+            This sample order was saved as a demo. It was not sent to a restaurant and will not be prepared or delivered.
+          </UiAlert>
+        ) : (
+          <UiAlert color="green" title="Awaiting restaurant confirmation">
+            Your order has been recorded. It is not confirmed until the restaurant accepts it.
+          </UiAlert>
+        )}
+        <UiText>Order reference: {order.id}</UiText>
+        <UiText>Restaurant: {order.restaurantName}</UiText>
+        <UiText>Status: {order.status}</UiText>
+        <UiText>Payment: Cash on delivery</UiText>
+        {order.items.map((item, index) => (
+          <UiText key={`${item.name}-${index}`}>{item.quantity} × {item.name}: {formatPrice(item.lineTotalMinor, order.currency)}</UiText>
+        ))}
+        <UiTitle order={2} size="h3">Total: {formatPrice(order.totalMinor, order.currency)}</UiTitle>
+        <Link to="/restaurants">Browse more restaurants</Link>
+      </UiStack>
+    </section>
+  )
+}

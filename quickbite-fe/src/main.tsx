@@ -2,9 +2,12 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { createTheme, MantineProvider } from '@mantine/core'
+import { AuthProvider } from 'react-oidc-context'
 import '@mantine/core/styles.css'
 import './index.css'
 import App from './App.tsx'
+import { oidcConfig } from './auth/oidc'
+import { CartProvider } from './cart/CartContext'
 
 const theme = createTheme({
   primaryColor: 'orange',
@@ -15,9 +18,13 @@ const theme = createTheme({
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MantineProvider theme={theme} defaultColorScheme="auto">
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <App />
-      </BrowserRouter>
+      <AuthProvider {...oidcConfig}>
+        <CartProvider>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
+            <App />
+          </BrowserRouter>
+        </CartProvider>
+      </AuthProvider>
     </MantineProvider>
   </StrictMode>,
 )

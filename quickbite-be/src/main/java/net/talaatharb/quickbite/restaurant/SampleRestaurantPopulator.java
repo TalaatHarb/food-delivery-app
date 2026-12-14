@@ -61,10 +61,19 @@ class SampleRestaurantPopulator implements CommandLineRunner {
 					restaurant.id(), restaurant.name(), restaurant.cuisine(), restaurant.location(), restaurant.id());
 			jdbc.update("""
 					UPDATE restaurants SET name = ?, cuisine = ?, location = ?, logo_url = ?, description = ?,
-					    opening_hours = ?, delivery_minutes_min = ?, delivery_minutes_max = ?, sample_data = true
+					    opening_hours = ?, delivery_minutes_min = ?, delivery_minutes_max = ?, governorate = ?,
+					    delivery_fee_minor = ?, tax_basis_points = ?, ordering_enabled = true, sample_data = true
 					WHERE id = ?""",
 					restaurant.name(), restaurant.cuisine(), restaurant.location(), detail.logoUrl(), detail.description(),
-					detail.openingHours(), detail.deliveryMinutesMin(), detail.deliveryMinutesMax(), restaurant.id());
+					detail.openingHours(), detail.deliveryMinutesMin(), detail.deliveryMinutesMax(), detail.governorate(),
+					detail.deliveryFeeMinor(), detail.taxBasisPoints(), restaurant.id());
+			jdbc.update("DELETE FROM restaurant_delivery_areas WHERE restaurant_id = ?", restaurant.id());
+			if (detail.deliveryAreas() != null) {
+				for (String area : detail.deliveryAreas()) {
+					jdbc.update("INSERT INTO restaurant_delivery_areas (restaurant_id, area) VALUES (?, ?)",
+							restaurant.id(), area);
+				}
+			}
 			List<String> oldIds = jdbc.queryForList(
 					"SELECT id FROM menu_items WHERE restaurant_id = ? AND sample_data = true", String.class, restaurant.id());
 			Set<String> newIds = detail.menu().stream().map(SampleMenuItem::id).collect(Collectors.toSet());
@@ -90,7 +99,8 @@ class SampleRestaurantPopulator implements CommandLineRunner {
 
 	record SampleRestaurant(String id, String name, String cuisine, String location) {}
 	record SampleDetails(String id, String logoUrl, String description, String openingHours,
-			Integer deliveryMinutesMin, Integer deliveryMinutesMax, List<SampleMenuItem> menu) {}
+			Integer deliveryMinutesMin, Integer deliveryMinutesMax, String governorate, List<String> deliveryAreas,
+			Long deliveryFeeMinor, Integer taxBasisPoints, List<SampleMenuItem> menu) {}
 	record SampleMenuItem(String id, String name, String category, String description,
 			int priceMinor, String currency, String imageUrl) {}
 }

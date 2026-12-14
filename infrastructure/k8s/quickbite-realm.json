@@ -30,11 +30,11 @@
       "directAccessGrantsEnabled": false,
       "fullScopeAllowed": false,
       "defaultClientScopes": ["profile", "email", "roles"],
-      "redirectUris": ["https://quickbite.talaatharb.net/*"],
-      "webOrigins": ["https://quickbite.talaatharb.net"],
+      "redirectUris": ["https://quickbite.talaatharb.net/*", "http://localhost:5173/*"],
+      "webOrigins": ["https://quickbite.talaatharb.net", "http://localhost:5173"],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "https://quickbite.talaatharb.net/*"
+        "post.logout.redirect.uris": "https://quickbite.talaatharb.net/*##http://localhost:5173/*"
       },
       "protocolMappers": [
         {

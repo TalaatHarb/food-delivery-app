@@ -6,6 +6,10 @@
     "openingHours": "Daily 10:00–22:00 (Africa/Cairo)",
     "deliveryMinutesMin": 25,
     "deliveryMinutesMax": 40,
+    "governorate": "Cairo",
+    "deliveryAreas": ["Zamalek", "Dokki"],
+    "deliveryFeeMinor": 3000,
+    "taxBasisPoints": 1200,
     "menu": [
       {
         "id": "jo-sushi-zamalek-1",
@@ -43,6 +47,7 @@
     "openingHours": "Daily 11:00–23:00 (Africa/Cairo)",
     "deliveryMinutesMin": 30,
     "deliveryMinutesMax": 45,
+    "governorate": "Cairo",
     "menu": [
       {
         "id": "taboon-zamalek-1",
@@ -71,6 +76,9 @@
     "openingHours": "Sun–Thu 12:00–22:00; Fri–Sat 12:00–23:00 (Africa/Cairo)",
     "deliveryMinutesMin": 35,
     "deliveryMinutesMax": 50,
+    "governorate": "Cairo",
+    "deliveryFeeMinor": 3500,
+    "taxBasisPoints": 1000,
     "menu": [
       {
         "id": "abou-ramy-nasr-city-1",
@@ -108,6 +116,7 @@
     "openingHours": "Daily 09:00–21:00 (Africa/Cairo)",
     "deliveryMinutesMin": 40,
     "deliveryMinutesMax": 55,
+    "governorate": "Giza",
     "menu": [
       {
         "id": "dawar-farah-mohandiseen-1",

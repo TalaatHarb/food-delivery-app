@@ -7,6 +7,9 @@ import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RestaurantsPage } from './pages/RestaurantsPage'
 import { RestaurantPage } from './pages/RestaurantPage'
+import { CartPage } from './pages/CartPage'
+import { CheckoutPage } from './pages/CheckoutPage'
+import { OrderConfirmationPage } from './pages/OrderConfirmationPage'
 import './App.css'
 
 const ComponentsReferencePage = import.meta.env.DEV
@@ -24,6 +27,9 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/restaurants" element={<RestaurantsPage />} />
             <Route path="/restaurants/:id" element={<RestaurantPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders/:id" element={<OrderConfirmationPage />} />
             {ComponentsReferencePage && (
               <Route
                 path="/dev/components"

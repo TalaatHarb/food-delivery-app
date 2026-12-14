@@ -8,7 +8,7 @@ type RestaurantDetails = {
   id: string; name: string; cuisine: string; location: string; logoUrl: string | null
   description: string | null; openingHours: string | null
   deliveryMinutesMin: number | null; deliveryMinutesMax: number | null
-  sampleData: boolean; menu: MenuItem[]
+  sampleData: boolean; orderingEnabled: boolean; menu: MenuItem[]
 }
 type LoadState =
   | { id: string; status: 'loading' }
@@ -28,7 +28,8 @@ function isRestaurantDetails(value: unknown): value is RestaurantDetails {
     ((data.deliveryMinutesMin === null && data.deliveryMinutesMax === null) ||
       (typeof data.deliveryMinutesMin === 'number' && typeof data.deliveryMinutesMax === 'number' &&
         data.deliveryMinutesMin <= data.deliveryMinutesMax)) &&
-    typeof data.sampleData === 'boolean' && Array.isArray(data.menu) && data.menu.every((value: unknown) => {
+    typeof data.sampleData === 'boolean' && typeof data.orderingEnabled === 'boolean' &&
+    Array.isArray(data.menu) && data.menu.every((value: unknown) => {
       if (typeof value !== 'object' || value === null) return false
       const item = value as Record<string, unknown>
       return ['id', 'name', 'category'].every(key => typeof item[key] === 'string') &&
@@ -105,7 +106,11 @@ export function RestaurantPage() {
               <UiText>Estimated delivery: {restaurant.deliveryMinutesMin}–{restaurant.deliveryMinutesMax} min</UiText>}
           </section>
         )}
-        <RestaurantMenu id="restaurant-menu" items={restaurant.menu} />
+        <RestaurantMenu id="restaurant-menu" restaurant={{
+          restaurantId: restaurant.id,
+          restaurantName: restaurant.name,
+          sampleData: restaurant.sampleData,
+        }} items={restaurant.menu} orderingEnabled={restaurant.orderingEnabled} />
       </UiStack>
     </div>
   )

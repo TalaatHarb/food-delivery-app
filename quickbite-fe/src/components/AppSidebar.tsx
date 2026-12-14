@@ -7,6 +7,7 @@ export function AppSidebar({ id: providedId }: { id?: string }) {
     <nav id={id} className="sidebar" aria-label="Main navigation">
       <NavLink id={`${id}-home`} className="sidebar-link" to="/" end>Home</NavLink>
       <NavLink id={`${id}-restaurants`} className="sidebar-link" to="/restaurants">Restaurants</NavLink>
+      <NavLink id={`${id}-cart`} className="sidebar-link" to="/cart">Cart</NavLink>
     </nav>
   )
 }

@@ -12,6 +12,16 @@ ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS opening_hours VARCHAR(200);
 ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS delivery_minutes_min INTEGER;
 ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS delivery_minutes_max INTEGER;
 ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS sample_data BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS governorate VARCHAR(100);
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS delivery_fee_minor BIGINT;
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS tax_basis_points INTEGER;
+ALTER TABLE restaurants ADD COLUMN IF NOT EXISTS ordering_enabled BOOLEAN NOT NULL DEFAULT FALSE;
+
+CREATE TABLE IF NOT EXISTS restaurant_delivery_areas (
+    restaurant_id VARCHAR(36) NOT NULL REFERENCES restaurants(id) ON DELETE CASCADE,
+    area VARCHAR(100) NOT NULL,
+    PRIMARY KEY (restaurant_id, area)
+);
 
 CREATE TABLE IF NOT EXISTS menu_items (
     id VARCHAR(80) PRIMARY KEY,
@@ -26,3 +36,47 @@ CREATE TABLE IF NOT EXISTS menu_items (
 );
 
 ALTER TABLE menu_items ADD COLUMN IF NOT EXISTS image_object_key VARCHAR(1024);
+
+CREATE TABLE IF NOT EXISTS customer_orders (
+    id VARCHAR(36) PRIMARY KEY,
+    customer_sub VARCHAR(255) NOT NULL,
+    idempotency_key VARCHAR(36) NOT NULL,
+    request_hash VARCHAR(64) NOT NULL,
+    restaurant_id VARCHAR(36) NOT NULL REFERENCES restaurants(id),
+    restaurant_name VARCHAR(200) NOT NULL,
+    sample_data BOOLEAN NOT NULL,
+    status VARCHAR(40) NOT NULL,
+    payment_method VARCHAR(40) NOT NULL,
+    currency VARCHAR(3) NOT NULL,
+    contact_name VARCHAR(200) NOT NULL,
+    phone VARCHAR(40) NOT NULL,
+    governorate VARCHAR(100) NOT NULL,
+    delivery_area VARCHAR(100) NOT NULL,
+    street_address VARCHAR(500) NOT NULL,
+    building VARCHAR(100) NOT NULL,
+    apartment VARCHAR(100),
+    delivery_instructions VARCHAR(500),
+    subtotal_minor BIGINT NOT NULL CHECK (subtotal_minor >= 0),
+    delivery_fee_minor BIGINT NOT NULL CHECK (delivery_fee_minor >= 0),
+    tax_basis_points INTEGER NOT NULL CHECK (tax_basis_points BETWEEN 0 AND 10000),
+    tax_minor BIGINT NOT NULL CHECK (tax_minor >= 0),
+    total_minor BIGINT NOT NULL CHECK (total_minor >= 0),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT customer_orders_idempotency UNIQUE (customer_sub, idempotency_key)
+);
+
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS restaurant_name VARCHAR(200);
+UPDATE customer_orders SET restaurant_name = (
+    SELECT name FROM restaurants WHERE restaurants.id = customer_orders.restaurant_id
+) WHERE restaurant_name IS NULL;
+ALTER TABLE customer_orders ALTER COLUMN restaurant_name SET NOT NULL;
+
+CREATE TABLE IF NOT EXISTS customer_order_items (
+    order_id VARCHAR(36) NOT NULL REFERENCES customer_orders(id) ON DELETE CASCADE,
+    menu_item_id VARCHAR(80) NOT NULL,
+    name VARCHAR(200) NOT NULL,
+    quantity INTEGER NOT NULL CHECK (quantity BETWEEN 1 AND 99),
+    unit_price_minor BIGINT NOT NULL CHECK (unit_price_minor >= 0),
+    line_total_minor BIGINT NOT NULL CHECK (line_total_minor >= 0),
+    PRIMARY KEY (order_id, menu_item_id)
+);

@@ -48,6 +48,11 @@ class SampleRestaurantPopulatorTests {
 			assertThat(jdbc.queryForObject("select logo_object_key from restaurants where id = 'jo-sushi-zamalek'", String.class)).isEqualTo("logos/sample.png");
 			assertThat(jdbc.queryForObject("select image_object_key from menu_items where id = 'jo-sushi-zamalek-1'", String.class)).isEqualTo("food/sample.png");
 			assertThat(jdbc.queryForObject("select count(distinct opening_hours) from restaurants", Long.class)).isGreaterThan(1);
+			assertThat(jdbc.queryForObject("select ordering_enabled from restaurants where id = 'jo-sushi-zamalek'", Boolean.class)).isTrue();
+			assertThat(jdbc.queryForObject("select governorate from restaurants where id = 'jo-sushi-zamalek'", String.class)).isEqualTo("Cairo");
+			assertThat(jdbc.queryForObject("select delivery_fee_minor from restaurants where id = 'jo-sushi-zamalek'", Long.class)).isEqualTo(3000L);
+			assertThat(jdbc.queryForObject("select count(*) from restaurant_delivery_areas where restaurant_id = 'jo-sushi-zamalek'", Long.class)).isEqualTo(2L);
+			assertThat(jdbc.queryForObject("select delivery_fee_minor from restaurants where id = 'taboon-zamalek'", Long.class)).isNull();
 		}
 
 		private Long count() {

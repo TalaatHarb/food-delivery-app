@@ -48,13 +48,14 @@ class RestaurantController {
 	RestaurantDetails details(@PathVariable String id) {
 		var rows = jdbc.query("""
 				SELECT id, name, cuisine, location, logo_url, logo_object_key, description, opening_hours,
-				       delivery_minutes_min, delivery_minutes_max, sample_data
+				       delivery_minutes_min, delivery_minutes_max, sample_data, ordering_enabled
 				FROM restaurants WHERE id = ?""",
 				(rs, row) -> new RestaurantDetails(rs.getString("id"), rs.getString("name"), rs.getString("cuisine"),
 						rs.getString("location"), imageUrl(rs.getString("logo_object_key"), rs.getString("logo_url"),
 								"/api/restaurants/" + segment(rs.getString("id")) + "/logo"), rs.getString("description"),
 						rs.getString("opening_hours"), (Integer) rs.getObject("delivery_minutes_min"),
-						(Integer) rs.getObject("delivery_minutes_max"), rs.getBoolean("sample_data"), List.of()), id);
+						(Integer) rs.getObject("delivery_minutes_max"), rs.getBoolean("sample_data"),
+						rs.getBoolean("ordering_enabled"), List.of()), id);
 		if (rows.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurant not found");
 		var restaurant = rows.getFirst();
 		var menu = jdbc.query("""
@@ -66,7 +67,7 @@ class RestaurantController {
 								"/api/restaurants/" + segment(id) + "/menu/" + segment(rs.getString("id")) + "/image")), id);
 		return new RestaurantDetails(restaurant.id(), restaurant.name(), restaurant.cuisine(), restaurant.location(),
 				restaurant.logoUrl(), restaurant.description(), restaurant.openingHours(), restaurant.deliveryMinutesMin(),
-				restaurant.deliveryMinutesMax(), restaurant.sampleData(), menu);
+				restaurant.deliveryMinutesMax(), restaurant.sampleData(), restaurant.orderingEnabled(), menu);
 	}
 
 	private static String imageUrl(String key, String legacyUrl, String path) {
@@ -80,6 +81,7 @@ class RestaurantController {
 	record Restaurant(String id, String name, String cuisine, String location, String logoUrl, boolean sampleData) {}
 	record RestaurantPage(List<Restaurant> items, int page, long totalPages, long totalElements) {}
 	record RestaurantDetails(String id, String name, String cuisine, String location, String logoUrl, String description,
-			String openingHours, Integer deliveryMinutesMin, Integer deliveryMinutesMax, boolean sampleData, List<MenuItem> menu) {}
+			String openingHours, Integer deliveryMinutesMin, Integer deliveryMinutesMax, boolean sampleData,
+			boolean orderingEnabled, List<MenuItem> menu) {}
 	record MenuItem(String id, String name, String category, String description, int priceMinor, String currency, String imageUrl) {}
 }

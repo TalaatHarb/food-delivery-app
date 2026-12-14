@@ -5,7 +5,7 @@ import { RestaurantDetailsPage } from '../pages/RestaurantDetailsPage'
 const restaurant = {
   id: 'alpha', name: 'Alpha', cuisine: 'Italian', location: 'Cairo', logoUrl: null,
   description: 'Illustrative restaurant', openingHours: 'Daily 10:00–22:00 (Africa/Cairo)',
-  deliveryMinutesMin: 30, deliveryMinutesMax: 45, sampleData: true,
+  deliveryMinutesMin: 30, deliveryMinutesMax: 45, sampleData: true, orderingEnabled: false,
   menu: [{ id: 'pizza', name: 'Pizza', category: 'Mains', description: 'Tomato pizza',
     priceMinor: 12000, currency: 'EGP', imageUrl: null }],
 }
