@@ -2,6 +2,10 @@
 
 These tests use Gherkin features, Playwright-BDD, and the Playwright test runner. They exercise the frontend with isolated mocked restaurant API responses; no backend or production services are required.
 
+For a separate read-only BDD check against the local H2 backend and object
+store, follow the [local development guide](../infrastructure/local/README.md)
+and run `npm run test:local`. It does not test authentication or checkout.
+
 ## Setup and run
 
 Install the frontend dependencies first from `quickbite-fe`:

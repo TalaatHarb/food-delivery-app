@@ -11,6 +11,11 @@ The npm lockfiles use the public npm registry so CI and container builds can ins
 
 Run the following commands from the repository root, using separate terminals for the frontend and backend.
 
+For a complete local setup with sample restaurants and images, H2, a local
+object store, and the hosted Keycloak realm, follow the
+[local development guide](infrastructure/local/README.md). It includes a
+full-stack, read-only BDD check.
+
 ## Frontend
 
 ```powershell

@@ -4,6 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "test": "bddgen && playwright test",
+    "test:local": "bddgen -c playwright.live.config.ts && playwright test -c playwright.live.config.ts",
     "test:headed": "bddgen && playwright test --headed",
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report"

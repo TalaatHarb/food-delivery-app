@@ -1,5 +1,8 @@
 # QuickBite infrastructure
 
+For development without Kubernetes, PostgreSQL, or a local Keycloak, see the
+[local sample-data setup](local/README.md).
+
 ## Container images
 
 From the repository root, with Docker running in Linux-container mode:
@@ -7,10 +10,10 @@ From the repository root, with Docker running in Linux-container mode:
 ```powershell
 docker build -t quickbite-be:local .\quickbite-be
 docker build -t quickbite-fe:local .\quickbite-fe
-docker run --rm -p 8080:8080 quickbite-be:local
+docker run --rm -e QUICKBITE_POPULATE_TEST_DATA=false -p 8080:8080 quickbite-be:local
 ```
 
-In another terminal, run `docker run --rm -p 8090:8080 quickbite-fe:local` and open `http://localhost:8090`. The local backend uses its default in-memory H2 database unless PostgreSQL datasource settings are supplied. Both images build from source; the backend build runs Maven verification, and the frontend build runs lint and excludes development routes.
+In another terminal, run `docker run --rm -p 8090:8080 quickbite-fe:local` and open `http://localhost:8090`. This backend example disables sample seeding, which otherwise requires configured object storage. The local backend uses its default in-memory H2 database unless PostgreSQL datasource settings are supplied. Both images build from source; the backend build runs Maven verification, and the frontend build runs lint and excludes development routes.
 
 The standalone frontend container does not proxy API traffic. Use the Vite development or preview proxy for local restaurant browsing, or put both containers behind a same-origin reverse proxy that routes the `/api` prefix to the backend.
 
@@ -146,7 +149,7 @@ In another terminal, with an AWS CLI profile already configured with the adminis
 aws --profile quickbite-object-admin --endpoint-url http://127.0.0.1:18333 s3 cp .\logo.png s3://quickbite-images/logos/logo.png --content-type image/png
 ```
 
-An authorized database operator can then set `restaurants.logo_object_key` or `menu_items.image_object_key` to the object key (for example `logos/logo.png`). The public catalog returns backend image URLs; it does not expose object keys or storage credentials. See the [backend API guide](../quickbite-be/README.md) for supported image types and error behavior. Only referenced catalog images are public; do not store confidential files under a key referenced by a public record. There is no application upload or administration UI. Local development works without a running S3 server until an object-backed image is requested.
+An authorized database operator can then set `restaurants.logo_object_key` or `menu_items.image_object_key` to the object key (for example `logos/logo.png`). The public catalog returns backend image URLs; it does not expose object keys or storage credentials. See the [backend API guide](../quickbite-be/README.md) for supported image types and error behavior. Only referenced catalog images are public; do not store confidential files under a key referenced by a public record. There is no application upload or administration UI. With sample seeding disabled, local development works without a running S3 server until an object-backed image is requested.
 
 ## Keycloak and authentication boundaries
 

@@ -49,6 +49,7 @@ node_modules/
 
 # Browser testing output
 .features-gen/
+.features-gen-live/
 test-results/
 playwright-report/
 blob-report/
@@ -105,3 +106,4 @@ Desktop.ini
 secrets.yaml
 /infrastructure/*.env
 /infrastructure/*.local.yaml
+/infrastructure/local/.local/
