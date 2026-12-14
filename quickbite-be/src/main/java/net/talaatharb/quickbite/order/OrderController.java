@@ -1,6 +1,5 @@
 package net.talaatharb.quickbite.order;
 
-import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
@@ -19,7 +18,6 @@ import org.springframework.web.bind.annotation.RestController;
 import net.talaatharb.quickbite.order.OrderModels.OrderDetails;
 import net.talaatharb.quickbite.order.OrderModels.OrderQuote;
 import net.talaatharb.quickbite.order.OrderModels.OrderPage;
-import net.talaatharb.quickbite.order.OrderModels.DeliveryAddress;
 import net.talaatharb.quickbite.order.OrderModels.PlaceOrderRequest;
 import net.talaatharb.quickbite.order.OrderModels.PlaceOrderResult;
 
@@ -41,11 +39,6 @@ class OrderController {
 	OrderPage list(@AuthenticationPrincipal Jwt jwt, @RequestParam(defaultValue = "0") int page,
 			@RequestParam(defaultValue = "20") int size) {
 		return orders.listOrders(jwt.getSubject(), page, size);
-	}
-
-	@GetMapping("/addresses")
-	List<DeliveryAddress> addresses(@AuthenticationPrincipal Jwt jwt) {
-		return orders.savedAddresses(jwt.getSubject());
 	}
 
 	@PostMapping

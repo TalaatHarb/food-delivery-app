@@ -59,11 +59,14 @@ function isQuote(value: unknown): value is Quote {
 }
 
 async function responseError(response: Response) {
+  if (response.status === 401) return 'Your session has expired. Sign in again and retry.'
+  if (response.status === 403) return 'Your account does not have permission to place orders. Contact an administrator.'
   const body: unknown = await response.json().catch(() => null)
   if (typeof body === 'object' && body !== null && 'detail' in body && typeof body.detail === 'string') {
     return body.detail
   }
-  return `Request failed (${response.status})`
+  if (response.status >= 500) return 'The order service is unavailable. Please try again.'
+  return `Unable to process the order (${response.status}). Please check your details and retry.`
 }
 
 export function CheckoutPage() {
@@ -222,7 +225,7 @@ function CheckoutForm() {
                 ...addresses.map((address, index) => ({ value: String(index),
                   label: `${address.streetAddress}, ${address.building}, ${address.area}` }))]}
               onChange={event => { setSelectedAddress(event.currentTarget.value); setQuote(null); idempotencyKey.current = null }} />}
-            <UiText size="sm">Addresses used for placed orders are saved with those orders and can be reused.</UiText>
+            <UiText size="sm">Addresses used for placed orders are saved to your account. <Link to="/account">Manage addresses</Link></UiText>
             <UiStack key={selectedAddress} gap="md">
             <UiTextInput id="checkout-contact-name" name="contactName" label="Contact name" defaultValue={selected?.contactName} required maxLength={100} />
             <UiTextInput id="checkout-phone" name="phone" label="Phone number" type="tel" autoComplete="tel" defaultValue={selected?.phone} required maxLength={25} />

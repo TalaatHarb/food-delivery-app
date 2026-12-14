@@ -72,6 +72,32 @@ UPDATE customer_orders SET restaurant_name = (
 ALTER TABLE customer_orders ALTER COLUMN restaurant_name SET NOT NULL;
 CREATE INDEX IF NOT EXISTS customer_orders_history_idx ON customer_orders (customer_sub, created_at DESC, id DESC);
 
+CREATE TABLE IF NOT EXISTS customer_profiles (
+    customer_sub VARCHAR(255) PRIMARY KEY,
+    name VARCHAR(100),
+    phone VARCHAR(25)
+);
+
+CREATE TABLE IF NOT EXISTS customer_addresses (
+    id VARCHAR(36) PRIMARY KEY,
+    customer_sub VARCHAR(255) NOT NULL,
+    address_hash VARCHAR(64) NOT NULL,
+    contact_name VARCHAR(100) NOT NULL,
+    phone VARCHAR(25) NOT NULL,
+    governorate VARCHAR(100) NOT NULL,
+    delivery_area VARCHAR(100) NOT NULL,
+    street_address VARCHAR(300) NOT NULL,
+    building VARCHAR(100) NOT NULL,
+    apartment VARCHAR(100),
+    delivery_instructions VARCHAR(500),
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT customer_address_unique UNIQUE (customer_sub, address_hash)
+);
+
+CREATE TABLE IF NOT EXISTS quickbite_data_migrations (
+    name VARCHAR(100) PRIMARY KEY
+);
+
 CREATE TABLE IF NOT EXISTS customer_order_items (
     order_id VARCHAR(36) NOT NULL REFERENCES customer_orders(id) ON DELETE CASCADE,
     menu_item_id VARCHAR(80) NOT NULL,

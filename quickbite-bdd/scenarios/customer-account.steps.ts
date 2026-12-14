@@ -26,3 +26,28 @@ Given('order history is temporarily unavailable', async ({ page }) => {
 Then('I can retry loading my orders', async ({ page }) => {
   await new CustomerAccountPage(page).retryOrders()
 })
+Given('the customer account is available', async ({ page }) => { await new CustomerAccountPage(page).mockAccount() })
+When('I open my account', async ({ page }) => { await page.goto('/account') })
+When('I change my profile and saved address', async ({ page }) => { await new CustomerAccountPage(page).editAccount() })
+Then('I see the saved changes and my read-only email', async ({ page }) => {
+  await expect(page.getByRole('textbox', { name: 'Name', exact: true })).toHaveValue('Updated Name')
+  await expect(page.getByText('Updated Street', { exact: false })).toBeVisible()
+  await expect(page.getByText('customer@example.test')).toBeVisible()
+  await expect(page.getByLabel('Email')).toHaveCount(0)
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+  const dimensions = await page.evaluate(() => ({
+    scroll: document.documentElement.scrollWidth, visible: document.documentElement.clientWidth,
+  }))
+  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.visible)
+})
+Given('order review rejects the delivery area', async ({ page }) => {
+  await page.route('**/api/orders/quote', route => route.fulfill({ status: 409,
+    json: { detail: "Delivery address is outside this restaurant's service area" } }))
+})
+When('I review the order', async ({ page }) => { await page.getByRole('button', { name: 'Review order' }).click() })
+Then('I see why the order cannot be reviewed', async ({ page }) => {
+  await expect(page.getByRole('alert', { name: 'Checkout could not continue' })).toContainText("Delivery address is outside this restaurant's service area")
+})
+When('I add an address', async ({ page }) => { await new CustomerAccountPage(page).addAddress() })
+Then('I can remove that address', async ({ page }) => { await new CustomerAccountPage(page).removeAddress() })

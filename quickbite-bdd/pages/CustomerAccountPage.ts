@@ -7,7 +7,7 @@ export class CustomerAccountPage {
     await this.page.addInitScript(() => {
       sessionStorage.setItem('oidc.user:https://quickbite-uaa.talaatharb.net/realms/quickbite:quickbite-web', JSON.stringify({
         access_token: 'test-token', token_type: 'Bearer', expires_at: Math.floor(Date.now() / 1000) + 3600,
-        profile: { sub: 'test-customer', name: 'Test Customer' },
+        profile: { sub: 'test-customer', name: 'Test Customer', email: 'customer@example.test' },
       }))
     })
     await this.page.route('**/api/orders/addresses', route => route.fulfill({ json: [{
@@ -59,5 +59,60 @@ export class CustomerAccountPage {
     } }))
     await this.page.getByRole('button', { name: 'Try again' }).click()
     await expect(this.page.getByText('No orders on this page.')).toBeVisible()
+  }
+
+  async mockAccount() {
+    let profile = { name: 'Test Customer', phone: '01234567890' }
+    let addresses = [{ id: 'address-1', contactName: 'Test Customer', phone: '01234567890',
+      governorate: 'Cairo', area: 'Zamalek', streetAddress: 'Example Street', building: '1',
+      apartment: null, instructions: null }]
+    await this.page.unroute('**/api/orders/addresses')
+    await this.page.route('**/api/orders/profile', async route => {
+      if (route.request().method() === 'PUT') profile = route.request().postDataJSON()
+      await route.fulfill({ json: profile })
+    })
+    await this.page.route('**/api/orders/addresses**', async route => {
+      const method = route.request().method()
+      if (method === 'POST') {
+        const address = { ...route.request().postDataJSON(), id: 'address-2' }
+        addresses = [address, ...addresses]
+        await route.fulfill({ status: 201, json: address })
+      } else if (method === 'PUT') {
+        const address = { ...route.request().postDataJSON(), id: 'address-1' }
+        addresses = addresses.map(item => item.id === address.id ? address : item)
+        await route.fulfill({ json: address })
+      } else if (method === 'DELETE') {
+        addresses = addresses.filter(item => !route.request().url().endsWith(item.id))
+        await route.fulfill({ status: 204 })
+      } else await route.fulfill({ json: addresses })
+    })
+  }
+
+  async editAccount() {
+    await this.page.getByRole('textbox', { name: 'Name', exact: true }).fill('Updated Name')
+    await this.page.getByRole('button', { name: 'Save profile' }).click()
+    await expect(this.page.getByText('Profile saved.')).toBeVisible()
+    await this.page.getByRole('button', { name: 'Edit address' }).click()
+    await this.page.getByLabel('Street address').fill('Updated Street')
+    await this.page.getByRole('button', { name: 'Save address' }).click()
+  }
+
+  async addAddress() {
+    await this.page.getByRole('button', { name: 'Add address' }).click()
+    await this.page.getByRole('textbox', { name: 'Contact name' }).fill('Test Customer')
+    await this.page.getByRole('textbox', { name: 'Contact phone' }).fill('01234567890')
+    await this.page.getByRole('textbox', { name: 'Governorate' }).fill('Cairo')
+    await this.page.getByRole('textbox', { name: 'Area or neighborhood' }).fill('Dokki')
+    await this.page.getByRole('textbox', { name: 'Street address' }).fill('New Street')
+    await this.page.getByRole('textbox', { name: 'Building' }).fill('2')
+    await this.page.getByRole('button', { name: 'Save address' }).click()
+    await expect(this.page.getByText('New Street', { exact: false })).toBeVisible()
+  }
+
+  async removeAddress() {
+    this.page.once('dialog', dialog => void dialog.accept())
+    await this.page.locator('article').filter({ hasText: 'New Street' }).getByRole('button', { name: 'Remove address' }).click()
+    await expect(this.page.getByText('New Street', { exact: false })).toHaveCount(0)
+    await expect(this.page.getByText('Address removed.')).toBeVisible()
   }
 }

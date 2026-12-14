@@ -37,11 +37,12 @@ class OrderService {
 	private static final Pattern PHONE = Pattern.compile("\\+?[0-9][0-9 ()-]{6,19}");
 	private final JdbcTemplate jdbc;
 	private final TransactionTemplate transactions;
+	private final CustomerAccountService accounts;
 	private final long defaultDeliveryFeeMinor;
 	private final int defaultTaxBasisPoints;
 	private final String defaultCurrency;
 
-	OrderService(JdbcTemplate jdbc, PlatformTransactionManager transactionManager,
+	OrderService(JdbcTemplate jdbc, PlatformTransactionManager transactionManager, CustomerAccountService accounts,
 			@Value("${quickbite.orders.default-delivery-fee-minor:2500}") long defaultDeliveryFeeMinor,
 			@Value("${quickbite.orders.default-tax-basis-points:1400}") int defaultTaxBasisPoints,
 			@Value("${quickbite.orders.default-currency:EGP}") String defaultCurrency) {
@@ -50,6 +51,7 @@ class OrderService {
 			throw new IllegalArgumentException("Invalid default order pricing configuration");
 		}
 		this.jdbc = jdbc;
+		this.accounts = accounts;
 		this.transactions = new TransactionTemplate(transactionManager);
 		this.defaultDeliveryFeeMinor = defaultDeliveryFeeMinor;
 		this.defaultTaxBasisPoints = defaultTaxBasisPoints;
@@ -75,20 +77,6 @@ class OrderService {
 		return new OrderPage(List.copyOf(rows.subList(0, Math.min(size, rows.size()))), page, rows.size() > size);
 	}
 
-	List<DeliveryAddress> savedAddresses(String customerSub) {
-		return jdbc.query("""
-				SELECT contact_name, phone, governorate, delivery_area, street_address, building,
-				       apartment, delivery_instructions
-				FROM customer_orders WHERE customer_sub = ?
-				GROUP BY contact_name, phone, governorate, delivery_area, street_address, building,
-				         apartment, delivery_instructions
-				ORDER BY MAX(created_at) DESC, street_address, building""",
-				(rs, row) -> new DeliveryAddress(rs.getString("contact_name"), rs.getString("phone"),
-						rs.getString("governorate"), rs.getString("delivery_area"), rs.getString("street_address"),
-						rs.getString("building"), rs.getString("apartment"), rs.getString("delivery_instructions")),
-				customerSub);
-	}
-
 	PlaceOrderResult placeOrder(String customerSub, String idempotencyKey, PlaceOrderRequest request) {
 		validateIdempotencyKey(idempotencyKey);
 		validateRequest(request);
@@ -98,6 +86,7 @@ class OrderService {
 		String requestHash = requestHash(request);
 		OrderDetails existing = findOrderByKey(customerSub, idempotencyKey);
 		if (existing != null) return replay(existing, requestHash, customerSub, idempotencyKey);
+		accounts.ensureProfile(customerSub);
 
 		try {
 			PlaceOrderResult result = transactions.execute(status -> {
@@ -111,6 +100,7 @@ class OrderService {
 				String id = UUID.randomUUID().toString();
 				String state = quote.sampleData() ? "DEMO_ONLY" : "AWAITING_RESTAURANT";
 				DeliveryAddress address = normalizeAddress(request.address());
+				accounts.saveOrderAddress(customerSub, address);
 				jdbc.update("""
 						INSERT INTO customer_orders (
 						    id, customer_sub, idempotency_key, request_hash, restaurant_id, restaurant_name, sample_data, status,
@@ -244,7 +234,7 @@ class OrderService {
 		normalizeAddress(request.address());
 	}
 
-	private static DeliveryAddress normalizeAddress(DeliveryAddress address) {
+	static DeliveryAddress normalizeAddress(DeliveryAddress address) {
 		if (address == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Delivery address is required");
 		String contactName = required(address.contactName(), 100, "Contact name");
 		String phone = required(address.phone(), 25, "Phone number");

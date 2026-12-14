@@ -9,6 +9,7 @@ export function AppSidebar({ id: providedId }: { id?: string }) {
       <NavLink id={`${id}-restaurants`} className="sidebar-link" to="/restaurants">Restaurants</NavLink>
       <NavLink id={`${id}-cart`} className="sidebar-link" to="/cart">Cart</NavLink>
       <NavLink id={`${id}-orders`} className="sidebar-link" to="/orders">My orders</NavLink>
+      <NavLink id={`${id}-account`} className="sidebar-link" to="/account">My account</NavLink>
     </nav>
   )
 }

@@ -14,6 +14,7 @@ import static org.hamcrest.Matchers.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = "quickbite.populate-test-data=false")
@@ -21,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class OrderApiTests {
 	@Autowired MockMvc mvc;
 	@Autowired JdbcTemplate jdbc;
+	@Autowired CustomerAccountService accounts;
 
 	private static final String REQUEST = """
 			{"restaurantId":"alpha","items":[{"menuItemId":"pizza","quantity":2}],
@@ -30,6 +32,8 @@ class OrderApiTests {
 
 	@BeforeEach
 	void setup() {
+		jdbc.update("delete from customer_addresses");
+		jdbc.update("delete from customer_profiles");
 		jdbc.update("delete from customer_order_items");
 		jdbc.update("delete from customer_orders");
 		jdbc.update("delete from restaurant_delivery_areas");
@@ -100,7 +104,8 @@ class OrderApiTests {
 	void enforcesDeliveryCoverageAvailabilityAndPaymentChoice() throws Exception {
 		String outOfArea = REQUEST.replace("\"governorate\":\"Cairo\"", "\"governorate\":\"Giza\"");
 		mvc.perform(post("/api/orders/quote").with(customer("customer-1")).contentType(MediaType.APPLICATION_JSON).content(outOfArea))
-			.andExpect(status().isConflict());
+			.andExpect(status().isConflict())
+			.andExpect(jsonPath("$.detail").value("Delivery address is outside this restaurant's service area"));
 		mvc.perform(post("/api/orders/quote").with(customer("customer-1")).contentType(MediaType.APPLICATION_JSON)
 				.content(REQUEST.replace("CASH_ON_DELIVERY", "PAYMOB")))
 			.andExpect(status().isBadRequest());
@@ -190,6 +195,26 @@ class OrderApiTests {
 			.andExpect(status().isBadRequest());
 		mvc.perform(get("/api/orders?size=101").with(customer("customer-1")))
 			.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void importsHistoricalAddressesOnlyOnceWithoutChangingOrders() throws Exception {
+		mvc.perform(post("/api/orders").with(customer("customer-1"))
+				.header("Idempotency-Key", "4dcd70a8-fb6d-44f1-8c31-45c9518e2dd4")
+				.contentType(MediaType.APPLICATION_JSON).content(REQUEST)).andExpect(status().isCreated());
+		jdbc.update("DELETE FROM customer_addresses");
+		jdbc.update("DELETE FROM customer_profiles");
+		jdbc.update("DELETE FROM quickbite_data_migrations WHERE name = 'order-address-book-v1'");
+		accounts.run(null);
+		String id = jdbc.queryForObject("SELECT id FROM customer_addresses", String.class);
+		mvc.perform(delete("/api/orders/addresses/" + id).with(customer("customer-1")))
+				.andExpect(status().isNoContent());
+		accounts.run(null);
+		mvc.perform(get("/api/orders/addresses").with(customer("customer-1")))
+				.andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(0)));
+		String orderId = jdbc.queryForObject("SELECT id FROM customer_orders", String.class);
+		mvc.perform(get("/api/orders/" + orderId).with(customer("customer-1")))
+				.andExpect(status().isOk()).andExpect(jsonPath("$.address.streetAddress").value("1 Example Street"));
 	}
 
 	private static org.springframework.test.web.servlet.request.RequestPostProcessor customer(String subject) {

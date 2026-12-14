@@ -10,6 +10,11 @@ final class OrderModels {
 	record DeliveryAddress(String contactName, String phone, String governorate, String area,
 			String streetAddress, String building, String apartment, String instructions) {}
 
+	record SavedAddress(String id, String contactName, String phone, String governorate, String area,
+			String streetAddress, String building, String apartment, String instructions) {}
+
+	record CustomerProfile(String name, String phone) {}
+
 	record PlaceOrderRequest(String restaurantId, List<CartItemRequest> items,
 			DeliveryAddress address, String paymentMethod, Long expectedTotalMinor) {}
 
