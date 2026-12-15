@@ -28,15 +28,16 @@ export function RestaurantMenu({ id: providedId, items, restaurant, orderingEnab
     <section id={id} aria-labelledby={`${id}-heading`}>
       <UiStack gap="md">
         <UiTitle id={`${id}-heading`} order={2}>Menu</UiTitle>
-        {items.length === 0 ? <UiText>No menu items available yet.</UiText> : (
+        {items.length === 0 ? <UiText>No menu items available yet.</UiText> : groupByCategory(items).map(([category, entries], groupIndex) => (
+          <section key={category} className="menu-category" aria-labelledby={`${id}-category-${groupIndex}`}>
+            <UiTitle id={`${id}-category-${groupIndex}`} order={3} size="h4" className="menu-category-heading">{category}</UiTitle>
           <UiSimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
-            {items.map((item, index) => (
+            {entries.map(({ item, index }) => (
               <UiCard id={`${id}-item-${index}`} key={item.id} component="article" withBorder radius="md" padding="md" className="menu-card">
                 <UiImage id={`${id}-item-${index}-image`} src={item.imageUrl} kind="food" />
-                <UiStack gap="xs">
-                  <UiText size="sm" c="dimmed">{item.category}</UiText>
-                  <UiTitle order={3} size="h4">{item.name}</UiTitle>
-                  {item.description && <UiText>{item.description}</UiText>}
+                <UiStack gap="xs" className="menu-card-body">
+                  <UiTitle order={4} size="h5">{item.name}</UiTitle>
+                  {item.description && <UiText size="sm" c="dimmed">{item.description}</UiText>}
                   <UiText fw={700}>{formatPrice(item.priceMinor, item.currency)}</UiText>
                   {orderingEnabled && (
                     <UiButton id={`${id}-add-${item.id}`} type="button" onClick={() => {
@@ -61,8 +62,18 @@ export function RestaurantMenu({ id: providedId, items, restaurant, orderingEnab
               </UiCard>
             ))}
           </UiSimpleGrid>
-        )}
+          </section>
+        ))}
       </UiStack>
     </section>
   )
+}
+
+function groupByCategory(items: MenuItem[]) {
+  const groups = new Map<string, Array<{ item: MenuItem; index: number }>>()
+  items.forEach((item, index) => {
+    const category = item.category.trim() || 'Other'
+    groups.set(category, [...(groups.get(category) ?? []), { item, index }])
+  })
+  return [...groups.entries()]
 }

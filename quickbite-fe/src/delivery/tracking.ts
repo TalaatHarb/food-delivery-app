@@ -29,6 +29,15 @@ export function statusLabel(status: string | null) {
   return isStatus(status) ? labels[status] : status
 }
 
+export function orderStatusLabel(status: string) {
+  return status === 'DEMO_ONLY' ? 'Demo only — not sent for fulfillment' : statusLabel(status)
+}
+
+export function stepSummary(tracking: Tracking) {
+  if (tracking.status === null) return 'Not started'
+  return `Step ${deliveryStatuses.indexOf(tracking.status) + 1} of ${deliveryStatuses.length}: ${statusLabel(tracking.status)}`
+}
+
 function isStatus(value: unknown): value is DeliveryStatus {
   return deliveryStatuses.some(status => status === value)
 }

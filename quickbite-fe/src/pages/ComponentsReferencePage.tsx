@@ -79,6 +79,7 @@ export default function ComponentsReferencePage() {
         <UiStack gap="md">
           <UiTitle id="actions-heading" order={2}>Actions and status</UiTitle>
           <UiGroup>
+            <UiButton type="button" size="md" className="cta-button" onClick={open}>Primary call to action</UiButton>
             <UiButton type="button" onClick={open}>Open example dialog</UiButton>
             <UiButton type="button" variant="light" onClick={open}>Secondary action</UiButton>
             <UiButton type="button" disabled>Disabled action</UiButton>

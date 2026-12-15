@@ -24,3 +24,15 @@ Then('I see the page-not-found message', async ({ appPage }) => {
 When('I return home using the navigation', async ({ appPage }) => {
   await appPage.homeLink.click()
 })
+
+When('I choose to browse restaurants from the home page', async ({ appPage }) => {
+  await appPage.page.route('**/api/restaurants?*', route => route.fulfill({ json: {
+    items: [], page: 0, totalPages: 0, totalElements: 0,
+  } }))
+  await appPage.page.getByRole('main').getByRole('link', { name: 'Browse restaurants' }).click()
+})
+
+Then('I see the restaurant catalog page', async ({ appPage }) => {
+  await expect(appPage.page).toHaveURL(/\/restaurants$/)
+  await expect(appPage.heading).toHaveText('Restaurants')
+})

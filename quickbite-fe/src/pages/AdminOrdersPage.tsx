@@ -121,15 +121,15 @@ function AdminDashboard({ token }: { token: string }) {
             </UiStack>
           </UiCard>)}
         </UiSimpleGrid>
-        <UiGroup>
-          <UiButton id="admin-orders-previous" type="button" disabled={loading || page === 0} onClick={() => {
+        {(page > 0 || data.orders.hasNext) && <UiGroup>
+          <UiButton id="admin-orders-previous" type="button" variant="light" disabled={loading || page === 0} onClick={() => {
             setLoading(true); setData(null); setPage(value => value - 1)
           }}>Previous</UiButton>
           <UiText>Page {page + 1}</UiText>
-          <UiButton id="admin-orders-next" type="button" disabled={loading || !data.orders.hasNext} onClick={() => {
+          <UiButton id="admin-orders-next" type="button" variant="light" disabled={loading || !data.orders.hasNext} onClick={() => {
             setLoading(true); setData(null); setPage(value => value + 1)
           }}>Next</UiButton>
-        </UiGroup>
+        </UiGroup>}
       </>}
       {selectedId && <AdminDeliveryEditor key={selectedId} orderId={selectedId} token={token}
         onSaved={refresh} onClose={() => { setSelectedId(null); manageButton.current?.focus() }} />}
@@ -222,9 +222,9 @@ function AdminDeliveryEditor({ orderId, token, onSaved, onClose }: {
       </UiAlert>}
       <div role="status">{message}</div>
       {tracking && <>
-        <DeliveryProgress id="admin-tracking" tracking={tracking} showStages={false} />
         <DeliveryStatusWizard id="admin-delivery-wizard" tracking={tracking} busy={busy} disabled={loading}
           onAdvance={status => void update('status', { status })} />
+        <DeliveryProgress id="admin-tracking" tracking={tracking} showStages={false} />
         {active && tracking.status !== 'OUT_FOR_DELIVERY' && <form key={`driver-${tracking.version}`} onSubmit={event => saveForm(event, 'driver')}>
           <fieldset disabled={busy || loading} className="checkout-fields">
             <legend>{tracking.sampleData ? 'Demo driver assignment' : 'Driver assignment'}</legend>

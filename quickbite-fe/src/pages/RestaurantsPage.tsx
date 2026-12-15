@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { UiTextInput } from '../components/form-controls'
 import { UiImage } from '../components/UiImage'
-import { UiAlert, UiButton, UiCard, UiGroup, UiSimpleGrid, UiStack, UiText, UiTitle } from '../components/ui'
+import { UiAlert, UiBadge, UiButton, UiCard, UiGroup, UiSimpleGrid, UiStack, UiText, UiTitle } from '../components/ui'
 
 type Restaurant = { id: string; name: string; cuisine: string; location: string; logoUrl: string | null; sampleData: boolean }
 type RestaurantPage = { items: Restaurant[]; page: number; totalPages: number; totalElements: number }
@@ -62,7 +62,7 @@ export function RestaurantsPage() {
         </div>
         <search>
           <form onSubmit={submitSearch}>
-            <UiGroup align="end">
+            <UiGroup align="end" className="restaurant-search-row">
               <UiTextInput id="restaurant-search" className="restaurant-search-field" name="search" type="search" label="Search restaurants"
                 placeholder="Name, cuisine, or location" value={input} maxLength={200}
                 onChange={event => setInput(event.currentTarget.value)} />
@@ -90,10 +90,14 @@ export function RestaurantsPage() {
                 {state.data.items.map(restaurant => (
                   <UiCard key={restaurant.id} component="article" withBorder radius="md" padding="lg" className="restaurant-card">
                     <UiImage src={restaurant.logoUrl} kind="restaurant" />
-                    <UiTitle order={2} size="h3"><Link to={`/restaurants/${encodeURIComponent(restaurant.id)}`}>{restaurant.name}</Link></UiTitle>
-                    <UiText>{restaurant.cuisine}</UiText>
-                    <UiText c="dimmed">{restaurant.location}</UiText>
-                    {restaurant.sampleData && <UiText size="sm">Sample data</UiText>}
+                    <div className="restaurant-card-body">
+                      <UiTitle order={2} size="h4">
+                        <Link className="restaurant-card-link" to={`/restaurants/${encodeURIComponent(restaurant.id)}`}>{restaurant.name}</Link>
+                      </UiTitle>
+                      <UiText size="sm">{restaurant.cuisine}</UiText>
+                      <UiText size="sm" c="dimmed">{restaurant.location}</UiText>
+                      {restaurant.sampleData && <UiBadge variant="light" size="sm" mt={4}>Sample data</UiBadge>}
+                    </div>
                   </UiCard>
                 ))}
               </UiSimpleGrid>

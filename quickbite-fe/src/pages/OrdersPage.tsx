@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from 'react-oidc-context'
 import { Link } from 'react-router-dom'
-import { UiAlert, UiButton, UiCard, UiGroup, UiStack, UiText, UiTitle } from '../components/ui'
+import { UiAlert, UiBadge, UiButton, UiCard, UiGroup, UiStack, UiText, UiTitle } from '../components/ui'
 import { formatPrice } from '../cart/formatPrice'
+import { orderStatusLabel } from '../delivery/tracking'
+
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
 type Summary = {
   id: string; restaurantName: string; sampleData: boolean; status: string
@@ -66,21 +69,28 @@ function CustomerOrders() {
     </UiAlert>}
     {state.status === 'loaded' && <>
       {state.data.items.length === 0 && <UiText>No orders on this page.</UiText>}
-      {state.data.items.map(order => <UiCard key={order.id} component="article" withBorder padding="md">
-        <Link to={`/orders/${encodeURIComponent(order.id)}`}>{order.restaurantName} — {order.id}</Link>
-        <UiText>Status: {order.status}</UiText>
-        {order.sampleData && <UiText>Demo only — not sent for fulfillment</UiText>}
-        <UiText>{formatPrice(order.totalMinor, order.currency)} · {new Date(order.createdAt).toLocaleString()}</UiText>
+      {state.data.items.map(order => <UiCard key={order.id} component="article" withBorder padding="md" className="order-card">
+        <UiGroup justify="space-between" align="flex-start" gap="xs">
+          <UiTitle order={2} size="h4">
+            <Link to={`/orders/${encodeURIComponent(order.id)}`}>{order.restaurantName}<span className="visually-hidden">, order {order.id}</span></Link>
+          </UiTitle>
+          {order.sampleData && <UiBadge variant="light">Demo order</UiBadge>}
+        </UiGroup>
+        <UiText size="sm">Status: {orderStatusLabel(order.status)}</UiText>
+        <UiText size="sm" c="dimmed">
+          <time dateTime={order.createdAt}>{dateFormat.format(new Date(order.createdAt))}</time> · Ref. {order.id}
+        </UiText>
+        <UiText fw={700}>{formatPrice(order.totalMinor, order.currency)}</UiText>
       </UiCard>)}
-      <UiGroup>
-        <UiButton id="orders-previous" type="button" disabled={page === 0} onClick={() => {
+      {(page > 0 || state.data.hasNext) && <UiGroup>
+        <UiButton id="orders-previous" type="button" variant="light" disabled={page === 0} onClick={() => {
           setState({ status: 'loading' }); setPage(value => value - 1)
         }}>Previous</UiButton>
         <UiText>Page {page + 1}</UiText>
-        <UiButton id="orders-next" type="button" disabled={!state.data.hasNext} onClick={() => {
+        <UiButton id="orders-next" type="button" variant="light" disabled={!state.data.hasNext} onClick={() => {
           setState({ status: 'loading' }); setPage(value => value + 1)
         }}>Next</UiButton>
-      </UiGroup>
+      </UiGroup>}
     </>}
   </UiStack></section>
 }

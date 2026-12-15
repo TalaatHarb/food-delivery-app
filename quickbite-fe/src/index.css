@@ -49,6 +49,22 @@ body {
   background: var(--qb-background);
 }
 
+/* Keep Mantine's dimmed text readable on the warm background. */
+:root[data-mantine-color-scheme='light'],
+:root[data-mantine-color-scheme='dark'] {
+  --mantine-color-dimmed: var(--qb-muted);
+}
+
+a {
+  color: var(--qb-accent);
+  text-underline-offset: 0.15em;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--qb-accent);
+}
+
 a:focus-visible {
   outline: 3px solid var(--qb-focus);
   outline-offset: 4px;

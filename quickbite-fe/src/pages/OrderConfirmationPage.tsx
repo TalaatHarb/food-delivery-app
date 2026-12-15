@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useAuth } from 'react-oidc-context'
-import { UiAlert, UiStack, UiText, UiTitle } from '../components/ui'
+import { UiAlert, UiButton, UiCard, UiGroup, UiStack, UiText, UiTitle } from '../components/ui'
 import { formatPrice } from '../cart/formatPrice'
+import { orderStatusLabel } from '../delivery/tracking'
 import { CustomerDeliveryTracking } from '../components/CustomerDeliveryTracking'
 
 type OrderDetails = {
@@ -81,17 +82,36 @@ function OrderDetailsView({ id }: { id: string }) {
             This sample order was saved as a demo. It was not sent to a restaurant and will not be prepared or delivered.
           </UiAlert>
         ) : null}
-        <UiText>Order reference: {order.id}</UiText>
-        <UiText>Restaurant: {order.restaurantName}</UiText>
-        {order.sampleData && <UiText>Status: {order.status}</UiText>}
-        <UiText>Payment: Cash on delivery</UiText>
+        <UiCard withBorder padding="md" className="order-summary-card">
+          <UiStack gap={4}>
+            <UiText>Order reference: <strong>{order.id}</strong></UiText>
+            <UiText>Restaurant: <strong>{order.restaurantName}</strong></UiText>
+            {order.sampleData && <UiText>Status: <strong>{orderStatusLabel(order.status)}</strong></UiText>}
+            <UiText>Payment: <strong>Cash on delivery</strong></UiText>
+          </UiStack>
+        </UiCard>
         {auth.user?.access_token && <CustomerDeliveryTracking id="order-tracking" orderId={id} token={auth.user.access_token} />}
-        {order.items.map((item, index) => (
-          <UiText key={`${item.name}-${index}`}>{item.quantity} × {item.name}: {formatPrice(item.lineTotalMinor, order.currency)}</UiText>
-        ))}
-        <UiTitle order={2} size="h3">Total: {formatPrice(order.totalMinor, order.currency)}</UiTitle>
-        <Link to="/orders">My orders</Link>
-        <Link to="/restaurants">Browse more restaurants</Link>
+        <UiCard component="section" withBorder padding="md" aria-labelledby="order-items-heading">
+          <UiStack gap="xs">
+            <UiTitle id="order-items-heading" order={2} size="h4">Items</UiTitle>
+            <ul className="order-items">
+              {order.items.map((item, index) => (
+                <li key={`${item.name}-${index}`}>
+                  <span>{item.quantity} × {item.name}</span>
+                  <span>{formatPrice(item.lineTotalMinor, order.currency)}</span>
+                </li>
+              ))}
+            </ul>
+            <UiGroup justify="space-between" className="order-total">
+              <UiText fw={700}>Total</UiText>
+              <UiText fw={700}>{formatPrice(order.totalMinor, order.currency)}</UiText>
+            </UiGroup>
+          </UiStack>
+        </UiCard>
+        <UiGroup>
+          <UiButton id="order-my-orders" component={Link} to="/orders" variant="light">My orders</UiButton>
+          <UiButton id="order-browse" component={Link} to="/restaurants" variant="subtle">Browse more restaurants</UiButton>
+        </UiGroup>
       </UiStack>
     </section>
   )

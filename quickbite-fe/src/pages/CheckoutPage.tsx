@@ -196,7 +196,8 @@ function CheckoutForm() {
     )
   }
   if (!cart) {
-    return <UiStack><UiTitle order={1}>Your cart is empty</UiTitle><Link to="/restaurants">Browse restaurants</Link></UiStack>
+    return <UiStack align="flex-start"><UiTitle order={1}>Your cart is empty</UiTitle>
+      <UiButton id="checkout-browse" component={Link} to="/restaurants" size="md" className="cta-button">Browse restaurants</UiButton></UiStack>
   }
 
   const selected = selectedAddress === '' ? undefined : addresses[Number(selectedAddress)]
@@ -227,13 +228,19 @@ function CheckoutForm() {
               onChange={event => { setSelectedAddress(event.currentTarget.value); setQuote(null); idempotencyKey.current = null }} />}
             <UiText size="sm">Addresses used for placed orders are saved to your account. <Link to="/account">Manage addresses</Link></UiText>
             <UiStack key={selectedAddress} gap="md">
+            <div className="form-pair">
             <UiTextInput id="checkout-contact-name" name="contactName" label="Contact name" defaultValue={selected?.contactName} required maxLength={100} />
             <UiTextInput id="checkout-phone" name="phone" label="Phone number" type="tel" autoComplete="tel" defaultValue={selected?.phone} required maxLength={25} />
+            </div>
+            <div className="form-pair">
             <UiTextInput id="checkout-governorate" name="governorate" label="Governorate" defaultValue={selected?.governorate} required maxLength={100} />
             <UiTextInput id="checkout-area" name="area" label="Area or neighborhood" defaultValue={selected?.area} required maxLength={100} />
+            </div>
             <UiTextInput id="checkout-street" name="streetAddress" label="Street address" defaultValue={selected?.streetAddress} required maxLength={300} />
+            <div className="form-pair">
             <UiTextInput id="checkout-building" name="building" label="Building" defaultValue={selected?.building} required maxLength={100} />
             <UiTextInput id="checkout-apartment" name="apartment" label="Apartment (optional)" defaultValue={selected?.apartment ?? ''} maxLength={100} />
+            </div>
             <UiTextarea id="checkout-instructions" name="instructions" label="Delivery instructions (optional)" defaultValue={selected?.instructions ?? ''} maxLength={500} />
             </UiStack>
             <fieldset className="payment-choice">
@@ -242,16 +249,18 @@ function CheckoutForm() {
               <label><input type="radio" name="disabled-payment" disabled /> Paymob (not available yet)</label>
             </fieldset>
             {quote && (
-              <section aria-labelledby="quote-heading">
-                <UiTitle id="quote-heading" order={2} size="h3">Order total</UiTitle>
-                <UiText>Items: {formatPrice(quote.subtotalMinor, quote.currency)}</UiText>
-                <UiText>Delivery: {formatPrice(quote.deliveryFeeMinor, quote.currency)}</UiText>
-                <UiText>Tax: {formatPrice(quote.taxMinor, quote.currency)}</UiText>
-                <UiText fw={700}>Total: {formatPrice(quote.totalMinor, quote.currency)}</UiText>
+              <section aria-labelledby="quote-heading" className="checkout-quote">
+                <UiTitle id="quote-heading" order={2} size="h4">Order total</UiTitle>
+                <dl className="order-statistics">
+                  <div><dt>Items</dt><dd>{formatPrice(quote.subtotalMinor, quote.currency)}</dd></div>
+                  <div><dt>Delivery</dt><dd>{formatPrice(quote.deliveryFeeMinor, quote.currency)}</dd></div>
+                  <div><dt>Tax</dt><dd>{formatPrice(quote.taxMinor, quote.currency)}</dd></div>
+                </dl>
+                <UiText fw={700} size="lg">Total: {formatPrice(quote.totalMinor, quote.currency)}</UiText>
                 {quote.sampleData && <UiText c="dimmed">These totals are illustrative for this demo order.</UiText>}
               </section>
             )}
-            <UiButton id="checkout-submit" type="submit" disabled={busy}>
+            <UiButton id="checkout-submit" type="submit" size="md" className="cart-checkout-button" disabled={busy}>
               {busy ? 'Please wait...' : quote ? 'Place order' : 'Review order'}
             </UiButton>
             </UiStack>

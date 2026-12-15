@@ -31,6 +31,7 @@ export function AppHeader({ id: providedId }: { id?: string }) {
   return (
     <header id={id} className="header">
       <Link id={`${id}-brand`} className="brand" to="/">QuickBite</Link>
+      <div className="header-actions">
       <Link id={`${id}-cart`} className="header-cart-link" to="/cart">
         Cart{itemCount > 0 ? ` (${itemCount})` : ''}
       </Link>
@@ -42,7 +43,6 @@ export function AppHeader({ id: providedId }: { id?: string }) {
           </UiButton>
         </div>
       )}
-      {error && <UiAlert color="red" role="alert" title="Sign-in unavailable">{error}</UiAlert>}
       <UiNativeSelect
         id={`${id}-theme`}
         className="theme-select"
@@ -61,6 +61,8 @@ export function AppHeader({ id: providedId }: { id?: string }) {
           setColorScheme(value)
         }}
       />
+      </div>
+      {error && <UiAlert className="header-error" color="red" role="alert" title="Sign-in unavailable">{error}</UiAlert>}
     </header>
   )
 }

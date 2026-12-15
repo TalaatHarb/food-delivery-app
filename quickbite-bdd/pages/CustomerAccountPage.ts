@@ -28,7 +28,11 @@ export class CustomerAccountPage {
 
   async checkOrders() {
     await expect(this.page.getByText('Test Customer')).toBeVisible()
-    await expect(this.page.getByText('DEMO_ONLY')).toBeVisible()
+    await expect(this.page.getByText('DEMO_ONLY')).toHaveCount(0)
+    const order = this.page.getByRole('article').filter({ hasText: 'Alpha' })
+    await expect(order.getByText('Demo order', { exact: true })).toBeVisible()
+    await expect(order.getByText('Status: Demo only — not sent for fulfillment')).toBeVisible()
+    await expect(this.page.getByRole('button', { name: 'Next' })).toHaveCount(0)
     await expect(this.page.getByRole('link', { name: /Alpha/ })).toHaveAttribute('href', '/orders/order-1')
     await this.page.setViewportSize({ width: 320, height: 800 })
     await this.page.evaluate(() => { document.documentElement.style.fontSize = '200%' })

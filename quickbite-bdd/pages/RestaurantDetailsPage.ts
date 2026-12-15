@@ -17,6 +17,7 @@ export class RestaurantDetailsPage {
     await expect(this.page.getByText('Sample data', { exact: false })).toBeVisible()
     await expect(this.page.getByText('Daily 10:00–22:00 (Africa/Cairo)')).toBeVisible()
     await expect(this.page.getByText('30–45 min', { exact: false })).toBeVisible()
+    await expect(this.page.getByRole('heading', { name: 'Mains', level: 3 })).toBeVisible()
     await expect(this.page.getByRole('heading', { name: 'Pizza' })).toBeVisible()
     await expect(this.page.getByText('EGP 120.00')).toBeVisible()
     await expect(this.page.getByText('Image unavailable')).toHaveCount(2)
