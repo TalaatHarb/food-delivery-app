@@ -2,6 +2,42 @@
 
 A food delivery application developed as part of the ICP-TST course. See the [product idea](docs/idea.md) for the intended features and business rules.
 
+## Features
+
+The screenshots below use the dark theme and sample restaurant data. Sample orders are demos only and are never sent for fulfillment.
+
+### Browse restaurants and menus
+
+The home page explains how ordering works. Guests can search the restaurant catalog and open a menu grouped by category without signing in.
+
+![QuickBite home page with a Browse restaurants button and a three-step how-it-works guide](img/Home.PNG)
+
+![Restaurant catalog with search, sample-data badges and pagination](img/Restaurants.PNG)
+
+![Restaurant menu grouped by category, showing add-to-cart feedback](img/Menu.PNG)
+
+### Cart and checkout
+
+The cart holds items from one restaurant and lets you adjust quantities. Checkout requires a customer account, can reuse saved addresses and currently supports cash on delivery only.
+
+![Cart with quantity controls and an order summary panel](img/Cart.PNG)
+
+![Checkout form with a saved address, delivery fields and payment method](img/Checkout.PNG)
+
+### Delivery tracking
+
+Customers follow their order through six delivery steps. When a driver location is recorded, it is shown on an OpenStreetMap map. For demo orders, progress and locations are simulated.
+
+![Order details with a delivery progress stepper and the driver's location on a map](img/OrderTracking.PNG)
+
+### Admin dashboard
+
+Administrators see order statistics, with real and demo orders kept separate. They advance deliveries one step at a time and assign drivers. For demo orders only, they can also set test driver locations that customers then see.
+
+![Admin dashboard with real and demo order statistics and an order list](img/AdminDashboard.PNG)
+
+![Admin delivery status wizard with the next step and tracking details](img/AdminDeliveryControls.PNG)
+
 ## Prerequisites
 
 - Node.js 20.19 or later on the 20.x line, or Node.js 22.12 or later, and npm for the frontend and end-to-end tests.
