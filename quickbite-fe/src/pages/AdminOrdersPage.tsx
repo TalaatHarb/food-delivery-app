@@ -3,6 +3,7 @@ import { useAuth } from 'react-oidc-context'
 import { hasRealmRole } from '../auth/roles'
 import { formatPrice } from '../cart/formatPrice'
 import { DeliveryProgress } from '../components/DeliveryProgress'
+import { DeliveryStatusWizard } from '../components/DeliveryStatusWizard'
 import { UiTextInput } from '../components/form-controls'
 import { UiAlert, UiButton, UiCard, UiGroup, UiSimpleGrid, UiStack, UiText, UiTitle } from '../components/ui'
 import { deliveryRequest, isRecord, isTracking, statusLabel, type Tracking } from '../delivery/tracking'
@@ -221,12 +222,9 @@ function AdminDeliveryEditor({ orderId, token, onSaved, onClose }: {
       </UiAlert>}
       <div role="status">{message}</div>
       {tracking && <>
-        <DeliveryProgress id="admin-tracking" tracking={tracking} />
-        <UiButton id="admin-delivery-advance" type="button" disabled={busy || loading || tracking.nextStatus === null}
-          loading={busy} onClick={() => void update('status', { status: tracking.nextStatus })}>
-          {tracking.status === null ? 'Start simulation' : tracking.nextStatus
-            ? `Mark ${statusLabel(tracking.nextStatus).toLowerCase()}` : 'Delivery complete'}
-        </UiButton>
+        <DeliveryProgress id="admin-tracking" tracking={tracking} showStages={false} />
+        <DeliveryStatusWizard id="admin-delivery-wizard" tracking={tracking} busy={busy} disabled={loading}
+          onAdvance={status => void update('status', { status })} />
         {active && tracking.status !== 'OUT_FOR_DELIVERY' && <form key={`driver-${tracking.version}`} onSubmit={event => saveForm(event, 'driver')}>
           <fieldset disabled={busy || loading} className="checkout-fields">
             <legend>{tracking.sampleData ? 'Demo driver assignment' : 'Driver assignment'}</legend>

@@ -19,6 +19,7 @@ import { UiSelect, UiTextarea, UiTextInput } from '../components/form-controls'
 import { UiImage } from '../components/UiImage'
 import { useDisclosure } from '@mantine/hooks'
 import { DeliveryProgress } from '../components/DeliveryProgress'
+import { DeliveryStatusWizard } from '../components/DeliveryStatusWizard'
 
 const layoutExample = `<UiSimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
   <UiCard withBorder>...</UiCard>
@@ -109,6 +110,11 @@ export default function ComponentsReferencePage() {
       <DeliveryProgress id="reference-delivery" tracking={{
         orderId: 'illustrative-order', sampleData: true, status: 'PREPARING', nextStatus: 'READY_FOR_PICKUP',
         driverName: 'Example driver', location: null, updatedAt: '2026-12-15T08:00:00Z', version: 0,
+      }} />
+
+      <DeliveryStatusWizard id="reference-status-wizard" busy={false} disabled onAdvance={() => undefined} tracking={{
+        orderId: 'illustrative-order', sampleData: true, status: 'READY_FOR_PICKUP', nextStatus: 'OUT_FOR_DELIVERY',
+        driverName: null, location: null, updatedAt: '2026-12-15T08:00:00Z', version: 0,
       }} />
 
       <UiDivider />

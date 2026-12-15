@@ -5,7 +5,9 @@ import { deliveryStatuses, statusLabel, type Tracking } from '../delivery/tracki
 
 const DeliveryMap = lazy(() => import('./DeliveryMap'))
 
-export function DeliveryProgress({ id: providedId, tracking }: { id?: string; tracking: Tracking }) {
+export function DeliveryProgress({ id: providedId, tracking, showStages = true }: {
+  id?: string; tracking: Tracking; showStages?: boolean
+}) {
   const id = useElementId(providedId)
   const [showMap, setShowMap] = useState(false)
   const currentIndex = tracking.status === null ? -1 : deliveryStatuses.indexOf(tracking.status)
@@ -19,7 +21,7 @@ export function DeliveryProgress({ id: providedId, tracking }: { id?: string; tr
       <UiText id={`${id}-status`} fw={700} role="status" aria-atomic="true">
         Delivery status: {statusLabel(tracking.status)}
       </UiText>
-      <ol className="delivery-timeline" aria-label={tracking.sampleData ? 'Simulated delivery stages' : 'Delivery stages'}>
+      {showStages && <ol className="delivery-timeline" aria-label={tracking.sampleData ? 'Simulated delivery stages' : 'Delivery stages'}>
         {deliveryStatuses.map((status, index) => <li key={status}
           aria-current={index === currentIndex ? 'step' : undefined}>
           <span>{statusLabel(status)}</span>
@@ -28,7 +30,7 @@ export function DeliveryProgress({ id: providedId, tracking }: { id?: string; tr
               ? 'Completed' : index === currentIndex ? 'Current stage' : 'Upcoming'}
           </span>
         </li>)}
-      </ol>
+      </ol>}
       <UiText>Driver: {tracking.driverName ?? 'Not assigned yet'}</UiText>
       <UiText size="sm">Delivery last updated: {new Date(tracking.updatedAt).toLocaleString()}</UiText>
       {tracking.location ? <>

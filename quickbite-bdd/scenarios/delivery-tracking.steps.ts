@@ -36,6 +36,28 @@ When('I assign a demo driver and update their location', async ({ deliveryTracki
 Then('the saved demo delivery is visible on the dashboard', async ({ deliveryTrackingPage }) => {
   await deliveryTrackingPage.checkSavedDelivery()
 })
+When('I manage the demo delivery', async ({ deliveryTrackingPage }) => {
+  await deliveryTrackingPage.manageDelivery()
+})
+Then('the status wizard shows the delivery has not started', async ({ deliveryTrackingPage }) => {
+  await deliveryTrackingPage.checkWizardNotStarted()
+})
+Then('the status wizard shows step {int} of 6 {string} with next step {string}',
+  async ({ deliveryTrackingPage }, step: number, current: string, next: string) => {
+    await deliveryTrackingPage.checkWizardStep(step, current, next)
+  })
+When('I advance the delivery to ready for pickup', async ({ deliveryTrackingPage }) => {
+  await deliveryTrackingPage.advanceToReadyForPickup()
+})
+Then('the status wizard requires a driver before out for delivery', async ({ deliveryTrackingPage }) => {
+  await deliveryTrackingPage.checkDriverRequired()
+})
+When('I assign the demo driver {string}', async ({ deliveryTrackingPage }, name: string) => {
+  await deliveryTrackingPage.assignDriver(name)
+})
+When('I mark the delivery out for delivery', async ({ deliveryTrackingPage }) => {
+  await deliveryTrackingPage.advance('Mark out for delivery')
+})
 Then('I am told that administrator access is required', async ({ deliveryTrackingPage }) => {
   await deliveryTrackingPage.checkDenied()
 })

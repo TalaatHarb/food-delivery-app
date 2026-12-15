@@ -1,5 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 
+const statuses = ['AWAITING_RESTAURANT', 'CONFIRMED', 'PREPARING', 'READY_FOR_PICKUP', 'OUT_FOR_DELIVERY', 'DELIVERED']
+
 type Tracking = {
   orderId: string; sampleData: boolean; status: string | null; nextStatus: string | null
   driverName: string | null; location: { latitude: number; longitude: number; updatedAt: string } | null
@@ -13,6 +15,7 @@ export class DeliveryTrackingPage {
     updatedAt: '2026-12-15T08:00:00Z', version: 0,
   }
   private unavailable = false
+  private tileReferer: string | undefined
   constructor(private readonly page: Page) {}
 
   async installSession(admin: boolean) {
@@ -23,7 +26,10 @@ export class DeliveryTrackingPage {
         profile: { sub: 'test-user', name: 'Test User' },
       }))
     }, token)
-    await this.page.route('https://tile.openstreetmap.org/**', route => route.abort())
+    await this.page.route('https://tile.openstreetmap.org/**', async route => {
+      this.tileReferer ??= (await route.request().allHeaders()).referer ?? ''
+      await route.abort()
+    })
     await this.page.route('**/api/orders/tracked-order', route => route.fulfill({ json: {
       id: 'tracked-order', restaurantName: 'Alpha', sampleData: true, status: 'DEMO_ONLY',
       paymentMethod: 'CASH_ON_DELIVERY', currency: 'EGP', totalMinor: 16180,
@@ -47,8 +53,14 @@ export class DeliveryTrackingPage {
         const request = route.request()
         if (request.method() === 'PUT') {
           const data = request.postDataJSON()
-          if (request.url().endsWith('/status')) this.tracking = { ...this.tracking,
-            status: data.status, nextStatus: 'CONFIRMED' }
+          if (request.url().endsWith('/status')) {
+            if (data.status === 'OUT_FOR_DELIVERY' && this.tracking.driverName === null) {
+              await route.fulfill({ status: 409, json: { detail: 'Assign a driver first' } })
+              return
+            }
+            const next = statuses[statuses.indexOf(data.status) + 1] ?? null
+            this.tracking = { ...this.tracking, status: data.status, nextStatus: next }
+          }
           if (request.url().endsWith('/driver')) this.tracking = { ...this.tracking, driverName: data.driverName }
           if (request.url().endsWith('/location')) this.tracking = { ...this.tracking,
             location: { latitude: data.latitude, longitude: data.longitude, updatedAt: '2026-12-15T08:01:00Z' } }
@@ -71,6 +83,55 @@ export class DeliveryTrackingPage {
     await this.page.getByRole('button', { name: 'Show driver map' }).click()
     await expect(this.page.getByRole('region', { name: 'Driver location map' })).toBeVisible()
     await expect(this.page.locator('#order-tracking-map .leaflet-interactive')).toBeVisible()
+    // OpenStreetMap's tile usage policy blocks tile requests that omit the Referer header.
+    await expect.poll(() => this.tileReferer).toBe(new URL(this.page.url()).origin + '/')
+  }
+
+  async manageDelivery() {
+    await this.page.getByRole('button', { name: 'Manage delivery' }).click()
+  }
+
+  private get wizard() {
+    return this.page.getByRole('region', { name: 'Delivery status wizard' })
+  }
+
+  async checkWizardNotStarted() {
+    await expect(this.wizard.getByText('Not started', { exact: true })).toBeVisible()
+    await expect(this.wizard.getByRole('listitem')).toHaveCount(6)
+    await expect(this.wizard.locator('[aria-current="step"]')).toHaveCount(0)
+    await expect(this.wizard.getByRole('button', { name: 'Start simulation' })).toBeEnabled()
+  }
+
+  async checkWizardStep(step: number, current: string, next: string) {
+    await expect(this.wizard.getByText(`Step ${step} of 6: ${current}`)).toBeVisible()
+    await expect(this.wizard.locator('[aria-current="step"]')).toContainText(current)
+    await expect(this.wizard.locator('[aria-current="step"]')).toContainText('Current step')
+    await expect(this.wizard.getByRole('listitem').filter({ hasText: 'Completed' })).toHaveCount(step - 1)
+    await expect(this.wizard.getByText(`Next step: ${next}`)).toBeVisible()
+    await expect(this.wizard.getByRole('button', { name: `Mark ${next.toLowerCase()}` })).toBeEnabled()
+  }
+
+  async advance(name: string) {
+    const version = this.tracking.version
+    await this.wizard.getByRole('button', { name }).click()
+    await expect.poll(() => this.tracking.version).toBeGreaterThan(version)
+    await expect(this.page.getByRole('status').filter({ hasText: 'Delivery updated.' })).toBeVisible()
+  }
+
+  async advanceToReadyForPickup() {
+    for (const name of ['Mark confirmed', 'Mark preparing', 'Mark ready for pickup']) await this.advance(name)
+  }
+
+  async checkDriverRequired() {
+    await expect(this.wizard.getByText('Step 4 of 6: Ready for pickup')).toBeVisible()
+    await expect(this.wizard.getByRole('button', { name: 'Mark out for delivery' })).toBeDisabled()
+    await expect(this.wizard.getByText('Assign a driver before marking out for delivery.')).toBeVisible()
+  }
+
+  async assignDriver(name: string) {
+    await this.page.getByLabel('Driver name').fill(name)
+    await this.page.getByRole('button', { name: 'Save driver' }).click()
+    await expect(this.page.getByText(`Driver: ${name}`)).toBeVisible()
   }
 
   changeLocation() {
@@ -88,7 +149,7 @@ export class DeliveryTrackingPage {
   }
 
   async startSimulation() {
-    await this.page.getByRole('button', { name: 'Manage delivery' }).click()
+    await this.manageDelivery()
     await this.page.getByRole('button', { name: 'Start simulation' }).click()
     await expect(this.page.getByRole('status').filter({ hasText: 'Delivery updated.' })).toBeVisible()
   }

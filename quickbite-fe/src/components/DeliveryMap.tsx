@@ -28,7 +28,9 @@ export default function DeliveryMap({ id: providedId, location }: { id?: string;
       <div id={id} className="delivery-map" role="region" aria-label="Driver location map">
         <MapContainer center={[location.latitude, location.longitude]} zoom={14} scrollWheelZoom={false}
           className="delivery-map-canvas">
-          <TileLayer key={retry} url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" referrerPolicy="no-referrer"
+          {/* OpenStreetMap blocks tile requests without a Referer; send only the app origin. */}
+          <TileLayer key={retry} url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            referrerPolicy="strict-origin-when-cross-origin"
             eventHandlers={{ tileerror: () => setTileError(true) }}
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
           <CircleMarker center={[location.latitude, location.longitude]} radius={10}
