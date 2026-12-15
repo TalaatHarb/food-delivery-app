@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useAuth } from 'react-oidc-context'
 import { UiAlert, UiStack, UiText, UiTitle } from '../components/ui'
 import { formatPrice } from '../cart/formatPrice'
+import { CustomerDeliveryTracking } from '../components/CustomerDeliveryTracking'
 
 type OrderDetails = {
   id: string
@@ -79,15 +80,12 @@ function OrderDetailsView({ id }: { id: string }) {
           <UiAlert color="blue" title="Demo only">
             This sample order was saved as a demo. It was not sent to a restaurant and will not be prepared or delivered.
           </UiAlert>
-        ) : order.status === 'AWAITING_RESTAURANT' ? (
-          <UiAlert color="green" title="Awaiting restaurant confirmation">
-            Your order has been recorded. It is not confirmed until the restaurant accepts it.
-          </UiAlert>
         ) : null}
         <UiText>Order reference: {order.id}</UiText>
         <UiText>Restaurant: {order.restaurantName}</UiText>
-        <UiText>Status: {order.status}</UiText>
+        {order.sampleData && <UiText>Status: {order.status}</UiText>}
         <UiText>Payment: Cash on delivery</UiText>
+        {auth.user?.access_token && <CustomerDeliveryTracking id="order-tracking" orderId={id} token={auth.user.access_token} />}
         {order.items.map((item, index) => (
           <UiText key={`${item.name}-${index}`}>{item.quantity} × {item.name}: {formatPrice(item.lineTotalMinor, order.currency)}</UiText>
         ))}

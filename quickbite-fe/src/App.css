@@ -22,7 +22,6 @@
 }
 
 .header-cart-link,
-.cart-checkout-link,
 .sign-in-link {
   display: inline-flex;
   align-items: center;
@@ -30,6 +29,22 @@
   padding: 0.5rem 1rem;
   color: var(--qb-accent);
   font-weight: 700;
+}
+
+.cart-checkout-button {
+  min-height: 3rem;
+  height: auto;
+  padding-block: 0.75rem;
+}
+
+.menu-feedback:not(:empty) {
+  padding: 0.65rem 0.75rem;
+  border-inline-start: 3px solid var(--qb-accent);
+  border-radius: var(--mantine-radius-sm);
+  background: var(--qb-border);
+  color: var(--qb-text);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .cart-quantity {
@@ -265,6 +280,93 @@ h1 {
 
 .restaurant-pagination .mantine-Button-label {
   white-space: normal;
+  line-height: 1.3;
+  text-box-trim: none;
+}
+
+.delivery-progress,
+.admin-orders,
+.admin-delivery-editor {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.delivery-timeline {
+  display: grid;
+  gap: 0.75rem;
+  padding-inline-start: 1.5rem;
+  margin: 0;
+}
+
+.delivery-timeline li {
+  padding-inline-start: 0.25rem;
+}
+
+.delivery-timeline li[aria-current='step'] {
+  color: var(--qb-accent);
+  font-weight: 700;
+}
+
+.delivery-stage-detail {
+  display: block;
+  color: var(--qb-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.delivery-map {
+  position: relative;
+  z-index: 0;
+  max-width: 100%;
+  border: 1px solid var(--qb-border);
+  border-radius: var(--mantine-radius-md);
+  overflow: hidden;
+}
+
+.delivery-map-canvas {
+  width: 100%;
+  height: 22rem;
+}
+
+.delivery-map .leaflet-control-attribution {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.order-statistics {
+  margin-bottom: 0;
+}
+
+.order-statistics > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.4rem;
+}
+
+.order-statistics dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.admin-delivery-editor {
+  padding: 1rem;
+  border: 1px solid var(--qb-border);
+  border-radius: var(--mantine-radius-md);
+}
+
+.admin-orders .mantine-Button-root,
+.delivery-progress .mantine-Button-root {
+  max-width: 100%;
+  min-height: var(--button-height);
+  height: auto;
+  padding-block: 0.75rem;
+}
+
+.admin-orders .mantine-Button-label,
+.delivery-progress .mantine-Button-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
   line-height: 1.3;
   text-box-trim: none;
 }

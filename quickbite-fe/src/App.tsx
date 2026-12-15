@@ -17,6 +17,7 @@ import './App.css'
 const ComponentsReferencePage = import.meta.env.DEV
   ? lazy(() => import('./pages/ComponentsReferencePage'))
   : null
+const AdminOrdersPage = lazy(() => import('./pages/AdminOrdersPage'))
 
 function App() {
   return (
@@ -34,6 +35,9 @@ function App() {
             <Route path="/account" element={<AccountPage />} />
             <Route path="/orders" element={<OrdersPage />} />
             <Route path="/orders/:id" element={<OrderConfirmationPage />} />
+            <Route path="/admin/orders" element={<Suspense fallback={<p role="status">Loading admin dashboard...</p>}>
+              <AdminOrdersPage />
+            </Suspense>} />
             {ComponentsReferencePage && (
               <Route
                 path="/dev/components"

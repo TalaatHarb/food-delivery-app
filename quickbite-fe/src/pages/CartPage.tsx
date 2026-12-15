@@ -48,7 +48,9 @@ export function CartPage() {
               <UiText id="cart-subtotal" fw={700}>{formatPrice(cart.items.reduce((sum, item) => sum + item.priceMinor * item.quantity, 0), cart.items[0].currency)}</UiText>
             </UiGroup>
             <UiText size="sm" c="dimmed">{itemCount} item{itemCount === 1 ? '' : 's'} in your cart. Delivery and tax are calculated at checkout.</UiText>
-            <Link className="cart-checkout-link" to="/checkout">Checkout</Link>
+            <UiButton id="cart-checkout" component={Link} to="/checkout" size="md" fullWidth className="cart-checkout-button">
+              Checkout
+            </UiButton>
           </>
         )}
       </UiStack>

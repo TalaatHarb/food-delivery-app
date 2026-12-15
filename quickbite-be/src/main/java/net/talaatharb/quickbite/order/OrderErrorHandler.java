@@ -6,7 +6,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-@RestControllerAdvice(assignableTypes = {OrderController.class, CustomerAccountController.class})
+@RestControllerAdvice(assignableTypes = {OrderController.class, CustomerAccountController.class,
+		AdminOrderController.class, DeliveryTrackingController.class})
 class OrderErrorHandler {
 	@ExceptionHandler(ResponseStatusException.class)
 	ResponseEntity<ProblemDetail> handle(ResponseStatusException exception) {

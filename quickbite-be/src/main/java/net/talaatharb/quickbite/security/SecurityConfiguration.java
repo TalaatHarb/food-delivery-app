@@ -29,6 +29,7 @@ class SecurityConfiguration {
 						.requestMatchers("/api/restaurants/**", "/actuator/health", "/actuator/health/**",
 								"/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/orders/**").hasRole("CUSTOMER")
+						.requestMatchers("/api/admin/**").hasRole("ADMIN")
 						.anyRequest().denyAll())
 				.oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
 				.build();

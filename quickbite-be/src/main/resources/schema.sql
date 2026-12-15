@@ -72,6 +72,15 @@ UPDATE customer_orders SET restaurant_name = (
 ALTER TABLE customer_orders ALTER COLUMN restaurant_name SET NOT NULL;
 CREATE INDEX IF NOT EXISTS customer_orders_history_idx ON customer_orders (customer_sub, created_at DESC, id DESC);
 
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS demo_delivery_status VARCHAR(40);
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS driver_name VARCHAR(100);
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS driver_latitude DOUBLE PRECISION CHECK (driver_latitude BETWEEN -90 AND 90);
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS driver_longitude DOUBLE PRECISION CHECK (driver_longitude BETWEEN -180 AND 180);
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS driver_location_updated_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS delivery_updated_at TIMESTAMP WITH TIME ZONE;
+ALTER TABLE customer_orders ADD COLUMN IF NOT EXISTS delivery_version INTEGER NOT NULL DEFAULT 0;
+CREATE INDEX IF NOT EXISTS customer_orders_admin_idx ON customer_orders (created_at DESC, id DESC);
+
 CREATE TABLE IF NOT EXISTS customer_profiles (
     customer_sub VARCHAR(255) PRIMARY KEY,
     name VARCHAR(100),

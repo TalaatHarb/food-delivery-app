@@ -21,7 +21,7 @@ type CartContextValue = {
   clearCart: () => void
 }
 
-export type AddItemResult = 'added' | 'different-restaurant' | 'different-currency'
+export type AddItemResult = 'added' | 'different-restaurant' | 'different-currency' | 'quantity-limit'
 const CartContext = createContext<CartContextValue | null>(null)
 
 function isMenuItem(value: unknown): value is CartItem {
@@ -76,6 +76,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     addItem: (restaurant, item) => {
       if (cart && cart.restaurantId !== restaurant.restaurantId) return 'different-restaurant'
       if (cart?.items.some(entry => entry.currency !== item.currency)) return 'different-currency'
+      if (cart?.items.some(entry => entry.id === item.id && entry.quantity >= 99)) return 'quantity-limit'
       setCart(current => {
         const existing = current?.items.find(entry => entry.id === item.id)
         const items = existing

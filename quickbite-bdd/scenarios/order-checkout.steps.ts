@@ -25,3 +25,15 @@ Then('I am asked to sign in before placing the order', async ({ page }) => {
 Then('my cart is still available', async ({ page }) => {
   await new CartCheckoutPage(page).checkCartStillAvailable()
 })
+
+Then('I see that {int} portion(s) of {string} is/are in my cart', async ({ page }, quantity: number, name: string) => {
+  await new CartCheckoutPage(page).checkAddedFeedback(name, quantity)
+})
+
+Given('my cart already contains {int} portions of {string}', async ({ page }, quantity: number, name: string) => {
+  await new CartCheckoutPage(page).setCartQuantity(name, quantity)
+})
+
+Then('I am told that the quantity limit for {string} has been reached', async ({ page }, name: string) => {
+  await new CartCheckoutPage(page).checkQuantityLimit(name)
+})

@@ -38,6 +38,27 @@ export class CartCheckoutPage {
     }
   }
 
+  async checkAddedFeedback(name: string, quantity: number) {
+    const item = this.page.locator('article').filter({ hasText: name })
+    await expect(item.getByRole('status')).toHaveText(
+      `${name} added to cart. ${quantity} in cart.`,
+    )
+  }
+
+  async setCartQuantity(name: string, quantity: number) {
+    await this.addPortions(name, 1)
+    await this.openCart()
+    await this.page.getByLabel(`Quantity for ${name}`).fill(String(quantity))
+    await this.page.goto('/restaurants/alpha')
+  }
+
+  async checkQuantityLimit(name: string) {
+    const item = this.page.locator('article').filter({ hasText: name })
+    await expect(item.getByRole('status')).toHaveText(
+      `Maximum of 99 portions of ${name} per cart.`,
+    )
+  }
+
   async openCart() {
     await this.page.locator('#app-header-cart').click()
   }
