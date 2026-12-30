@@ -15,7 +15,8 @@ import {
   UiText,
   UiTitle,
 } from '../components/ui'
-import { UiSelect, UiTextarea, UiTextInput } from '../components/form-controls'
+import { UiSelect, UiSwitch, UiTextarea, UiTextInput } from '../components/form-controls'
+import { UiAccordion, UiAccordionItem } from '../components/UiAccordion'
 import { UiImage } from '../components/UiImage'
 import { useDisclosure } from '@mantine/hooks'
 import { DeliveryProgress } from '../components/DeliveryProgress'
@@ -133,6 +134,23 @@ export default function ComponentsReferencePage() {
             <UiTextarea id="reference-notes" label="Notes" placeholder="Add a note" autosize minRows={2} />
           </UiSimpleGrid>
           <UiCheckbox label="Example checkbox" />
+        </UiStack>
+      </section>
+
+      <UiDivider />
+
+      <section aria-labelledby="accordion-heading">
+        <UiStack gap="md">
+          <UiTitle id="accordion-heading" order={2}>Accordion sections</UiTitle>
+          <UiText c="dimmed">Group related settings into sections that can be opened independently.</UiText>
+          <UiAccordion id="reference-accordion" defaultValue={['first']}>
+            <UiAccordionItem value="first" title="First section">
+              <UiSwitch id="reference-switch" label="Example switch" />
+            </UiAccordionItem>
+            <UiAccordionItem value="second" title="Second section">
+              <UiText>Example content that is independent of real data.</UiText>
+            </UiAccordionItem>
+          </UiAccordion>
         </UiStack>
       </section>
 

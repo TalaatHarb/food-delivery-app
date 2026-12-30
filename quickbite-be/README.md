@@ -65,3 +65,21 @@ The default lettering font is Windows Arial Bold. On other systems supply `--fon
 Live object-store tests are opt-in with `QUICKBITE_S3_INTEGRATION_TEST=true`. Point `QUICKBITE_TEST_S3_ENDPOINT` at an isolated store with the bucket already created, and supply `QUICKBITE_TEST_S3_ADMIN_KEY` / `QUICKBITE_TEST_S3_ADMIN_SECRET`, `QUICKBITE_TEST_S3_READER_KEY` / `QUICKBITE_TEST_S3_READER_SECRET`, and `QUICKBITE_TEST_S3_SAMPLE_KEY` / `QUICKBITE_TEST_S3_SAMPLE_SECRET`. These tests upload all sample objects and check backend reads and denied writes outside the sample prefix; never target production storage.
 
 Opening hours and delivery estimates are display-only; they do not determine availability. The current checkout API supports server-priced cash-on-delivery orders, and sample restaurants create demo-only orders. See [checkout implementation notes](../docs/checkout.md) for API security, pricing defaults, service-area rules, and current limitations. Restaurant acceptance, inventory reservation, online payments, and fulfillment are not implemented.
+
+## Feature flags
+
+The `feature_flags` table holds named boolean flags; `AI_ASISTANT` is created (off) on startup if missing.
+
+- `GET /api/features` (public) returns `{ "AI_ASISTANT": false, ... }`; `GET /api/features/{name}` (public) returns `{ "name", "enabled" }` or 404.
+- `POST /api/admin/features` (ADMIN) with `{ "name": "NEW_FLAG", "enabled": false }` creates a flag (name: uppercase letters, digits, `_`); 409 if it exists.
+- `PUT /api/admin/features/{name}` (ADMIN) with `{ "enabled": true }` sets a flag; 404 if unknown.
+
+## AI assistant
+
+The harness configuration is one JSON document in `ai_assistant_settings` (sections follow the harness-exp settings: `model`, `systemPrompt`, `context`, `tools`, `agentLoop`, `guardrails`, `approval`, `reply`, `speech`, `memory`, `rag`, plus a `skills` list). Every save is recorded in `ai_assistant_settings_history`. Other modules read it through `AssistantSettingsService`.
+
+- `GET /api/admin/assistant/settings` (ADMIN) returns `{ version, updatedAt, settings }`, with defaults filled in.
+- `PUT /api/admin/assistant/settings` (ADMIN) with `{ "settings": {...}, "expectedVersion": 1 }` validates and saves; a stale `expectedVersion` returns 409. The API key is stored in the database in plain text; leave it blank to use `OLLAMA_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` from the server environment.
+- `POST /api/assistant/chat` (public, no login) with `{ "messages": [{ "role": "user", "content": "..." }] }` streams `text/event-stream` events `delta` (`{ "text" }`), then `done`, or `error` (`{ "message" }`). It returns 404 while the `AI_ASISTANT` flag is off and 400 for invalid or guardrail-blocked input.
+
+Chat currently applies the `model` (Ollama, OpenAI-compatible or Anthropic), `systemPrompt`, `context.maxHistoryMessages`/`pinnedContext`, `guardrails.maxInputChars`/`blockedTerms` and triggered `skills` settings. Tools, MCP, RAG, memory, speech, approval and agent-loop settings are stored but not executed yet, and replies always stream.

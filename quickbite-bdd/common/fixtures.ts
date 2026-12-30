@@ -1,15 +1,20 @@
 import { createBdd, test as base } from 'playwright-bdd'
+import { AdminConfigPage } from '../pages/AdminConfigPage'
 import { AppPage } from '../pages/AppPage'
 import { ComponentsPage } from '../pages/ComponentsPage'
 import { DeliveryTrackingPage } from '../pages/DeliveryTrackingPage'
 
 type Fixtures = {
+  adminConfigPage: AdminConfigPage
   appPage: AppPage
   componentsPage: ComponentsPage
   deliveryTrackingPage: DeliveryTrackingPage
 }
 
 export const test = base.extend<Fixtures>({
+  adminConfigPage: async ({ page }, use) => {
+    await use(new AdminConfigPage(page))
+  },
   appPage: async ({ page }, use) => {
     await use(new AppPage(page))
   },
