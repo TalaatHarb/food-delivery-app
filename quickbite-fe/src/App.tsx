@@ -18,6 +18,8 @@ const ComponentsReferencePage = import.meta.env.DEV
   ? lazy(() => import('./pages/ComponentsReferencePage'))
   : null
 const AdminOrdersPage = lazy(() => import('./pages/AdminOrdersPage'))
+const AdminFeaturesPage = lazy(() => import('./pages/AdminFeaturesPage'))
+const AdminAssistantPage = lazy(() => import('./pages/AdminAssistantPage'))
 
 function App() {
   return (
@@ -37,6 +39,12 @@ function App() {
             <Route path="/orders/:id" element={<OrderConfirmationPage />} />
             <Route path="/admin/orders" element={<Suspense fallback={<p role="status">Loading admin dashboard...</p>}>
               <AdminOrdersPage />
+            </Suspense>} />
+            <Route path="/admin/features" element={<Suspense fallback={<p role="status">Loading feature flags...</p>}>
+              <AdminFeaturesPage />
+            </Suspense>} />
+            <Route path="/admin/assistant" element={<Suspense fallback={<p role="status">Loading assistant settings...</p>}>
+              <AdminAssistantPage />
             </Suspense>} />
             {ComponentsReferencePage && (
               <Route
