@@ -12,6 +12,18 @@ Given('the assistant guardrails stop my message', async ({ assistantChatPage }) 
 Given('the assistant service is unavailable', async ({ assistantChatPage }) => {
   await assistantChatPage.rejectMessages(503, {})
 })
+Given('the assistant looks up my orders before replying', async ({ assistantChatPage }) => {
+  await assistantChatPage.holdReplyDuringOrderLookup()
+})
+When('the assistant finishes looking up my orders', async ({ assistantChatPage }) => {
+  await assistantChatPage.finishOrderLookup()
+})
+Then('I see that the assistant is checking my orders', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectOrderLookupStatus()
+})
+Then('I see the reply without the lookup status', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectReplyAfterOrderLookup()
+})
 When('I open QuickBite', async ({ assistantChatPage }) => {
   await assistantChatPage.openApp()
 })

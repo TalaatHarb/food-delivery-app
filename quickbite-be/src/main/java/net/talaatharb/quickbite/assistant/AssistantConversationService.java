@@ -16,6 +16,7 @@ import org.springframework.web.server.ResponseStatusException;
 import net.talaatharb.quickbite.assistant.AssistantModels.ChatMessage;
 import net.talaatharb.quickbite.assistant.AssistantModels.HistoryMessage;
 import net.talaatharb.quickbite.assistant.AssistantModels.HistoryPage;
+import net.talaatharb.quickbite.assistant.ToolModels.ToolOutput;
 
 /** Owns the chat_messages table: one conversation per user, with checkpoints that archive old messages. */
 @Service
@@ -66,6 +67,17 @@ class AssistantConversationService {
 	/** Records a message stopped by a guardrail. It stays visible to the user but is never sent to the model. */
 	public void saveFlagged(String userId, String content, String reason) {
 		insert(userId, MessageType.USER, content, reason);
+	}
+
+	/** Records one tool call and its result. They are kept for auditing: users and later turns never see them. */
+	@Transactional
+	public void saveToolUse(String userId, ToolOutput output) {
+		String name = shorten(output.call().name(), 200);
+		String callId = shorten(output.call().id(), 255);
+		String arguments = output.call().arguments() == null ? "" : output.call().arguments().toString();
+		insertToolMessage(userId, MessageType.TOOL_CALL, arguments, name, callId, Status.COMPLETE, null);
+		insertToolMessage(userId, MessageType.TOOL_RESULT, output.content(), name, callId,
+				output.success() ? Status.COMPLETE : Status.FAILED, output.flagReason());
 	}
 
 	/** Saves the text streamed so far; false means a newer message has replaced this reply. */
@@ -178,6 +190,14 @@ class AssistantConversationService {
 				VALUES (?, ?, ?, ?, ?)""", userId, type.name(), storable(content), flagReason != null, flagReason);
 	}
 
+	private void insertToolMessage(String userId, MessageType type, String content, String name, String callId, Status status,
+			String flagReason) {
+		jdbc.update("""
+				INSERT INTO chat_messages (user_id, message_type, content, status, flagged, flag_reason, tool_name, tool_call_id)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?)""", userId, type.name(), storable(content), status.name(), flagReason != null,
+				flagReason, name, callId);
+	}
+
 	private long insertReply(String userId, String provider, String model) {
 		try {
 			return insertReturningId("""
@@ -200,6 +220,11 @@ class AssistantConversationService {
 
 	private static String role(MessageType type) {
 		return type == MessageType.USER ? "user" : "assistant";
+	}
+
+	private static String shorten(String text, int max) {
+		String stored = storable(text);
+		return stored.length() <= max ? stored : stored.substring(0, max);
 	}
 
 	/** PostgreSQL text columns cannot hold NUL characters. */

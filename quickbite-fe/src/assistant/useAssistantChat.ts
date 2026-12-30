@@ -8,6 +8,8 @@ export type ChatEntry = {
   state: 'streaming' | 'complete' | 'incomplete' | 'failed'
   flagged: boolean
   createdAt: string
+  /** Name of the tool the assistant is using right now. */
+  activeTool?: string
 }
 
 const MAX_GUEST_MESSAGES = 200
@@ -118,7 +120,7 @@ export function useAssistantChat(token: string | null) {
 
     function settle(state: ChatEntry['state']) {
       setEntries(current => content
-        ? current.map(entry => entry.key === answer.key ? { ...entry, content, state } : entry)
+        ? current.map(entry => entry.key === answer.key ? { ...entry, content, state, activeTool: undefined } : entry)
         : current.filter(entry => entry.key !== answer.key))
     }
 
@@ -127,11 +129,12 @@ export function useAssistantChat(token: string | null) {
     setError(null)
     setEntries(current => [...current, question, answer])
     try {
-      for await (const delta of streamReply(latestToken.current, submitted, controller.signal)) {
-        content += delta
+      for await (const event of streamReply(latestToken.current, submitted, controller.signal)) {
+        if (event.kind === 'text') content += event.text
         const received = content
+        const activeTool = event.kind === 'tool' ? event.name : undefined
         setEntries(current => current.map(entry =>
-          entry.key === answer.key ? { ...entry, content: received } : entry))
+          entry.key === answer.key ? { ...entry, content: received, activeTool } : entry))
       }
       settle('complete')
     } catch (reason) {

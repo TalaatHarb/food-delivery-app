@@ -5,16 +5,18 @@ import { UiTextarea } from './form-controls'
 import { UiActionIcon, UiAlert, UiButton, UiGroup, UiText, UiTitle } from './ui'
 import { useElementId } from './useElementId'
 
-const starters = [
+const guestStarters = [
+  'Which restaurants serve pizza?',
+  'Which restaurants deliver to Maadi?',
   'Help me choose a cuisine for dinner',
-  'Suggest a balanced meal',
-  'What should I ask a restaurant about allergies?',
 ]
+const customerStarters = ['Where is my latest order?', ...guestStarters.slice(0, 2)]
 
 type AssistantPanelProps = { id?: string, token: string | null, opened: boolean, onClose: () => void }
 
 export function AssistantPanel({ id: providedId, token, opened, onClose }: AssistantPanelProps) {
   const id = useElementId(providedId)
+  const starters = token === null ? guestStarters : customerStarters
   const chat = useAssistantChat(token)
   const [draft, setDraft] = useState('')
   const dialog = useRef<HTMLDialogElement>(null)
@@ -116,7 +118,7 @@ export function AssistantPanel({ id: providedId, token, opened, onClose }: Assis
             void chat.loadOlder()
           }}>Load older messages</UiButton>}
         {chat.historyState === 'ready' && chat.entries.length === 0 && <div className="assistant-starters">
-          <UiText id={`${id}-intro`}>Ask about food, cuisines or meal ideas.</UiText>
+          <UiText id={`${id}-intro`}>Ask about restaurants, dishes, delivery{token !== null && ', your orders'} or meal ideas.</UiText>
           {starters.map((starter, index) => <UiButton key={starter} id={`${id}-starter-${index + 1}`} type="button"
             variant="light" onClick={() => void submit(starter)}>{starter}</UiButton>)}
         </div>}
@@ -136,7 +138,7 @@ export function AssistantPanel({ id: providedId, token, opened, onClose }: Assis
       }}>
         <UiTextarea id={`${id}-input`} ref={input} label="Message" value={draft} autosize minRows={1} maxRows={5}
           enterKeyHint="send" onChange={event => setDraft(event.currentTarget.value)} onKeyDown={handleInputKeys}
-          description="Replies can be wrong. The assistant cannot see live menus, prices or your orders." />
+          description="Replies can be wrong. Check prices, delivery and orders in QuickBite before relying on them." />
         <UiGroup id={`${id}-actions`} justify="flex-end" gap="sm">
           {chat.sending && <UiButton id={`${id}-stop`} type="button" variant="default" onClick={() => {
             input.current?.focus()

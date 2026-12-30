@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
@@ -29,6 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class AssistantTests {
 	@Autowired MockMvc mvc;
 	@Autowired AssistantSettingsService settings;
+	@Autowired JdbcTemplate jdbc;
 
 	HttpServer model;
 	final AtomicReference<String> received = new AtomicReference<>();
@@ -89,6 +91,21 @@ class AssistantTests {
 		mvc.perform(put("/api/admin/assistant/settings").with(admin()).contentType(MediaType.APPLICATION_JSON)
 				.content("{\"settings\":{},\"expectedVersion\":" + version + "}")).andExpect(status().isConflict());
 		assertThat(settings.historyVersions()).contains(version + 1);
+	}
+
+	@Test
+	void shippedDefaultsApplyUntilTheFirstSave() {
+		settings.stored();
+		var saved = jdbc.queryForMap("SELECT settings_json, version FROM ai_assistant_settings WHERE id = 1");
+		try {
+			jdbc.update("UPDATE ai_assistant_settings SET settings_json = ?, version = 1 WHERE id = 1", "{\"tools\":{\"toolsEnabled\":false}}");
+			assertThat(settings.effective().path("tools").path("toolsEnabled").asBoolean()).isTrue();
+			jdbc.update("UPDATE ai_assistant_settings SET version = 2 WHERE id = 1");
+			assertThat(settings.effective().path("tools").path("toolsEnabled").asBoolean()).as("an administrator's choice").isFalse();
+		} finally {
+			jdbc.update("UPDATE ai_assistant_settings SET settings_json = ?, version = ? WHERE id = 1",
+					saved.get("SETTINGS_JSON"), saved.get("VERSION"));
+		}
 	}
 
 	@Test

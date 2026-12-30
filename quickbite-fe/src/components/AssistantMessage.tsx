@@ -4,6 +4,14 @@ import type { ChatEntry } from '../assistant/useAssistantChat'
 import { UiText } from './ui'
 import { useElementId } from './useElementId'
 
+const toolActivities = new Map([
+  ['calculate', 'Calculating...'],
+  ['current_time', 'Checking the time...'],
+  ['my_orders', 'Checking your orders...'],
+  ['restaurant_info', 'Looking up restaurants...'],
+  ['delivery_options', 'Checking delivery options...'],
+])
+
 const timeFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
 
 // Replies are untrusted: links and images are shown as text so they cannot lead anywhere or load anything.
@@ -26,6 +34,7 @@ function formatTime(value: string) {
 export function AssistantMessage({ id: providedId, entry }: { id?: string, entry: ChatEntry }) {
   const id = useElementId(providedId)
   const fromUser = entry.role === 'user'
+  const activity = entry.activeTool && (toolActivities.get(entry.activeTool) ?? 'Looking something up...')
   return (
     <div id={id} className={fromUser ? 'assistant-message assistant-message-user' : 'assistant-message'}>
       <UiText id={`${id}-author`} size="xs" c="dimmed">
@@ -36,7 +45,8 @@ export function AssistantMessage({ id: providedId, entry }: { id?: string, entry
         {fromUser ? <p className="assistant-message-plain">{entry.content}</p>
           : entry.content
             ? <Markdown remarkPlugins={[remarkGfm]} components={markdownComponents}>{entry.content}</Markdown>
-            : <p>Thinking...</p>}
+            : !activity && <p>Thinking...</p>}
+        {activity && <p id={`${id}-activity`}>{activity}</p>}
       </div>
       {entry.flagged && <UiText id={`${id}-flagged`} size="xs" className="assistant-message-note">
         Not sent to the assistant: blocked by a safety check.

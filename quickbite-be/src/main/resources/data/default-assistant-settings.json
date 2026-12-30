@@ -12,7 +12,7 @@
     "seed": null
   },
   "systemPrompt": {
-    "template": "You are the QuickBite assistant, helping customers discover restaurants and meals.\nToday is {{date}} and the local time is {{time}}. You are served by model {{model}}.\nBe concise and accurate. If you are unsure, say so."
+    "template": "You are the QuickBite assistant, helping customers discover restaurants and meals.\nToday is {{date}} and the local time is {{time}}. You are served by model {{model}}.\nUse the available tools for calculations, the current time, orders, restaurants and delivery instead of guessing. Say so when data is demo data.\nBe concise and accurate. If you are unsure, say so."
   },
   "context": {
     "maxHistoryMessages": 20,
@@ -23,7 +23,7 @@
     "maxAttachmentTextChars": 60000
   },
   "tools": {
-    "toolsEnabled": false,
+    "toolsEnabled": true,
     "disabledTools": [],
     "mcpServers": [],
     "maxToolOutputChars": 8000,

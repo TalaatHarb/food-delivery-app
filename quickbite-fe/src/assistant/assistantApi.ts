@@ -9,6 +9,8 @@ export type SavedMessage = {
   createdAt: string
 }
 
+export type ReplyEvent = { kind: 'text', text: string } | { kind: 'tool', name: string }
+
 export type HistoryPage = { messages: SavedMessage[], nextBefore: number | null }
 
 /** The server refused the request before starting a reply. */
@@ -81,10 +83,10 @@ async function* readEvents(body: ReadableStream<Uint8Array>) {
   }
 }
 
-/** Yields the reply's text as it arrives. Returns only when the server confirmed that the reply is complete. */
+/** Yields the reply's text and the tools it uses as they arrive. Returns only when the server confirmed that the reply is complete. */
 export async function* streamReply(
   token: string | null, messages: { role: ChatRole, content: string }[], signal: AbortSignal,
-) {
+): AsyncGenerator<ReplyEvent, void, void> {
   const response = await fetch('/api/assistant/chat', {
     method: 'POST',
     headers: {
@@ -103,7 +105,8 @@ export async function* streamReply(
     if (event === 'error') {
       throw new Error(isRecord(value) && typeof value.message === 'string' ? value.message : 'The reply failed.')
     }
-    if (event === 'delta' && isRecord(value) && typeof value.text === 'string') yield value.text
+    if (event === 'delta' && isRecord(value) && typeof value.text === 'string') yield { kind: 'text', text: value.text }
+    if (event === 'tool' && isRecord(value) && typeof value.name === 'string') yield { kind: 'tool', name: value.name }
   }
   throw new Error('The connection was lost before the reply finished.')
 }

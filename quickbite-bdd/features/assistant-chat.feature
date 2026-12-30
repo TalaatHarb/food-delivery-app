@@ -27,6 +27,16 @@ Feature: AI assistant chat
     When I ask the assistant "What is koshary?"
     Then the assistant receives only my new message
 
+  Scenario: The assistant shows when it is looking something up
+    Given the AI assistant feature is on
+    And the assistant looks up my orders before replying
+    When I open QuickBite
+    And I open the assistant
+    And I ask the assistant "Where is my latest order?"
+    Then I see that the assistant is checking my orders
+    When the assistant finishes looking up my orders
+    Then I see the reply without the lookup status
+
   Scenario: Messages stopped by a guardrail are marked
     Given the AI assistant feature is on
     And the assistant guardrails stop my message

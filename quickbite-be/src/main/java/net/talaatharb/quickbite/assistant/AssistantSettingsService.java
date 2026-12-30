@@ -37,7 +37,7 @@ public class AssistantSettingsService {
 		}
 	}
 
-	/** The stored document exactly as saved by an administrator (defaults when never saved). */
+	/** The stored document exactly as saved by an administrator. Until the first save (version 1) the current defaults apply. */
 	@Transactional
 	public StoredSettings stored() {
 		jdbc.update("""
@@ -46,7 +46,8 @@ public class AssistantSettingsService {
 				defaults.toString());
 		return jdbc.query("SELECT settings_json, version, updated_at FROM ai_assistant_settings WHERE id = 1",
 				(rs, row) -> new StoredSettings(rs.getLong("version"),
-						rs.getTimestamp("updated_at").toInstant(), json.readTree(rs.getString("settings_json")))).getFirst();
+						rs.getTimestamp("updated_at").toInstant(),
+						rs.getLong("version") == 1 ? defaults.deepCopy() : json.readTree(rs.getString("settings_json")))).getFirst();
 	}
 
 	/** The stored document layered over the defaults so newly added options always have a value. */
@@ -114,6 +115,17 @@ public class AssistantSettingsService {
 		if (!seed.isMissingNode() && !seed.isNull() && !seed.canConvertToLong()) bad("Seed must be an integer, or empty");
 		integer(settings.path("context"), "maxHistoryMessages", 1, 200);
 		integer(settings.path("guardrails"), "maxInputChars", 1, 1_000_000);
+		JsonNode tools = settings.path("tools");
+		if (!tools.path("toolsEnabled").isMissingNode() && !tools.path("toolsEnabled").isBoolean()) bad("toolsEnabled must be true or false");
+		names(tools, "disabledTools");
+		names(settings.path("approval"), "alwaysAllowedTools");
+		integer(tools, "maxToolOutputChars", 100, 100_000);
+		JsonNode loop = settings.path("agentLoop");
+		integer(loop, "maxIterations", 1, 25);
+		integer(loop, "maxToolCalls", 0, 50);
+		integer(loop, "maxDurationSeconds", 1, 900);
+		integer(loop, "maxIdenticalToolCalls", 1, 5);
+		integer(loop, "maxConsecutiveErrors", 1, 5);
 		oneOf(settings.path("reply"), "mode", Set.of("TEXT", "AGENTIC_UI"));
 		oneOf(settings.path("approval"), "policy", Set.of("NEVER", "RISKY_TOOLS", "ALL_TOOLS"));
 		oneOf(settings.path("memory"), "backend", Set.of("MARKDOWN", "MAPDB"));
@@ -126,6 +138,13 @@ public class AssistantSettingsService {
 		if (!value.canConvertToLong() || !value.isIntegralNumber() || value.asLong() < min || value.asLong() > max) {
 			bad(field + " must be a whole number between " + min + " and " + max);
 		}
+	}
+
+	private static void names(JsonNode section, String field) {
+		JsonNode value = section.path(field);
+		if (value.isMissingNode()) return;
+		if (!value.isArray()) bad(field + " must be a list");
+		for (JsonNode name : value) if (!name.isString()) bad(field + " must contain only names");
 	}
 
 	private static void oneOf(JsonNode section, String field, Set<String> allowed) {

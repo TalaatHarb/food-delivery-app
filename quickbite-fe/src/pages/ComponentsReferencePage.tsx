@@ -170,6 +170,10 @@ export default function ComponentsReferencePage() {
             key: 'reply', role: 'assistant', content: 'Example **formatted** reply\n\n- First\n- Second',
             state: 'incomplete', flagged: false, createdAt: '2026-12-15T08:00:00Z',
           }} />
+          <AssistantMessage id="reference-chat-activity" entry={{
+            key: 'activity', role: 'assistant', content: '', state: 'streaming', flagged: false,
+            createdAt: '2026-12-15T08:00:00Z', activeTool: 'restaurant_info',
+          }} />
           <AssistantMessage id="reference-chat-flagged" entry={{
             key: 'flagged', role: 'user', content: 'Example blocked message', state: 'complete', flagged: true,
             createdAt: '2026-12-15T08:00:00Z',

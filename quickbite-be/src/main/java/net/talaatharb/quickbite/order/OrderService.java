@@ -33,7 +33,7 @@ import net.talaatharb.quickbite.order.OrderModels.PlaceOrderResult;
 
 @Service
 class OrderService {
-	private static final String CASH_ON_DELIVERY = "CASH_ON_DELIVERY";
+	static final String CASH_ON_DELIVERY = "CASH_ON_DELIVERY";
 	private static final Pattern PHONE = Pattern.compile("\\+?[0-9][0-9 ()-]{6,19}");
 	private final JdbcTemplate jdbc;
 	private final TransactionTemplate transactions;
@@ -158,12 +158,7 @@ class OrderService {
 		DeliveryAddress address = normalizeAddress(request.address());
 		List<String> deliveryAreas = jdbc.queryForList(
 				"SELECT area FROM restaurant_delivery_areas WHERE restaurant_id = ?", String.class, restaurant.id());
-		boolean covered = !deliveryAreas.isEmpty()
-				? deliveryAreas.stream().anyMatch(area -> equalArea(area, address.area()))
-				: restaurant.governorate() != null && !restaurant.governorate().isBlank()
-						? equalArea(restaurant.governorate(), address.governorate())
-						: equalArea(restaurant.location(), address.area());
-		if (!covered) throw new ResponseStatusException(HttpStatus.CONFLICT, "Delivery address is outside this restaurant's service area");
+		if (!covers(deliveryAreas, restaurant.governorate(), restaurant.location(), address.governorate(), address.area())) throw new ResponseStatusException(HttpStatus.CONFLICT, "Delivery address is outside this restaurant's service area");
 
 		var lines = new ArrayList<OrderLine>();
 		String currency = null;
@@ -197,14 +192,14 @@ class OrderService {
 			lines.add(new OrderLine(menuItem.id(), menuItem.name(), item.quantity(), menuItem.priceMinor(),
 					lineTotal, menuItem.currency()));
 		}
-		long deliveryFee = restaurant.deliveryFeeMinor() == null ? defaultDeliveryFeeMinor : restaurant.deliveryFeeMinor();
-		int taxBasisPoints = restaurant.taxBasisPoints() == null ? defaultTaxBasisPoints : restaurant.taxBasisPoints();
-		if (deliveryFee < 0 || taxBasisPoints < 0 || taxBasisPoints > 10000) {
-			throw new IllegalStateException("Restaurant order pricing configuration is invalid");
-		}
-		if (restaurant.deliveryFeeMinor() == null && !defaultCurrency.equals(currency)) {
+		Long deliveryFee = deliveryFee(restaurant.deliveryFeeMinor(), currency);
+		int taxBasisPoints = taxBasisPoints(restaurant.taxBasisPoints());
+		if (deliveryFee == null) {
 			throw new ResponseStatusException(HttpStatus.CONFLICT,
 					"Delivery pricing is not configured for this order currency");
+		}
+		if (deliveryFee < 0 || taxBasisPoints < 0 || taxBasisPoints > 10000) {
+			throw new IllegalStateException("Restaurant order pricing configuration is invalid");
 		}
 		long tax = BigDecimal.valueOf(subtotal).multiply(BigDecimal.valueOf(taxBasisPoints))
 				.divide(BigDecimal.valueOf(10000), 0, RoundingMode.HALF_UP).longValueExact();
@@ -217,6 +212,24 @@ class OrderService {
 		}
 		return new OrderQuote(restaurant.id(), restaurant.name(), restaurant.sampleData(), currency,
 				List.copyOf(lines), subtotal, deliveryFee, taxBasisPoints, tax, total);
+	}
+
+	/** Listed delivery areas decide coverage; without any, the restaurant's governorate does, or else its own location. */
+	static boolean covers(List<String> deliveryAreas, String restaurantGovernorate, String restaurantLocation,
+			String governorate, String area) {
+		if (!deliveryAreas.isEmpty()) return deliveryAreas.stream().anyMatch(served -> equalArea(served, area));
+		return restaurantGovernorate != null && !restaurantGovernorate.isBlank()
+				? equalArea(restaurantGovernorate, governorate) : equalArea(restaurantLocation, area);
+	}
+
+	/** Null when the restaurant has no fee of its own and the default fee is in another currency. */
+	Long deliveryFee(Long configured, String currency) {
+		if (configured != null) return configured;
+		return defaultCurrency.equals(currency) ? (Long) defaultDeliveryFeeMinor : null;
+	}
+
+	int taxBasisPoints(Integer configured) {
+		return configured == null ? defaultTaxBasisPoints : configured;
 	}
 
 	private static void validateRequest(PlaceOrderRequest request) {

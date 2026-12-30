@@ -45,6 +45,40 @@ export class AssistantChatPage {
     await this.page.route('**/api/assistant/chat', route => route.fulfill({ status, json }))
   }
 
+  /** Playwright's routes cannot stream, so this replaces the browser's chat request with a reply that waits. */
+  async holdReplyDuringOrderLookup() {
+    await this.page.addInitScript(() => {
+      const originalFetch = window.fetch.bind(window)
+      window.fetch = (input, init) => {
+        if (input !== '/api/assistant/chat') return originalFetch(input, init)
+        const encoder = new TextEncoder()
+        const body = new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(encoder.encode('event:tool\ndata:{"name":"my_orders"}\n\n'))
+            window.addEventListener('finish-order-lookup', () => {
+              controller.enqueue(encoder.encode('event:delta\ndata:{"text":"It is on its way."}\n\nevent:done\ndata:{}\n\n'))
+              controller.close()
+            }, { once: true })
+          },
+        })
+        return Promise.resolve(new Response(body, { headers: { 'Content-Type': 'text/event-stream' } }))
+      }
+    })
+  }
+
+  async finishOrderLookup() {
+    await this.page.evaluate(() => window.dispatchEvent(new Event('finish-order-lookup')))
+  }
+
+  async expectOrderLookupStatus() {
+    await expect(this.transcript.getByText('Checking your orders...')).toBeVisible()
+  }
+
+  async expectReplyAfterOrderLookup() {
+    await expect(this.transcript.getByText('It is on its way.')).toBeVisible()
+    await expect(this.transcript.getByText('Checking your orders...')).toHaveCount(0)
+  }
+
   async openApp() {
     const flags = this.page.waitForResponse('**/api/features')
     await this.page.goto('/')
