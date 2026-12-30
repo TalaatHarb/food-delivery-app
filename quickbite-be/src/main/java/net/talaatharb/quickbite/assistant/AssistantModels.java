@@ -15,4 +15,9 @@ final class AssistantModels {
 	record ChatMessage(String role, String content) {}
 
 	record ChatRequest(List<ChatMessage> messages) {}
+
+	record HistoryMessage(long id, String role, String content, String status, boolean flagged, Instant createdAt) {}
+
+	/** nextBefore is the cursor for the next older page, or null when there are no older messages. */
+	record HistoryPage(List<HistoryMessage> messages, Long nextBefore) {}
 }

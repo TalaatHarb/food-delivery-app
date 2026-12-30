@@ -1,4 +1,5 @@
 import {
+  UiActionIcon,
   UiAlert,
   UiBadge,
   UiButton,
@@ -21,6 +22,7 @@ import { UiImage } from '../components/UiImage'
 import { useDisclosure } from '@mantine/hooks'
 import { DeliveryProgress } from '../components/DeliveryProgress'
 import { DeliveryStatusWizard } from '../components/DeliveryStatusWizard'
+import { AssistantMessage } from '../components/AssistantMessage'
 
 const layoutExample = `<UiSimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
   <UiCard withBorder>...</UiCard>
@@ -151,6 +153,32 @@ export default function ComponentsReferencePage() {
               <UiText>Example content that is independent of real data.</UiText>
             </UiAccordionItem>
           </UiAccordion>
+        </UiStack>
+      </section>
+
+      <UiDivider />
+
+      <section aria-labelledby="chat-heading">
+        <UiStack gap="md">
+          <UiTitle id="chat-heading" order={2}>Chat messages</UiTitle>
+          <UiText c="dimmed">Illustrative messages. Icon-only buttons need an accessible name.</UiText>
+          <AssistantMessage id="reference-chat-user" entry={{
+            key: 'user', role: 'user', content: 'Example question', state: 'complete', flagged: false,
+            createdAt: '2026-12-15T08:00:00Z',
+          }} />
+          <AssistantMessage id="reference-chat-reply" entry={{
+            key: 'reply', role: 'assistant', content: 'Example **formatted** reply\n\n- First\n- Second',
+            state: 'incomplete', flagged: false, createdAt: '2026-12-15T08:00:00Z',
+          }} />
+          <AssistantMessage id="reference-chat-flagged" entry={{
+            key: 'flagged', role: 'user', content: 'Example blocked message', state: 'complete', flagged: true,
+            createdAt: '2026-12-15T08:00:00Z',
+          }} />
+          <UiActionIcon id="reference-action-icon" type="button" variant="light" size="xl" aria-label="Example icon button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </UiActionIcon>
         </UiStack>
       </section>
 

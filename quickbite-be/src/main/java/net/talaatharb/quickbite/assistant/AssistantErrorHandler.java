@@ -12,6 +12,7 @@ class AssistantErrorHandler {
 	@ExceptionHandler(ResponseStatusException.class)
 	ResponseEntity<ProblemDetail> handle(ResponseStatusException exception) {
 		ProblemDetail body = ProblemDetail.forStatusAndDetail(exception.getStatusCode(), exception.getReason());
+		if (exception instanceof AssistantGuardrails.FlaggedMessageException) body.setProperty("flagged", true);
 		return ResponseEntity.status(exception.getStatusCode()).contentType(MediaType.APPLICATION_PROBLEM_JSON).body(body);
 	}
 }

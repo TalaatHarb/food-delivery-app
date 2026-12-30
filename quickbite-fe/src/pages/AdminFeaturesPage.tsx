@@ -1,14 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { adminRequest, isRecord } from '../admin/adminApi'
+import { adminRequest } from '../admin/adminApi'
 import { AdminGate } from '../admin/AdminGate'
 import { UiSwitch, UiTextInput } from '../components/form-controls'
 import { UiAlert, UiButton, UiCard, UiStack, UiText, UiTitle } from '../components/ui'
-
-type Flags = Record<string, boolean>
-
-function isFlags(value: unknown): value is Flags {
-  return isRecord(value) && Object.values(value).every(item => typeof item === 'boolean')
-}
+import { isFlags, useFeatureFlags, type Flags } from '../features/FeatureFlags'
 
 export default function AdminFeaturesPage() {
   return <AdminGate>{token => <FeatureFlags token={token} />}</AdminGate>
@@ -21,6 +16,7 @@ function FeatureFlags({ token }: { token: string }) {
   const [busy, setBusy] = useState(false)
   const [name, setName] = useState('')
   const submitting = useRef(false)
+  const { refresh } = useFeatureFlags()
 
   const [reload, setReload] = useState(0)
 
@@ -47,6 +43,7 @@ function FeatureFlags({ token }: { token: string }) {
     try {
       await action()
       setReload(value => value + 1)
+      refresh()
       setMessage(success)
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : 'Unable to save the feature flag')

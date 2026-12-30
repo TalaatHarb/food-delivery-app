@@ -68,9 +68,9 @@ Opening hours and delivery estimates are display-only; they do not determine ava
 
 ## Feature flags
 
-The `feature_flags` table holds named boolean flags; `AI_ASISTANT` is created (off) on startup if missing.
+The `feature_flags` table holds named boolean flags; `AI_ASSISTANT` is created (off) on startup if missing.
 
-- `GET /api/features` (public) returns `{ "AI_ASISTANT": false, ... }`; `GET /api/features/{name}` (public) returns `{ "name", "enabled" }` or 404.
+- `GET /api/features` (public) returns `{ "AI_ASSISTANT": false, ... }`; `GET /api/features/{name}` (public) returns `{ "name", "enabled" }` or 404.
 - `POST /api/admin/features` (ADMIN) with `{ "name": "NEW_FLAG", "enabled": false }` creates a flag (name: uppercase letters, digits, `_`); 409 if it exists.
 - `PUT /api/admin/features/{name}` (ADMIN) with `{ "enabled": true }` sets a flag; 404 if unknown.
 
@@ -80,6 +80,19 @@ The harness configuration is one JSON document in `ai_assistant_settings` (secti
 
 - `GET /api/admin/assistant/settings` (ADMIN) returns `{ version, updatedAt, settings }`, with defaults filled in.
 - `PUT /api/admin/assistant/settings` (ADMIN) with `{ "settings": {...}, "expectedVersion": 1 }` validates and saves; a stale `expectedVersion` returns 409. The API key is stored in the database in plain text; leave it blank to use `OLLAMA_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` from the server environment.
-- `POST /api/assistant/chat` (public, no login) with `{ "messages": [{ "role": "user", "content": "..." }] }` streams `text/event-stream` events `delta` (`{ "text" }`), then `done`, or `error` (`{ "message" }`). It returns 404 while the `AI_ASISTANT` flag is off and 400 for invalid or guardrail-blocked input.
+- `POST /api/assistant/chat` (public) with `{ "messages": [{ "role": "user", "content": "..." }] }` streams `text/event-stream` events `delta` (`{ "text" }`), then `done`, or `error` (`{ "message" }`).
+  - Signed in (Bearer token): only the last message is used; earlier context comes from the stored conversation. The message and reply are saved.
+  - Guest (no token): the client sends its own history (at most 200 messages) and nothing is saved.
+  - It returns 404 while the `AI_ASSISTANT` flag is off, 400 for invalid input, 400 with `"flagged": true` when a guardrail blocks the message, 401 for an invalid token and 409 when two messages are sent at the same moment.
+- `GET /api/assistant/messages?size=30&before=<id>` (signed in) returns the caller's own conversation, `{ messages: [{ id, role, content, status, flagged, createdAt }], nextBefore }`, oldest first within a page. Pass `nextBefore` as `before` to load the previous page; it is null when there is none. `size` is 1-100. System prompts, tool messages and checkpoints are never returned.
+
+### Stored conversations
+
+Each Keycloak user (`sub`) has one conversation in `chat_messages`, owned by `AssistantConversationService`.
+
+- `message_type` is `SYSTEM`, `USER`, `ASSISTANT`, `TOOL_CALL`, `TOOL_RESULT` or `CHECKPOINT`. Tool messages are not produced yet.
+- Replies are saved about once a second while they stream, then marked `COMPLETE`, `INTERRUPTED` (stopped, or replaced by a newer message) or `FAILED`.
+- Messages blocked by a guardrail are stored as flagged and never sent to the model. The checks are `prompt-injection` and `blocked-terms`; turn one off with `guardrails.disabledGuardrails`. Prompt-injection detection matches known patterns, so it reduces risk but does not catch everything.
+- When the active messages reach `context.maxHistoryMessages` (at least 4), the model summarizes the older half into a `CHECKPOINT` and those messages are archived. Users still see archived messages; the model sees the summary instead. A failed summary is retried after the next message.
 
 Chat currently applies the `model` (Ollama, OpenAI-compatible or Anthropic), `systemPrompt`, `context.maxHistoryMessages`/`pinnedContext`, `guardrails.maxInputChars`/`blockedTerms` and triggered `skills` settings. Tools, MCP, RAG, memory, speech, approval and agent-loop settings are stored but not executed yet, and replies always stream.

@@ -1,0 +1,62 @@
+import { Given, Then, When } from '../common/fixtures'
+
+Given('the AI assistant feature is {word}', async ({ assistantChatPage }, state: string) => {
+  await assistantChatPage.install(state === 'on')
+})
+Given('I am signed in with a saved assistant conversation', async ({ assistantChatPage }) => {
+  await assistantChatPage.installSavedConversation()
+})
+Given('the assistant guardrails stop my message', async ({ assistantChatPage }) => {
+  await assistantChatPage.rejectMessages(400, { detail: 'The message was not sent', flagged: true })
+})
+Given('the assistant service is unavailable', async ({ assistantChatPage }) => {
+  await assistantChatPage.rejectMessages(503, {})
+})
+When('I open QuickBite', async ({ assistantChatPage }) => {
+  await assistantChatPage.openApp()
+})
+When('I open the assistant', async ({ assistantChatPage }) => {
+  await assistantChatPage.openAssistant()
+})
+When('I ask the assistant {string}', async ({ assistantChatPage }, text: string) => {
+  await assistantChatPage.ask(text)
+})
+When('I load older messages', async ({ assistantChatPage }) => {
+  await assistantChatPage.loadOlder()
+})
+When('I press Escape', async ({ assistantChatPage }) => {
+  await assistantChatPage.page.keyboard.press('Escape')
+})
+Then('the assistant button is not shown', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectHidden()
+})
+Then('I am told that my conversation is not saved', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectGuestNotice()
+})
+Then('the assistant replies with formatted text', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectFormattedReply()
+})
+Then('the assistant receives the whole guest conversation', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectSubmitted(['What is koshary?', 'Koshary is **Egyptian**.', 'Is it spicy?'])
+})
+Then('I see my latest saved messages', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectLatestSaved()
+})
+Then('I see my first saved message', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectFirstSaved()
+})
+Then('the assistant receives only my new message', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectSubmitted(['What is koshary?'])
+})
+Then('my message is marked as not sent to the assistant', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectFlagged()
+})
+Then('I see an assistant error and my message is ready to send again', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectRetryable('What is koshary?')
+})
+Then('the message field has focus and the window fits the screen', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectFocusedAndFitting()
+})
+Then('the assistant is closed and its button has focus', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectClosed()
+})

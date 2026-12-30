@@ -29,6 +29,7 @@ class SecurityConfiguration {
 						.requestMatchers("/api/restaurants/**", "/api/features", "/api/features/**", "/api/assistant/chat",
 								"/actuator/health", "/actuator/health/**",
 								"/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+						.requestMatchers("/api/assistant/messages").authenticated()
 						.requestMatchers("/api/orders/**").hasRole("CUSTOMER")
 						.requestMatchers("/api/admin/**").hasRole("ADMIN")
 						.anyRequest().denyAll())

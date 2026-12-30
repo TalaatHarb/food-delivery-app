@@ -55,7 +55,7 @@ class AssistantTests {
 	@AfterEach
 	void stop() throws Exception {
 		model.stop(0);
-		mvc.perform(put("/api/admin/features/AI_ASISTANT").with(admin()).contentType(MediaType.APPLICATION_JSON)
+		mvc.perform(put("/api/admin/features/AI_ASSISTANT").with(admin()).contentType(MediaType.APPLICATION_JSON)
 				.content("{\"enabled\":false}"));
 	}
 
@@ -68,7 +68,7 @@ class AssistantTests {
 	}
 
 	private void enable() throws Exception {
-		mvc.perform(put("/api/admin/features/AI_ASISTANT").with(admin()).contentType(MediaType.APPLICATION_JSON)
+		mvc.perform(put("/api/admin/features/AI_ASSISTANT").with(admin()).contentType(MediaType.APPLICATION_JSON)
 				.content("{\"enabled\":true}")).andExpect(status().isOk());
 	}
 

@@ -24,9 +24,9 @@ class FeatureFlagTests {
 	@Test
 	void aiAssistantFlagExistsAndIsPublic() throws Exception {
 		mvc.perform(get("/api/features")).andExpect(status().isOk())
-				.andExpect(jsonPath("$.AI_ASISTANT").isBoolean());
-		mvc.perform(get("/api/features/AI_ASISTANT")).andExpect(status().isOk())
-				.andExpect(jsonPath("$.name").value("AI_ASISTANT"));
+				.andExpect(jsonPath("$.AI_ASSISTANT").isBoolean());
+		mvc.perform(get("/api/features/AI_ASSISTANT")).andExpect(status().isOk())
+				.andExpect(jsonPath("$.name").value("AI_ASSISTANT"));
 		mvc.perform(get("/api/features/MISSING")).andExpect(status().isNotFound());
 	}
 
@@ -52,7 +52,7 @@ class FeatureFlagTests {
 	void adminApisRequireAdminRole() throws Exception {
 		mvc.perform(post("/api/admin/features").contentType(MediaType.APPLICATION_JSON).content("{\"name\":\"X\"}"))
 				.andExpect(status().isUnauthorized());
-		mvc.perform(put("/api/admin/features/AI_ASISTANT").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CUSTOMER")))
+		mvc.perform(put("/api/admin/features/AI_ASSISTANT").with(jwt().authorities(new SimpleGrantedAuthority("ROLE_CUSTOMER")))
 				.contentType(MediaType.APPLICATION_JSON).content("{\"enabled\":true}")).andExpect(status().isForbidden());
 	}
 }

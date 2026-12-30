@@ -12,7 +12,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class FeatureService {
-	public static final String AI_ASSISTANT = "AI_ASISTANT";
+	public static final String AI_ASSISTANT = "AI_ASSISTANT";
 	private static final Pattern NAME = Pattern.compile("[A-Z][A-Z0-9_]{0,99}");
 
 	private final JdbcTemplate jdbc;

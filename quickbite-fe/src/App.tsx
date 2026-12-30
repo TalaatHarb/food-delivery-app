@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import { AppFooter } from './components/AppFooter'
 import { AppHeader } from './components/AppHeader'
 import { AppSidebar } from './components/AppSidebar'
+import { AssistantWidget } from './components/AssistantWidget'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RestaurantsPage } from './pages/RestaurantsPage'
@@ -61,6 +62,7 @@ function App() {
         </main>
       </div>
       <AppFooter id="app-footer" />
+      <AssistantWidget id="assistant" />
     </div>
   )
 }

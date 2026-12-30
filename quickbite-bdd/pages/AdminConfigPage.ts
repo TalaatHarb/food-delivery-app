@@ -1,9 +1,10 @@
 import { expect, type Page } from '@playwright/test'
+import { installOidcSession } from '../common/session'
 
 type Json = Record<string, unknown>
 
 export class AdminConfigPage {
-  private flags: Record<string, boolean> = { AI_ASISTANT: false }
+  private flags: Record<string, boolean> = { AI_ASSISTANT: false }
   private settings: Json = {
     model: { provider: 'ollama', baseUrl: '', apiKey: '', model: 'qwen2.5:3b', requestTimeoutSeconds: 180, streaming: true,
       maxOutputTokens: 4096, contextWindowTokens: 0, temperature: null, seed: null },
@@ -14,13 +15,7 @@ export class AdminConfigPage {
   constructor(private readonly page: Page) {}
 
   async installSession(admin: boolean) {
-    const token = `test.${Buffer.from(JSON.stringify({ realm_access: { roles: admin ? ['ADMIN'] : ['CUSTOMER'] } })).toString('base64url')}.signature`
-    await this.page.addInitScript(token => {
-      sessionStorage.setItem('oidc.user:https://quickbite-uaa.talaatharb.net/realms/quickbite:quickbite-web', JSON.stringify({
-        access_token: token, token_type: 'Bearer', expires_at: Math.floor(Date.now() / 1000) + 3600,
-        profile: { sub: 'test-user', name: 'Test User' },
-      }))
-    }, token)
+    await installOidcSession(this.page, [admin ? 'ADMIN' : 'CUSTOMER'])
     await this.page.route('**/api/features', route => route.fulfill({ json: this.flags }))
     await this.page.route('**/api/admin/features/*', async route => {
       const name = decodeURIComponent(route.request().url().split('/').pop() ?? '')

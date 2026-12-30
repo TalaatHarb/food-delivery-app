@@ -4,8 +4,8 @@ Feature: Administrator configuration
   Scenario: Administrators turn a feature flag on
     Given I am an administrator with the AI assistant feature off
     When I open the feature flags page
-    And I turn on the AI_ASISTANT feature
-    Then the AI_ASISTANT feature is on
+    And I turn on the AI_ASSISTANT feature
+    Then the AI_ASSISTANT feature is on
 
   Scenario: Administrators edit the AI assistant settings in accordion sections
     Given I am an administrator with the AI assistant feature off
