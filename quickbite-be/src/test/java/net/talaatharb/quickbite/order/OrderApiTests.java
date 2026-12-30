@@ -1,5 +1,6 @@
 package net.talaatharb.quickbite.order;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +30,12 @@ class OrderApiTests {
 			 "address":{"contactName":"Customer Example","phone":"+201012345678","governorate":"Cairo",
 			 "area":"Zamalek","streetAddress":"1 Example Street","building":"10","apartment":"4",
 			 "instructions":"Call on arrival"},"paymentMethod":"CASH_ON_DELIVERY","expectedTotalMinor":29860}""";
+
+	/** Orders block deleting restaurants, so none may remain for other test classes sharing the database. */
+	@AfterEach
+	void removeOrders() {
+		jdbc.update("delete from customer_orders");
+	}
 
 	@BeforeEach
 	void setup() {

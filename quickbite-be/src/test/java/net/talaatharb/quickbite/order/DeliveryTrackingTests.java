@@ -2,6 +2,7 @@ package net.talaatharb.quickbite.order;
 
 import java.util.UUID;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class DeliveryTrackingTests {
 	@Autowired MockMvc mvc;
 	@Autowired JdbcTemplate jdbc;
+
+	/** Orders block deleting restaurants, so none may remain for other test classes sharing the database. */
+	@AfterEach
+	void removeOrders() {
+		jdbc.update("delete from customer_orders");
+	}
 
 	@BeforeEach
 	void setup() {
