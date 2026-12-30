@@ -26,7 +26,8 @@ class SecurityConfiguration {
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(authorize -> authorize
 						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-						.requestMatchers("/api/restaurants/**", "/actuator/health", "/actuator/health/**",
+						.requestMatchers("/api/restaurants/**", "/api/features", "/api/features/**", "/api/assistant/chat",
+								"/actuator/health", "/actuator/health/**",
 								"/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
 						.requestMatchers("/api/orders/**").hasRole("CUSTOMER")
 						.requestMatchers("/api/admin/**").hasRole("ADMIN")
