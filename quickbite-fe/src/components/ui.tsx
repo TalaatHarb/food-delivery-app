@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react'
 import {
+  ActionIcon,
   Alert,
   Badge,
   Button,
@@ -17,10 +18,15 @@ import {
   Text,
   Title,
 } from '@mantine/core'
-import type { BadgeProps, ButtonProps, CardProps, PaperProps, TextProps } from '@mantine/core'
+import type { ActionIconProps, BadgeProps, ButtonProps, CardProps, PaperProps, TextProps } from '@mantine/core'
 import { useElementId } from './useElementId'
 
 /* oxlint-disable react/only-export-components -- Mantine's polymorphic factory creates components. */
+
+export const UiActionIcon = polymorphic<'button', ActionIconProps & { id?: string }>((props: ActionIconProps & { id?: string }) => {
+  const id = useElementId(props.id)
+  return <ActionIcon {...props} id={id} />
+})
 
 export function UiAlert(props: ComponentProps<typeof Alert>) {
   const id = useElementId(props.id)

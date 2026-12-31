@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import { AppFooter } from './components/AppFooter'
 import { AppHeader } from './components/AppHeader'
 import { AppSidebar } from './components/AppSidebar'
+import { AssistantWidget } from './components/AssistantWidget'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { RestaurantsPage } from './pages/RestaurantsPage'
@@ -18,6 +19,8 @@ const ComponentsReferencePage = import.meta.env.DEV
   ? lazy(() => import('./pages/ComponentsReferencePage'))
   : null
 const AdminOrdersPage = lazy(() => import('./pages/AdminOrdersPage'))
+const AdminFeaturesPage = lazy(() => import('./pages/AdminFeaturesPage'))
+const AdminAssistantPage = lazy(() => import('./pages/AdminAssistantPage'))
 
 function App() {
   return (
@@ -38,6 +41,12 @@ function App() {
             <Route path="/admin/orders" element={<Suspense fallback={<p role="status">Loading admin dashboard...</p>}>
               <AdminOrdersPage />
             </Suspense>} />
+            <Route path="/admin/features" element={<Suspense fallback={<p role="status">Loading feature flags...</p>}>
+              <AdminFeaturesPage />
+            </Suspense>} />
+            <Route path="/admin/assistant" element={<Suspense fallback={<p role="status">Loading assistant settings...</p>}>
+              <AdminAssistantPage />
+            </Suspense>} />
             {ComponentsReferencePage && (
               <Route
                 path="/dev/components"
@@ -53,6 +62,7 @@ function App() {
         </main>
       </div>
       <AppFooter id="app-footer" />
+      <AssistantWidget id="assistant" />
     </div>
   )
 }

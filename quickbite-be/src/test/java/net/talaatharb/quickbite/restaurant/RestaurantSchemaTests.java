@@ -21,6 +21,8 @@ class RestaurantSchemaTests {
 				price_minor integer not null, currency varchar(3) not null, image_url varchar(1000),
 				sample_data boolean not null default false)""");
 		jdbc.update("insert into menu_items (id, restaurant_id, name, category, price_minor, currency) values ('dish', 'old', 'Dish', 'Main', 100, 'EGP')");
+		jdbc.execute("create table feature_flags (name varchar(100) primary key, enabled boolean not null, updated_at timestamp with time zone default current_timestamp not null)");
+		jdbc.update("insert into feature_flags (name, enabled) values ('AI_ASISTANT', true)");
 		var schema = new ResourceDatabasePopulator(new ClassPathResource("schema.sql"));
 		schema.execute(source);
 		schema.execute(source);
@@ -28,5 +30,6 @@ class RestaurantSchemaTests {
 		assertThat(jdbc.queryForObject("select sample_data from restaurants where id = 'old'", Boolean.class)).isFalse();
 		assertThat(jdbc.queryForObject("select name from menu_items where id = 'dish'", String.class)).isEqualTo("Dish");
 		assertThat(jdbc.queryForObject("select image_object_key from menu_items where id = 'dish'", String.class)).isNull();
+		assertThat(jdbc.queryForList("select name from feature_flags where enabled", String.class)).containsExactly("AI_ASSISTANT");
 	}
 }

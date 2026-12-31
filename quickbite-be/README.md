@@ -65,3 +65,57 @@ The default lettering font is Windows Arial Bold. On other systems supply `--fon
 Live object-store tests are opt-in with `QUICKBITE_S3_INTEGRATION_TEST=true`. Point `QUICKBITE_TEST_S3_ENDPOINT` at an isolated store with the bucket already created, and supply `QUICKBITE_TEST_S3_ADMIN_KEY` / `QUICKBITE_TEST_S3_ADMIN_SECRET`, `QUICKBITE_TEST_S3_READER_KEY` / `QUICKBITE_TEST_S3_READER_SECRET`, and `QUICKBITE_TEST_S3_SAMPLE_KEY` / `QUICKBITE_TEST_S3_SAMPLE_SECRET`. These tests upload all sample objects and check backend reads and denied writes outside the sample prefix; never target production storage.
 
 Opening hours and delivery estimates are display-only; they do not determine availability. The current checkout API supports server-priced cash-on-delivery orders, and sample restaurants create demo-only orders. See [checkout implementation notes](../docs/checkout.md) for API security, pricing defaults, service-area rules, and current limitations. Restaurant acceptance, inventory reservation, online payments, and fulfillment are not implemented.
+
+## Feature flags
+
+The `feature_flags` table holds named boolean flags; `AI_ASSISTANT` is created (off) on startup if missing.
+
+- `GET /api/features` (public) returns `{ "AI_ASSISTANT": false, ... }`; `GET /api/features/{name}` (public) returns `{ "name", "enabled" }` or 404.
+- `POST /api/admin/features` (ADMIN) with `{ "name": "NEW_FLAG", "enabled": false }` creates a flag (name: uppercase letters, digits, `_`); 409 if it exists.
+- `PUT /api/admin/features/{name}` (ADMIN) with `{ "enabled": true }` sets a flag; 404 if unknown.
+
+## AI assistant
+
+The harness configuration is one JSON document in `ai_assistant_settings` (sections follow the harness-exp settings: `model`, `systemPrompt`, `context`, `tools`, `agentLoop`, `guardrails`, `approval`, `reply`, `speech`, `memory`, `rag`, plus a `skills` list). Every save is recorded in `ai_assistant_settings_history`. Other modules read it through `AssistantSettingsService`.
+
+- `GET /api/admin/assistant/settings` (ADMIN) returns `{ version, updatedAt, settings }`, with defaults filled in.
+- `PUT /api/admin/assistant/settings` (ADMIN) with `{ "settings": {...}, "expectedVersion": 1 }` validates and saves; a stale `expectedVersion` returns 409. The API key is stored in the database in plain text; leave it blank to use `OLLAMA_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` from the server environment.
+- `POST /api/assistant/chat` (public) with `{ "messages": [{ "role": "user", "content": "..." }] }` streams `text/event-stream` events `delta` (`{ "text" }`) and `tool` (`{ "name" }`, sent before a tool runs unless `reply.showToolTrace` is off) and `cart` (`{ restaurant, item, quantity }`, a dish to offer the user), then `done`, or `error` (`{ "message" }`).
+  - Signed in (Bearer token): only the last message is used; earlier context comes from the stored conversation. The message and reply are saved.
+  - Guest (no token): the client sends its own history (at most 200 messages) and nothing is saved.
+  - It returns 404 while the `AI_ASSISTANT` flag is off, 400 for invalid input, 400 with `"flagged": true` when a guardrail blocks the message, 401 for an invalid token and 409 when two messages are sent at the same moment.
+- `GET /api/assistant/messages?size=30&before=<id>` (signed in) returns the caller's own conversation, `{ messages: [{ id, role, content, status, flagged, createdAt }], nextBefore }`, oldest first within a page. Pass `nextBefore` as `before` to load the previous page; it is null when there is none. `size` is 1-100. System prompts, tool messages and checkpoints are never returned.
+
+### Tools
+
+The model can call these tools, none of which changes data, through the provider's native tool calling. The model must support tools; one that reports it does not is used without them.
+
+| Tool | Returns |
+| --- | --- |
+| `calculate` | The result of an expression with `+ - * / %` and parentheses |
+| `current_time` | The date and time in `QUICKBITE_TIME_ZONE` (default `Africa/Cairo`) |
+| `my_orders` | The signed-in user's recent orders, or one order |
+| `restaurant_info` | Restaurants found by name, cuisine, location or dish, with menus |
+| `delivery_options` | Delivery coverage, fees and payment for an area |
+| `add_to_cart` | Checks a dish and quantity, then sends the client a `cart` event |
+
+The cart is stored in the browser, so `add_to_cart` only proposes: the chat shows a button and nothing is added until the customer presses it. The button is not saved with the conversation.
+
+- The user comes from the access token, never from the model. Guests are asked to sign in for `my_orders`. Names, phone numbers, addresses and drivers are not sent to the model, but order contents are, so choose the provider accordingly.
+- `tools.toolsEnabled` is on by default. Settings that an administrator has already saved keep their own value; turn tools on in the admin page if it is off.
+- `tools.disabledTools` removes tools. There is no approval prompt yet, so with approval policy `ALL_TOOLS` only `approval.alwaysAllowedTools` are offered. Other policies offer every enabled tool.
+- `agentLoop` limits each reply. When a limit is reached, the model must answer with what it has.
+- Tool output that matches the prompt-injection check is withheld from the model and saved as flagged.
+
+To add a tool, implement `AssistantTool` as a Spring component in the `assistant` package. Read other modules through their public interfaces, such as `OrderInformation` and `RestaurantCatalog`.
+
+### Stored conversations
+
+Each Keycloak user (`sub`) has one conversation in `chat_messages`, owned by `AssistantConversationService`.
+
+- `message_type` is `SYSTEM`, `USER`, `ASSISTANT`, `TOOL_CALL`, `TOOL_RESULT` or `CHECKPOINT`. Tool calls and results are saved for signed-in users only. They are never returned by the API or sent to the model in later messages.
+- Replies are saved about once a second while they stream, then marked `COMPLETE`, `INTERRUPTED` (stopped, or replaced by a newer message) or `FAILED`.
+- Messages blocked by a guardrail are stored as flagged and never sent to the model. The checks are `prompt-injection` and `blocked-terms`; turn one off with `guardrails.disabledGuardrails`. Prompt-injection detection matches known patterns, so it reduces risk but does not catch everything.
+- When the active messages reach `context.maxHistoryMessages` (at least 4), the model summarizes the older half into a `CHECKPOINT` and those messages are archived. Users still see archived messages; the model sees the summary instead. A failed summary is retried after the next message.
+
+Chat currently applies the `model` (Ollama, OpenAI-compatible or Anthropic), `systemPrompt`, `context.maxHistoryMessages`/`pinnedContext`, `guardrails`, `tools` (except MCP), `agentLoop`, `approval.policy`/`alwaysAllowedTools`, `reply.showToolTrace` and triggered `skills` settings. MCP, RAG, memory, speech, approval timeout and other reply settings are stored but not executed yet, and replies always stream.

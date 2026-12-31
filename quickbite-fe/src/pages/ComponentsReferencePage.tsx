@@ -1,4 +1,5 @@
 import {
+  UiActionIcon,
   UiAlert,
   UiBadge,
   UiButton,
@@ -15,11 +16,13 @@ import {
   UiText,
   UiTitle,
 } from '../components/ui'
-import { UiSelect, UiTextarea, UiTextInput } from '../components/form-controls'
+import { UiSelect, UiSwitch, UiTextarea, UiTextInput } from '../components/form-controls'
+import { UiAccordion, UiAccordionItem } from '../components/UiAccordion'
 import { UiImage } from '../components/UiImage'
 import { useDisclosure } from '@mantine/hooks'
 import { DeliveryProgress } from '../components/DeliveryProgress'
 import { DeliveryStatusWizard } from '../components/DeliveryStatusWizard'
+import { AssistantMessage } from '../components/AssistantMessage'
 
 const layoutExample = `<UiSimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
   <UiCard withBorder>...</UiCard>
@@ -133,6 +136,64 @@ export default function ComponentsReferencePage() {
             <UiTextarea id="reference-notes" label="Notes" placeholder="Add a note" autosize minRows={2} />
           </UiSimpleGrid>
           <UiCheckbox label="Example checkbox" />
+        </UiStack>
+      </section>
+
+      <UiDivider />
+
+      <section aria-labelledby="accordion-heading">
+        <UiStack gap="md">
+          <UiTitle id="accordion-heading" order={2}>Accordion sections</UiTitle>
+          <UiText c="dimmed">Group related settings into sections that can be opened independently.</UiText>
+          <UiAccordion id="reference-accordion" defaultValue={['first']}>
+            <UiAccordionItem value="first" title="First section">
+              <UiSwitch id="reference-switch" label="Example switch" />
+            </UiAccordionItem>
+            <UiAccordionItem value="second" title="Second section">
+              <UiText>Example content that is independent of real data.</UiText>
+            </UiAccordionItem>
+          </UiAccordion>
+        </UiStack>
+      </section>
+
+      <UiDivider />
+
+      <section aria-labelledby="chat-heading">
+        <UiStack gap="md">
+          <UiTitle id="chat-heading" order={2}>Chat messages</UiTitle>
+          <UiText c="dimmed">Illustrative messages. Icon-only buttons need an accessible name.</UiText>
+          <AssistantMessage id="reference-chat-user" entry={{
+            key: 'user', role: 'user', content: 'Example question', state: 'complete', flagged: false,
+            createdAt: '2026-12-15T08:00:00Z',
+          }} />
+          <AssistantMessage id="reference-chat-reply" entry={{
+            key: 'reply', role: 'assistant', content: 'Example **formatted** reply\n\n- First\n- Second',
+            state: 'incomplete', flagged: false, createdAt: '2026-12-15T08:00:00Z',
+          }} />
+          <AssistantMessage id="reference-chat-activity" entry={{
+            key: 'activity', role: 'assistant', content: '', state: 'streaming', flagged: false,
+            createdAt: '2026-12-15T08:00:00Z', activeTool: 'restaurant_info',
+          }} />
+          <fieldset disabled aria-label="Cart proposal preview">
+            <AssistantMessage id="reference-chat-cart" entry={{
+              key: 'cart', role: 'assistant', content: 'Press the button to add it.', state: 'complete', flagged: false,
+              createdAt: '2026-12-15T08:00:00Z', cartProposals: [{
+                restaurant: { restaurantId: 'example', restaurantName: 'Example restaurant', sampleData: true },
+                item: { id: 'example', name: 'Example dish', category: 'Mains', description: null,
+                  priceMinor: 12000, currency: 'EGP', imageUrl: null },
+                quantity: 2,
+              }],
+            }} />
+          </fieldset>
+          <AssistantMessage id="reference-chat-flagged" entry={{
+            key: 'flagged', role: 'user', content: 'Example blocked message', state: 'complete', flagged: true,
+            createdAt: '2026-12-15T08:00:00Z',
+          }} />
+          <UiActionIcon id="reference-action-icon" type="button" variant="light" size="xl" aria-label="Example icon button">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </UiActionIcon>
         </UiStack>
       </section>
 

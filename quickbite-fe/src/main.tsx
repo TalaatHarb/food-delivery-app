@@ -8,6 +8,7 @@ import './index.css'
 import App from './App.tsx'
 import { oidcConfig } from './auth/oidc'
 import { CartProvider } from './cart/CartContext'
+import { FeatureFlagsProvider } from './features/FeatureFlags'
 
 const theme = createTheme({
   primaryColor: 'orange',
@@ -19,11 +20,13 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MantineProvider theme={theme} defaultColorScheme="auto">
       <AuthProvider {...oidcConfig}>
-        <CartProvider>
-          <BrowserRouter basename={import.meta.env.BASE_URL}>
-            <App />
-          </BrowserRouter>
-        </CartProvider>
+        <FeatureFlagsProvider>
+          <CartProvider>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
+              <App />
+            </BrowserRouter>
+          </CartProvider>
+        </FeatureFlagsProvider>
       </AuthProvider>
     </MantineProvider>
   </StrictMode>,
