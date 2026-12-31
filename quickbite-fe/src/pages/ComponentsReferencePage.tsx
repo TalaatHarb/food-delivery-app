@@ -174,6 +174,17 @@ export default function ComponentsReferencePage() {
             key: 'activity', role: 'assistant', content: '', state: 'streaming', flagged: false,
             createdAt: '2026-12-15T08:00:00Z', activeTool: 'restaurant_info',
           }} />
+          <fieldset disabled aria-label="Cart proposal preview">
+            <AssistantMessage id="reference-chat-cart" entry={{
+              key: 'cart', role: 'assistant', content: 'Press the button to add it.', state: 'complete', flagged: false,
+              createdAt: '2026-12-15T08:00:00Z', cartProposals: [{
+                restaurant: { restaurantId: 'example', restaurantName: 'Example restaurant', sampleData: true },
+                item: { id: 'example', name: 'Example dish', category: 'Mains', description: null,
+                  priceMinor: 12000, currency: 'EGP', imageUrl: null },
+                quantity: 2,
+              }],
+            }} />
+          </fieldset>
           <AssistantMessage id="reference-chat-flagged" entry={{
             key: 'flagged', role: 'user', content: 'Example blocked message', state: 'complete', flagged: true,
             createdAt: '2026-12-15T08:00:00Z',

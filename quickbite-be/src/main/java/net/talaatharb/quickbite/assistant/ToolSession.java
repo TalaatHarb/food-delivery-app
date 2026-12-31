@@ -84,8 +84,14 @@ final class ToolSession {
 			return failure(call, "This exact call was already made. Use its earlier result.");
 		}
 		String content;
+		AssistantTool.ClientAction action = null;
 		try {
-			content = json.writeValueAsString(tool.run(call.arguments(), userId));
+			Object result = tool.run(call.arguments(), userId);
+			if (result instanceof AssistantTool.Proposal proposal) {
+				result = proposal.forModel();
+				action = proposal.action();
+			}
+			content = json.writeValueAsString(result);
 		} catch (AssistantTool.ToolException exception) {
 			return failure(call, exception.getMessage());
 		} catch (RuntimeException exception) {
@@ -97,7 +103,7 @@ final class ToolSession {
 			return new ToolOutput(call, false, "Error: a safety check withheld this result.", Violation.PROMPT_INJECTION.id);
 		}
 		if (content.length() > maxOutputChars) content = content.substring(0, maxOutputChars) + " [output cut]";
-		return new ToolOutput(call, true, content, null);
+		return new ToolOutput(call, true, content, null, action);
 	}
 
 	private boolean outOfTime() {

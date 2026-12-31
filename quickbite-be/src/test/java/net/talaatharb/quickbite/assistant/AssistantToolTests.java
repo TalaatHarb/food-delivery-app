@@ -206,6 +206,35 @@ class AssistantToolTests {
 		assertThat(run(null, "delivery_options").success()).isFalse();
 	}
 
+	@Test
+	void proposesACartItemWithoutClaimingItWasAdded() {
+		ToolOutput output = run(null, "add_to_cart", "restaurant", "alpha pizza", "item", "margherita", "quantity", "2");
+		assertThat(output.success()).as(output.content()).isTrue();
+		JsonNode told = json.readTree(output.content());
+		assertThat(told.path("status").asString()).isEqualTo("AWAITING_CUSTOMER_CONFIRMATION");
+		assertThat(told.path("total").asString()).isEqualTo("241.00 EGP");
+		assertThat(output.action().type()).isEqualTo("cart");
+		JsonNode proposal = json.valueToTree(output.action().data());
+		assertThat(proposal.path("restaurant").path("restaurantId").asString()).isEqualTo("alpha");
+		assertThat(proposal.path("restaurant").path("restaurantName").asString()).isEqualTo("Alpha Pizza");
+		assertThat(proposal.path("item").path("id").asString()).isEqualTo("margherita");
+		assertThat(proposal.path("item").path("priceMinor").asInt()).isEqualTo(12050);
+		assertThat(proposal.path("quantity").asInt()).isEqualTo(2);
+		ToolOutput byIds = run("me", "add_to_cart", "restaurant", "alpha", "item", "salad");
+		assertThat(json.valueToTree(byIds.action().data()).path("quantity").asInt()).isEqualTo(1);
+	}
+
+	@ParameterizedTest
+	@CsvSource(delimiter = '|', value = {"alpha|burger|1|Green Salad", "alpha|a|1|Margherita Pizza", "alpha|salad|0|quantity",
+			"alpha|salad|100|quantity", "alpha|salad|1.5|quantity", "alpha|salad|many|quantity", "nowhere|salad|1|restaurant",
+			"grill|kofta|1|Beta Grill", "closed|salad|1|not accepting"})
+	void refusesCartItemsItCannotPropose(String restaurant, String item, String quantity, String explanation) {
+		ToolOutput output = run(null, "add_to_cart", "restaurant", restaurant, "item", item, "quantity", quantity);
+		assertThat(output.success()).isFalse();
+		assertThat(output.content()).contains(explanation);
+		assertThat(output.action()).isNull();
+	}
+
 	private JsonNode option(String... arguments) {
 		return result(null, "delivery_options", arguments).path("options").path(0);
 	}

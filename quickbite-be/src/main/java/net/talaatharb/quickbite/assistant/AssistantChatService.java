@@ -143,6 +143,9 @@ class AssistantChatService {
 					if (trace && session.offers(call.name())) send(emitter, "tool", json.createObjectNode().put("name", call.name()));
 					ToolOutput output = session.run(call);
 					if (turn != null) conversations.saveToolUse(userId, output);
+					if (output.action() != null) {
+						send(emitter, output.action().type(), json.valueToTree(output.action().data()));
+					}
 					outputs.add(output);
 				}
 				rounds.add(new ToolRound(part.toString(), outputs));

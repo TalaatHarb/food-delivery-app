@@ -2,6 +2,8 @@ package net.talaatharb.quickbite.assistant;
 
 import java.util.List;
 
+import net.talaatharb.quickbite.assistant.AssistantTool.ClientAction;
+
 import tools.jackson.databind.JsonNode;
 
 final class ToolModels {
@@ -11,7 +13,11 @@ final class ToolModels {
 	record ToolCall(String id, String name, JsonNode arguments) {}
 
 	/** What the model receives for a call. flagReason is set when a guardrail withheld the real output. */
-	record ToolOutput(ToolCall call, boolean success, String content, String flagReason) {}
+	record ToolOutput(ToolCall call, boolean success, String content, String flagReason, ClientAction action) {
+		ToolOutput(ToolCall call, boolean success, String content, String flagReason) {
+			this(call, success, content, flagReason, null);
+		}
+	}
 
 	/** One model message that called tools, with the text it contained and every result. */
 	record ToolRound(String text, List<ToolOutput> outputs) {}

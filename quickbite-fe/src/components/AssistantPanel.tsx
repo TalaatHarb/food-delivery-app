@@ -122,7 +122,8 @@ export function AssistantPanel({ id: providedId, token, opened, onClose }: Assis
           {starters.map((starter, index) => <UiButton key={starter} id={`${id}-starter-${index + 1}`} type="button"
             variant="light" onClick={() => void submit(starter)}>{starter}</UiButton>)}
         </div>}
-        {chat.entries.map(entry => <AssistantMessage key={entry.key} id={`${id}-message-${entry.key}`} entry={entry} />)}
+        {chat.entries.map(entry => <AssistantMessage key={entry.key} id={`${id}-message-${entry.key}`} entry={entry}
+          onLeave={onClose} />)}
       </div>
       {chat.error && <UiAlert id={`${id}-error`} role="alert" color="red" title="Assistant">
         {chat.error}

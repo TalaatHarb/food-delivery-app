@@ -24,6 +24,25 @@ Then('I see that the assistant is checking my orders', async ({ assistantChatPag
 Then('I see the reply without the lookup status', async ({ assistantChatPage }) => {
   await assistantChatPage.expectReplyAfterOrderLookup()
 })
+Given('the assistant proposes adding 2 Margherita Pizzas to my cart', async ({ assistantChatPage }) => {
+  await assistantChatPage.proposeCartItem()
+})
+Given('my cart has a dish from another restaurant', async ({ assistantChatPage }) => {
+  await assistantChatPage.seedOtherCart()
+})
+When('I confirm the proposed dish', async ({ assistantChatPage }) => {
+  await assistantChatPage.confirmProposal()
+})
+Then('nothing is in my cart yet', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectCartCount(0)
+})
+Then(/^my cart has (\d+) items?$/, async ({ assistantChatPage }, count: string) => {
+  await assistantChatPage.expectCartCount(Number(count))
+})
+Then('I am told that my cart belongs to another restaurant', async ({ assistantChatPage }) => {
+  await assistantChatPage.expectOtherRestaurantNotice()
+})
+
 When('I open QuickBite', async ({ assistantChatPage }) => {
   await assistantChatPage.openApp()
 })

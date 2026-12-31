@@ -79,6 +79,42 @@ export class AssistantChatPage {
     await expect(this.transcript.getByText('Checking your orders...')).toHaveCount(0)
   }
 
+  async proposeCartItem() {
+    const proposal = {
+      restaurant: { restaurantId: 'alpha', restaurantName: 'Alpha Pizza', sampleData: false },
+      item: { id: 'margherita', name: 'Margherita Pizza', category: 'Mains', description: null,
+        priceMinor: 12050, currency: 'EGP', imageUrl: null },
+      quantity: 2,
+    }
+    await this.page.route('**/api/assistant/chat', route => route.fulfill({
+      contentType: 'text/event-stream',
+      body: `event:cart\ndata:${JSON.stringify(proposal)}\n\n` +
+        'event:delta\ndata:{"text":"Press the button to add them."}\n\nevent:done\ndata:{}\n\n',
+    }))
+  }
+
+  async seedOtherCart() {
+    await this.page.addInitScript(() => localStorage.setItem('quickbite.guest-cart.v1', JSON.stringify({
+      restaurantId: 'beta', restaurantName: 'Beta Grill', sampleData: false,
+      items: [{ id: 'kofta', name: 'Kofta', category: 'Mains', description: null, priceMinor: 9000,
+        currency: 'EGP', imageUrl: null, quantity: 1 }],
+    })))
+  }
+
+  async confirmProposal() {
+    await this.panel.getByRole('button', { name: 'Add to cart' }).click()
+  }
+
+  /** The header is located by ID because a modal assistant window hides it from role queries. */
+  async expectCartCount(count: number) {
+    await expect(this.panel.getByText('Press the button to add them.')).toBeVisible()
+    await expect(this.page.locator('#app-header-cart')).toHaveText(count === 0 ? 'Cart' : `Cart (${count})`)
+  }
+
+  async expectOtherRestaurantNotice() {
+    await expect(this.panel.getByText('Your cart has items from another restaurant')).toBeVisible()
+  }
+
   async openApp() {
     const flags = this.page.waitForResponse('**/api/features')
     await this.page.goto('/')

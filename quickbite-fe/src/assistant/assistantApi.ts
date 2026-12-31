@@ -1,3 +1,6 @@
+import { isCartItem, type Cart } from '../cart/CartContext'
+import type { MenuItem } from '../components/RestaurantMenu'
+
 export type ChatRole = 'user' | 'assistant'
 
 export type SavedMessage = {
@@ -9,7 +12,11 @@ export type SavedMessage = {
   createdAt: string
 }
 
-export type ReplyEvent = { kind: 'text', text: string } | { kind: 'tool', name: string }
+/** A dish the assistant offers to add; nothing is in the cart until the user confirms. */
+export type CartProposal = { restaurant: Omit<Cart, 'items'>, item: MenuItem, quantity: number }
+
+export type ReplyEvent = { kind: 'text', text: string } | { kind: 'tool', name: string } |
+  { kind: 'cart', proposal: CartProposal }
 
 export type HistoryPage = { messages: SavedMessage[], nextBefore: number | null }
 
@@ -31,6 +38,13 @@ function isSavedMessage(value: unknown): value is SavedMessage {
   return isRecord(value) && typeof value.id === 'number' && (value.role === 'user' || value.role === 'assistant') &&
     typeof value.content === 'string' && typeof value.status === 'string' &&
     typeof value.flagged === 'boolean' && typeof value.createdAt === 'string'
+}
+
+function isCartProposal(value: unknown): value is CartProposal {
+  if (!isRecord(value) || !isRecord(value.restaurant) || !isRecord(value.item)) return false
+  const { restaurantId, restaurantName, sampleData } = value.restaurant
+  return typeof restaurantId === 'string' && typeof restaurantName === 'string' && typeof sampleData === 'boolean' &&
+    isCartItem({ ...value.item, quantity: value.quantity })
 }
 
 async function rejection(response: Response) {
@@ -107,6 +121,7 @@ export async function* streamReply(
     }
     if (event === 'delta' && isRecord(value) && typeof value.text === 'string') yield { kind: 'text', text: value.text }
     if (event === 'tool' && isRecord(value) && typeof value.name === 'string') yield { kind: 'tool', name: value.name }
+    if (event === 'cart' && isCartProposal(value)) yield { kind: 'cart', proposal: value }
   }
   throw new Error('The connection was lost before the reply finished.')
 }

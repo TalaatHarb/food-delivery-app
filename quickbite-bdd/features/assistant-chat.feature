@@ -37,6 +37,27 @@ Feature: AI assistant chat
     When the assistant finishes looking up my orders
     Then I see the reply without the lookup status
 
+  Scenario: A dish proposed by the assistant is added only when I confirm
+    Given the AI assistant feature is on
+    And the assistant proposes adding 2 Margherita Pizzas to my cart
+    When I open QuickBite
+    And I open the assistant
+    And I ask the assistant "Add two margheritas"
+    Then nothing is in my cart yet
+    When I confirm the proposed dish
+    Then my cart has 2 items
+
+  Scenario: A proposed dish does not replace a cart from another restaurant
+    Given the AI assistant feature is on
+    And my cart has a dish from another restaurant
+    And the assistant proposes adding 2 Margherita Pizzas to my cart
+    When I open QuickBite
+    And I open the assistant
+    And I ask the assistant "Add two margheritas"
+    And I confirm the proposed dish
+    Then I am told that my cart belongs to another restaurant
+    And my cart has 1 item
+
   Scenario: Messages stopped by a guardrail are marked
     Given the AI assistant feature is on
     And the assistant guardrails stop my message

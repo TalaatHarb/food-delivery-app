@@ -15,7 +15,7 @@ export type Cart = {
 type CartContextValue = {
   cart: Cart | null
   itemCount: number
-  addItem: (restaurant: Omit<Cart, 'items'>, item: MenuItem) => AddItemResult
+  addItem: (restaurant: Omit<Cart, 'items'>, item: MenuItem, quantity?: number) => AddItemResult
   updateQuantity: (itemId: string, quantity: number) => void
   removeItem: (itemId: string) => void
   clearCart: () => void
@@ -24,7 +24,7 @@ type CartContextValue = {
 export type AddItemResult = 'added' | 'different-restaurant' | 'different-currency' | 'quantity-limit'
 const CartContext = createContext<CartContextValue | null>(null)
 
-function isMenuItem(value: unknown): value is CartItem {
+export function isCartItem(value: unknown): value is CartItem {
   if (typeof value !== 'object' || value === null) return false
   const item = value as Record<string, unknown>
   return typeof item.id === 'string' && typeof item.name === 'string' &&
@@ -47,7 +47,7 @@ function readCart(): Cart | null {
       typeof cart.sampleData !== 'boolean' || !Array.isArray(cart.items)) {
       throw new Error('Cart data has an invalid shape')
     }
-    const items = cart.items.filter(isMenuItem)
+    const items = cart.items.filter(isCartItem)
     if (items.length !== cart.items.length ||
       (items.length > 0 && !items.every(item => item.currency === items[0].currency))) {
       throw new Error('Cart data has an invalid shape')
@@ -73,16 +73,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const value: CartContextValue = {
     cart,
     itemCount,
-    addItem: (restaurant, item) => {
+    addItem: (restaurant, item, quantity = 1) => {
       if (cart && cart.restaurantId !== restaurant.restaurantId) return 'different-restaurant'
       if (cart?.items.some(entry => entry.currency !== item.currency)) return 'different-currency'
-      if (cart?.items.some(entry => entry.id === item.id && entry.quantity >= 99)) return 'quantity-limit'
+      if ((cart?.items.find(entry => entry.id === item.id)?.quantity ?? 0) + quantity > 99) return 'quantity-limit'
       setCart(current => {
         const existing = current?.items.find(entry => entry.id === item.id)
         const items = existing
           ? current!.items.map(entry => entry.id === item.id
-            ? { ...entry, quantity: Math.min(entry.quantity + 1, 99) } : entry)
-          : [...(current?.items ?? []), { ...item, quantity: 1 }]
+            ? { ...entry, quantity: Math.min(entry.quantity + quantity, 99) } : entry)
+          : [...(current?.items ?? []), { ...item, quantity }]
         return { ...restaurant, items }
       })
       return 'added'

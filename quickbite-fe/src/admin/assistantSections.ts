@@ -43,9 +43,9 @@ export const sections: Section[] = [
   ] },
   { key: 'tools', title: 'Tools and MCP', summary: 'Tool usage and MCP servers', fields: [
     { kind: 'boolean', key: 'toolsEnabled', label: 'Tools enabled',
-      description: 'Lets the assistant calculate and look up the time, restaurants, delivery and the signed-in customer\'s orders.' },
+      description: 'Lets the assistant calculate and look up the time, restaurants, delivery and the signed-in customer\'s orders, and offer to add dishes to the cart.' },
     { kind: 'list', key: 'disabledTools', label: 'Disabled tools',
-      description: 'Tools: calculate, current_time, my_orders, restaurant_info, delivery_options.' },
+      description: 'Tools: calculate, current_time, my_orders, restaurant_info, delivery_options, add_to_cart.' },
     { kind: 'mcp', key: 'mcpServers', label: 'MCP servers' },
     { kind: 'number', key: 'maxToolOutputChars', label: 'Maximum tool output characters', min: 100, max: 100000 },
     { kind: 'number', key: 'mcpConnectTimeoutSeconds', label: 'MCP connect timeout (seconds)', min: 1 },

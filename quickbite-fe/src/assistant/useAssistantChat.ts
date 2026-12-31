@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { fetchHistory, RejectedError, streamReply, type ChatRole, type SavedMessage } from './assistantApi'
+import { fetchHistory, RejectedError, streamReply, type CartProposal, type ChatRole, type SavedMessage } from './assistantApi'
 
 export type ChatEntry = {
   key: string
@@ -10,6 +10,7 @@ export type ChatEntry = {
   createdAt: string
   /** Name of the tool the assistant is using right now. */
   activeTool?: string
+  cartProposals?: CartProposal[]
 }
 
 const MAX_GUEST_MESSAGES = 200
@@ -117,9 +118,10 @@ export function useAssistantChat(token: string | null) {
       .map(({ role, content }) => ({ role, content }))
     let content = ''
     let accepted = true
+    let proposals: CartProposal[] = []
 
     function settle(state: ChatEntry['state']) {
-      setEntries(current => content
+      setEntries(current => content || proposals.length
         ? current.map(entry => entry.key === answer.key ? { ...entry, content, state, activeTool: undefined } : entry)
         : current.filter(entry => entry.key !== answer.key))
     }
@@ -130,11 +132,16 @@ export function useAssistantChat(token: string | null) {
     setEntries(current => [...current, question, answer])
     try {
       for await (const event of streamReply(latestToken.current, submitted, controller.signal)) {
+        if (event.kind === 'cart') {
+          // A repeated proposal for the same dish replaces the earlier one.
+          proposals = [...proposals.filter(other => other.item.id !== event.proposal.item.id), event.proposal]
+        }
         if (event.kind === 'text') content += event.text
         const received = content
+        const cartProposals = proposals
         const activeTool = event.kind === 'tool' ? event.name : undefined
         setEntries(current => current.map(entry =>
-          entry.key === answer.key ? { ...entry, content: received, activeTool } : entry))
+          entry.key === answer.key ? { ...entry, content: received, activeTool, cartProposals } : entry))
       }
       settle('complete')
     } catch (reason) {

@@ -275,6 +275,23 @@ class AssistantToolLoopTests {
 	}
 
 	@Test
+	void cartProposalsReachTheClientEvenWhenTheTraceIsHidden() throws Exception {
+		jdbc.update("insert into restaurants (id, name, cuisine, location, ordering_enabled) values ('cart', 'Cart Kitchen', 'Test', 'Nowhere', true)");
+		jdbc.update("""
+				insert into menu_items (id, restaurant_id, name, category, price_minor, currency)
+				values ('wrap', 'cart', 'Wrap', 'Mains', 5000, 'EGP')""");
+		try {
+			configure("ollama", ",\"reply\":{\"showToolTrace\":false}");
+			script("""
+					{"message":{"content":"","tool_calls":[{"function":{"name":"add_to_cart","arguments":{"restaurant":"cart","item":"Wrap"}}}]},"done":true}
+					""", ANSWER);
+			assertThat(ask(false)).contains("event:cart").contains("\"id\":\"wrap\"").doesNotContain("event:tool").contains("event:done");
+		} finally {
+			jdbc.update("delete from restaurants where id = 'cart'");
+		}
+	}
+
+	@Test
 	void modelsWithoutToolSupportStillAnswer() throws Exception {
 		replies.add(new Reply(400, "{\"error\":\"registry.ollama.ai/library/test-model does not support tools\"}"));
 		script(ANSWER);

@@ -1,6 +1,7 @@
 import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import type { ChatEntry } from '../assistant/useAssistantChat'
+import { AssistantCartProposal } from './AssistantCartProposal'
 import { UiText } from './ui'
 import { useElementId } from './useElementId'
 
@@ -10,6 +11,7 @@ const toolActivities = new Map([
   ['my_orders', 'Checking your orders...'],
   ['restaurant_info', 'Looking up restaurants...'],
   ['delivery_options', 'Checking delivery options...'],
+  ['add_to_cart', 'Checking the menu...'],
 ])
 
 const timeFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })
@@ -31,7 +33,9 @@ function formatTime(value: string) {
   return Number.isNaN(date.getTime()) ? '' : timeFormat.format(date)
 }
 
-export function AssistantMessage({ id: providedId, entry }: { id?: string, entry: ChatEntry }) {
+export function AssistantMessage({ id: providedId, entry, onLeave }: {
+  id?: string, entry: ChatEntry, onLeave?: () => void
+}) {
   const id = useElementId(providedId)
   const fromUser = entry.role === 'user'
   const activity = entry.activeTool && (toolActivities.get(entry.activeTool) ?? 'Looking something up...')
@@ -48,6 +52,8 @@ export function AssistantMessage({ id: providedId, entry }: { id?: string, entry
             : !activity && <p>Thinking...</p>}
         {activity && <p id={`${id}-activity`}>{activity}</p>}
       </div>
+      {entry.cartProposals?.map(proposal => <AssistantCartProposal key={proposal.item.id}
+        id={`${id}-cart-${proposal.item.id}`} proposal={proposal} onLeave={onLeave} />)}
       {entry.flagged && <UiText id={`${id}-flagged`} size="xs" className="assistant-message-note">
         Not sent to the assistant: blocked by a safety check.
       </UiText>}

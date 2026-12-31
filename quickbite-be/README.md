@@ -80,7 +80,7 @@ The harness configuration is one JSON document in `ai_assistant_settings` (secti
 
 - `GET /api/admin/assistant/settings` (ADMIN) returns `{ version, updatedAt, settings }`, with defaults filled in.
 - `PUT /api/admin/assistant/settings` (ADMIN) with `{ "settings": {...}, "expectedVersion": 1 }` validates and saves; a stale `expectedVersion` returns 409. The API key is stored in the database in plain text; leave it blank to use `OLLAMA_API_KEY`, `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` from the server environment.
-- `POST /api/assistant/chat` (public) with `{ "messages": [{ "role": "user", "content": "..." }] }` streams `text/event-stream` events `delta` (`{ "text" }`) and `tool` (`{ "name" }`, sent before a tool runs unless `reply.showToolTrace` is off), then `done`, or `error` (`{ "message" }`).
+- `POST /api/assistant/chat` (public) with `{ "messages": [{ "role": "user", "content": "..." }] }` streams `text/event-stream` events `delta` (`{ "text" }`) and `tool` (`{ "name" }`, sent before a tool runs unless `reply.showToolTrace` is off) and `cart` (`{ restaurant, item, quantity }`, a dish to offer the user), then `done`, or `error` (`{ "message" }`).
   - Signed in (Bearer token): only the last message is used; earlier context comes from the stored conversation. The message and reply are saved.
   - Guest (no token): the client sends its own history (at most 200 messages) and nothing is saved.
   - It returns 404 while the `AI_ASSISTANT` flag is off, 400 for invalid input, 400 with `"flagged": true` when a guardrail blocks the message, 401 for an invalid token and 409 when two messages are sent at the same moment.
@@ -88,7 +88,7 @@ The harness configuration is one JSON document in `ai_assistant_settings` (secti
 
 ### Tools
 
-The model can call these read-only tools through the provider's native tool calling. The model must support tools; one that reports it does not is used without them.
+The model can call these tools, none of which changes data, through the provider's native tool calling. The model must support tools; one that reports it does not is used without them.
 
 | Tool | Returns |
 | --- | --- |
@@ -97,6 +97,9 @@ The model can call these read-only tools through the provider's native tool call
 | `my_orders` | The signed-in user's recent orders, or one order |
 | `restaurant_info` | Restaurants found by name, cuisine, location or dish, with menus |
 | `delivery_options` | Delivery coverage, fees and payment for an area |
+| `add_to_cart` | Checks a dish and quantity, then sends the client a `cart` event |
+
+The cart is stored in the browser, so `add_to_cart` only proposes: the chat shows a button and nothing is added until the customer presses it. The button is not saved with the conversation.
 
 - The user comes from the access token, never from the model. Guests are asked to sign in for `my_orders`. Names, phone numbers, addresses and drivers are not sent to the model, but order contents are, so choose the provider accordingly.
 - `tools.toolsEnabled` is on by default. Settings that an administrator has already saved keep their own value; turn tools on in the admin page if it is off.

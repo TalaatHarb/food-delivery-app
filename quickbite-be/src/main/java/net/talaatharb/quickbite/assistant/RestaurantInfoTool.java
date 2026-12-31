@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
@@ -75,6 +76,17 @@ class RestaurantInfoTool implements AssistantTool {
 							.map(RestaurantInfoTool::view).toList()).orElse(null), null);
 		}).toList();
 		return Map.of("totalMatches", matches.total(), "restaurants", restaurants);
+	}
+
+	/** The ID of the only restaurant whose name contains the text. */
+	static String idByName(RestaurantCatalog catalog, String name) {
+		var matches = catalog.find(new Filter(name, "", "", ""), MAX_RESTAURANTS);
+		if (matches.total() == 0) throw new ToolException("No restaurant matches that name.");
+		if (matches.total() > 1) {
+			throw new ToolException("Several restaurants match. Use one of these IDs: " + matches.items().stream()
+					.map(match -> match.id() + " (" + match.name() + ")").collect(Collectors.joining(", ")));
+		}
+		return matches.items().getFirst().id();
 	}
 
 	private static Restaurant full(RestaurantDetails details, String dish) {

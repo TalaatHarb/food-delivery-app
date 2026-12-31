@@ -5,7 +5,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
@@ -14,7 +13,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import net.talaatharb.quickbite.order.OrderInformation;
 import net.talaatharb.quickbite.order.OrderInformation.DeliveryOption;
 import net.talaatharb.quickbite.restaurant.RestaurantCatalog;
-import net.talaatharb.quickbite.restaurant.RestaurantCatalog.Filter;
 import tools.jackson.databind.JsonNode;
 
 @Component
@@ -75,13 +73,7 @@ class DeliveryOptionsTool implements AssistantTool {
 	}
 
 	private DeliveryOption byName(String name, String governorate, String area) {
-		var matches = catalog.find(new Filter(name, "", "", ""), MAX_OPTIONS);
-		if (matches.total() == 0) throw new ToolException("No restaurant matches that name.");
-		if (matches.total() > 1) {
-			throw new ToolException("Several restaurants match. Use one of these IDs: " + matches.items().stream()
-					.map(match -> match.id() + " (" + match.name() + ")").collect(Collectors.joining(", ")));
-		}
-		return orders.deliveryOption(matches.items().getFirst().id(), governorate, area)
+		return orders.deliveryOption(RestaurantInfoTool.idByName(catalog, name), governorate, area)
 				.orElseThrow(() -> new ToolException("No restaurant matches that name."));
 	}
 
